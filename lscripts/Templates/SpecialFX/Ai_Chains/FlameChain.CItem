@@ -1,0 +1,38 @@
+o.Model = "dragon_cage"
+
+o.Animation = "idle"
+o.Scale = 1.0
+o.AnimSpeed = 2
+
+o.DisableVisOptimalization = true
+
+o.Range = 7
+
+o.TimeBetweenDropFire = 0.05
+
+o.Speed = 90
+o.HitAction = 
+{
+     --{"Damage:p, 80, AttackTypes.Fire"},
+      --{"PFX:'Hellbound_brutal_2',0.5,px,py,pz"},  
+      {"TLight:'PhantomFireball_Lvl02_PhantomBossFinal_Light',px,py+1,pz, 0.1, 0.1, 0.1, true, nil, nil, nil, 15, 3"},             
+}
+
+--function CActor:BindFX(name,scale,nil,{ox,oy,oz}, {rx, ry, rz)
+o.s_SubClass.bindFX = {
+        {"LCnosffireball2",0.3,'joint2', {0,0,0}, {0,0,0} },
+		{"LCnosffireball2",0.3,'joint3', {0,0,0}, {0,0,0} },
+		{"LCnosffireball2",0.3,'joint4', {0,0,0}, {0,0,0} },
+		{"LCnosffireball2",0.3,'joint5', {0,0,0}, {0,0,0} },
+		{"LCnosffireball2",0.3,'joint6', {0,0,0}, {0,0,0} },
+		{"LCnosffireball2",0.3,'joint7', {0,0,0}, {0,0,0} },
+		{"LCnosffireball2",0.3,'joint8', {0,0,0}, {0,0,0} },
+		{"LCnosffireball2",0.3,'joint9', {0,0,0}, {0,0,0} },
+		{"LCnosffireball2",0.3,'joint10', {0,0,0}, {0,0,0} },
+		{"LCnosffireball2",0.3,'joint11', {0,0,0}, {0,0,0} },
+		{"LCnosffireball2",0.3,'joint12', {0,0,0}, {0,0,0} },
+		{"LCnosffireball2",0.3,'joint13', {0,0,0}, {0,0,0} },
+		{"LCnosffireball2",0.3,'joint14', {0,0,0}, {0,0,0} },
+		{"LCnosffireball2",0.3,'joint15', {0,0,0}, {0,0,0} },
+}
+-- wszystko wskazuje na to ¿e druga tablica to tez przesuniêcie

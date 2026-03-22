@@ -1,0 +1,20 @@
+Demon02_ExplosionStone.Mesh = "pSphereShape1"
+Demon02_ExplosionStone.Pack = "Kamyk.dat"
+Demon02_ExplosionStone.Scale = 0.2
+Demon02_ExplosionStone.shadow = 0
+Demon02_ExplosionStone.Restitution = 0.8 		-- sprezystosc
+Demon02_ExplosionStone.LinearDamping = 0.8  		-- tlumienie liniowe
+o.TestDeathZone = true
+function Demon02_ExplosionStone:OnPrecache()
+    Cache:PrecacheParticleFX("Demon02_Fireball_StoneFX")
+end
+
+function Demon02_ExplosionStone:OnCreateEntity()
+    
+    	self:PO_Create(BodyTypes.Sphere,nil, ECollisionGroups.RagdollSpecial)
+    ENTITY.RemoveFromIntersectionSolver(self._Entity)
+    ENTITY.PO_SetMovedByExplosions(self._Entity, false)
+
+    local pfx = AddPFX('Demon02_Fireball_StoneFX',1.4)
+    ENTITY.RegisterChild(self._Entity,pfx)    
+end

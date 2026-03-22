@@ -1,0 +1,65 @@
+o.StartFalloff = 1 -- originally 4
+o.Range = 6 -- originally 12
+o.Priority = 21
+o.Intensity = 1
+o.Color = Color:New(90,110,130,0)
+o.IsDynamic = true
+o.Type = 2
+o.Offset = Vector:New(0.0, 2.0, 0.0) -- position offset, originally (0,1.5,2.5) 
+o._time = 0
+o._change = 0
+o.ConeAngle = 30
+o.NotSaveable = true
+o._offTime = 0
+o._off = false
+o.LastType = 0
+o.Important = true
+
+function PLight:Tick2(delta)
+
+	if self._off then
+		return
+	end
+
+    local fx,fy,fz = CAM.GetForwardVector()    
+    local x,y,z = Player:BindPoint(self.Offset.X,self.Offset.Y,self.Offset.Z)
+    ENTITY.SetPosition(self._Entity,x,y,z)
+   
+    self._time  = self._time - delta
+
+    --[[local on = self.Type
+    
+    if self._time < self._offTime then
+        if self._offTime > 0 then
+            on = 0
+        end               
+        if self._time < 0 then
+            if FRand(0,100)<50 then
+                self._time = FRand(0.3,0.5)
+            else
+                self._time = FRand(5,10)
+            end
+            
+            self._offTime = FRand(0.05,0.2)            
+        end        
+    end  ]]  
+    
+    --LIGHT.SetFalloff(self._Entity,self.StartFalloff,self.Range,self.ConeAngle)        
+    --LIGHT.Setup(self._Entity,on,self.Color:Compose(),fx,fy,fz,self.Intensity)  
+    
+end
+
+function PLight:On()
+	self._off = false
+	self.Type = 3
+    --local fx,fy,fz = CAM.GetForwardVector()
+    --LIGHT.Setup(self._Entity,self.Type,self.Color:Compose(),fx,fy,fz,self.Intensity)  
+end
+
+function PLight:Off()
+	self._off = true
+	self.Type = 0
+    --local fx,fy,fz = CAM.GetForwardVector()
+    --LIGHT.Setup(self._Entity,self.Type,self.Color:Compose(),fx,fy,fz,self.Intensity)  
+end
+

@@ -1,0 +1,7 @@
+Teleport.s_Editor["DestPoint.AName"]=  { "ComboBox", "CSpawnPoint.FillWalkAreaBox" }
+
+Teleport.s_Editor["Actions.OnTeleport.[new]"] = { "TextEdit" }
+
+function Teleport:EditRender()
+    CBox.EditRender(self)
+end

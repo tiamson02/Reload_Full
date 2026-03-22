@@ -1,0 +1,11 @@
+o.Restitution = 0.8 -- sprezystosc
+o.LinearDamping = 0.2  -- tlumienie liniowe
+o.slowDown = 0.4
+o.TimeToLive = 30 * 5
+o.Mass = 40
+o.HPDrainDistance = 1
+o.HPDrain = 2
+o.burninFX = "molotow_blue"
+o.FXwhileFlying = "molotow_blue"
+o.Decal = "molotov"
+o.whileFlyingSize = 0.06

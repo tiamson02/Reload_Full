@@ -1,0 +1,5 @@
+o.s_SubClass.LightDefinitions = {
+					-- "template, "joint", {x,y,z}, r,g,b, range, intensity
+					{"ShadowFireBall.CLight", nil, {0, 4, 0}, 153, 51, 0, 10, 6},
+					--{"ShadowFireBall.CLight", nil, {0, 4, 0}, 51, 102, 255, 9, 4},
+				}

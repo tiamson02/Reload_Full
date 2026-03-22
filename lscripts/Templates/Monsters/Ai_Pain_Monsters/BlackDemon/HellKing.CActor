@@ -1,0 +1,38 @@
+o.BaseObj = "BlackDemon.CActor"
+o.Model = "HellKing"
+o.Health = 1500
+
+o.s_SubClass.Animations.spell = {1.0, false, {
+					{0.0,'PlaySound',"atak"},
+					{0.8,'ThrowImmid',nil,true,nil,-8},
+					{0.8,'ThrowImmid',nil,true},
+					{0.8,'ThrowImmid',nil,true,nil, 8},
+					}}
+
+o.s_SubClass.Animations.idle2 = {1.0, false, {
+							{0.0,'PlaySound',"angry"},
+							{1.0,'PlaySound',"angry"},
+						}}
+o.s_SubClass.ArmorReactBleeding = false
+
+o.AiParams.ThrowTab =
+{
+    {
+        nil,				-- ThrowableItem
+        "attackground_1hand",		-- throwAnim
+        "r_l_dlo_k2",			-- throwItemBindTo
+        0.0,				-- throwMaxAngleYawDiff
+        0.0,				-- throwMaxAnglePitchDiff
+        Vector:New(0.0,0.0,0.0)		-- throwItemBindToOffset
+    },
+    {
+        "DemonSpell.CItem","spell","r_l_dlo_k2",30.0,45.0,Vector:New(0.0,0.0,-0.3)
+    },
+
+    {
+        nil,"flamewall","r_l_dlo_k2",30.0,45.0,Vector:New(0.0,0.0,-0.3)
+    },
+}
+
+o.AiParams.ThrowableIWalltem = "HellKing_WallPart.CItem"
+o.AiParams.ThrowableIWalltem_number = 4

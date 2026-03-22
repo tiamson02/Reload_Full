@@ -1,0 +1,6 @@
+o.Model = "Ai_Hellbound_BigCard"
+
+o.Scale = 1
+
+o.BaseObj = "CItem"
+o.takeDistance = 1.6

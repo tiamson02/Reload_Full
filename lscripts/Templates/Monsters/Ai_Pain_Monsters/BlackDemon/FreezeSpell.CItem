@@ -1,0 +1,97 @@
+o.Mesh = "pSphereShape1"
+o.Pack = "kamyk.dat"
+
+o.Scale = 0.002
+o.Restitution = 0.8 	-- sprezystosc
+o.LinearDamping = 0.0  -- tlumienie liniowe
+o.TimeToLive = 30 * 12
+o.fx = 'Ai_GolemFrozen_FX'
+o.damage = 35
+--===============================================================================================
+function o:OnPrecache()
+    Cache:PrecacheParticleFX(self.fx)
+end
+--===============================================================================================
+function o:OnCreateEntity()
+    ENTITY.EnableNetworkSynchronization(self._Entity,true,true)
+    ENTITY.SetSynchroString(self._Entity,"FreezeSpell.CItem")
+    ENTITY.RegisterChild(self._Entity,pfx)
+    ENTITY.EnableDraw(self._Entity,false)
+		self:PO_Create(BodyTypes.Simple,0.2,ECollisionGroups.Noncolliding)
+		ENTITY.PO_EnableGravity(self._Entity,false)
+		self.timer = 3
+		self:Client_OnCreateEntity(self._Entity)
+end
+--===============================================================================================
+function o:Client_OnCreateEntity(entity)
+		-- BIND PARTICLE
+    local fx = AddPFX(self.fx,0.8,Vector:New(0,0,0))
+    ENTITY.RegisterChild(entity,fx,true)
+    PARTICLE.SetParentOffset(fx,0,0,0,nil)
+
+		-- BIND SOUND
+		BindSoundToEntity(entity,"actor/samurai/samurai-fireball",8,40) 
+		
+		-- BIND PARTICLE
+    local wfx = AddPFX("Ai_Flamewarp_control",1.0,Vector:New(0,0,0))
+    ENTITY.RegisterChild(entity,wfx,true)
+    PARTICLE.SetParentOffset(wfx,0,0,0,nil)		
+
+    -- BIND TRAIL
+--    local t = ENTITY.Create(ETypes.Trail,"trail_spawn","t")
+    ENTITY.SetPosition(t,0,0,0)
+    ENTITY.AttachTrailToBones(entity,t)
+    WORLD.AddEntity(t)
+    
+    -- BIND LIGHT
+   	local obj = CloneTemplate("PlasmaGrenade_Light.CLight")
+		obj.Pos:Set(0,0,0)
+		obj:Apply()
+		ENTITY.RegisterChild(entity,obj._Entity,true)
+end
+--===============================================================================================
+function o:OnUpdate()
+	if self.timer then
+		self.timer = self.timer - 1
+		if self.timer < 0 then
+			self.timer = nil
+			ENTITY.PO_SetCollisionGroup(self._Entity, ECollisionGroups.HCGNormalNCWithSelf)
+			ENTITY.EnableCollisions(self._Entity, true)
+		end 
+	end
+end
+--===============================================================================================
+function o:OnCollision(x,y,z,nx,ny,nz,e)
+	if e then
+		local obj = EntityToObject[e]
+		if obj then
+			if obj.OnDamage then
+				AddAction({{"Customfade:30,30,150,3,140" }})	
+				obj:OnDamage(self.damage, self.ObjOwner)
+		        PlaySound3D("actor/samurai/samurai-fireball-hit",x,y,z)
+			end
+		else
+            		ENTITY.PO_Enable(self._Entity, false)
+			AddAction({{"Customfade:30,30,150,3,140" }})
+			WORLD.Explosion2(x,y,z, 20, 20, 20, AttackTypes.Fireball, 20)
+		end
+--------------------------------------------------------------------------------------
+    				-- light
+				   -- RGB, startoff, range, intensivity, fadein, fadestay, fadeout
+    AddAction({{"Light:a[1],a[2],a[3],50,70,205, 3, 12, 6, 0.05,0.2,0.2"}},nil,nil,x,y+1.5,z)
+--------------------------------------------------------------------------------------
+    if Game._EarthQuakeProc then
+        local g = Templates["Grenade.CItem"]
+        Game._EarthQuakeProc:Add(x,y,z, 8, g.ExplosionCamDistance, 1.5, 1.5, false)
+    end
+    -- special FX
+    SOUND.Play3D("weapons/grenadelauncher/weapon_grenade_explode",x,y,z,15,45)
+    SOUND.Play3D("Atmosphere/Glass/Glass_Small",x,y,z,15,45)
+    SOUND.Play3D("impacts/gib_frozen8",x,y,z,15,45)
+
+    AddPFX("FX_samurajshock",0.8,Vector:New(x,y,z))
+    AddPFX("SpawnCold",0.7,Vector:New(x,y,z))
+---------------------------------------------------------------------------
+	end
+	GObjects:ToKill(self)
+end

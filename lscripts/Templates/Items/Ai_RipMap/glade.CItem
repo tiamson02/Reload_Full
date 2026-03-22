@@ -1,0 +1,25 @@
+o.Mesh = "glade_Shape"
+o.Pack = "glade.dat"
+o.DestroyPack = "glade_broken.dat"
+o.Health = 100
+o.Scale = 0.3
+o.BaseScale = 0.3
+o.TestDeathZone = true
+o.Pinned = true
+o.Mass = 1000
+
+o.Destroy.ExplosionStrength = 170 	-- SILA WYBUCHU GEOMETRII
+o.Destroy.ExplosionDamage = 1 		-- SILA WYBUCHU NA POSTACIE
+o.Destroy.ExplosionRadius = 1 		-- ODLEGLOSC RAZENIA POSTACI
+o.Destroy.AverageDelay = 1
+o.Destroy.AverageVariation = nil
+o.Destroy.Strength = 140 		--ZAKRES WYWALENIA SZCZATEK
+o.Destroy.MinSpeedOnCollision = 13
+o.Destroy.LifetimeAfterExplosion = 10  	--SZCZATKI PO WYBUCHU
+o.SoundHitByBulletMiniGunOnly = true
+o.Destroy.Effect = "stone_crash_point"
+o.Destroy.EffectScale = 1
+
+function o:OnCreateEntity()
+	  self:PO_Create(BodyTypes.FromMesh,nil, ECollisionGroups.Fixed)
+end

@@ -1,0 +1,74 @@
+o.Mesh = "pSphereShape1"
+o.Pack = "meteor_caly.dat"
+
+o.demonHitDisable = true
+
+o.DestroyPack = "meteor_zlom.dat"
+o.Destroy.ExplosionStrength = 3500
+
+o.Destroy.Strength = 8000
+o.Destroy.ExplosionStrength = 5000
+o.Destroy.ExplosionDamage = 10
+o.Destroy.ExplosionRadius = 6
+o.Health = 50000
+o.Mass = 1000
+
+o.Destroy.AverageDelay = 0.0
+o.Destroy.AverageVariation = 0
+o.Destroy.MinSpeedOnCollision = 10
+o.Destroy.LifetimeAfterExplosion = 1.5
+
+o.Scale = 0.15
+o.Pos = Vector:New(0,0,-4)
+o.Restitution = 0.2
+o.speed = 100
+o._fx = 'or_lava'
+o.TimeToLive = 30 * 30
+o.earthqRange = 80
+o.earthqTime = 16
+o.earthqStren = 0.5
+o.soundBindPosY = 0
+o.NotCountable = true
+
+o.explSound = "actor/giant/giant_lapa_uderza_w_glebe"
+--============================================================================
+function o:OnPrecache()
+    Cache:PrecacheParticleFX(self._fx)    
+end
+--============================================================================
+function o:OnCollision(x,y,z,nx,ny,nz,e)
+	ENTITY.EnableCollisions(self._Entity, false)
+---------------------------------------
+	AddPFX("explo_mechrocket",1,Vector:New(x,y,z))
+---------------------------------------
+	self:OnDamage(self.Health, self)
+	Game._EarthQuakeProc:Add(x,y,z, 20, 20, 0.2, 1.5, 1.0)
+	ENTITY.PO_Enable(self._Entity, false)
+	SOUND.Play3D(self.explSound,x,y,z,30,160)
+	if self.point then
+		self.point:OnLaunch()
+		Game:Print("POINT!")
+	else
+		Game:Print("NO POINT!")
+	end
+end
+--============================================================================
+function o:OnCreateEntity()
+	self:PO_Create(BodyTypes.FromMesh, nil, ECollisionGroups.Noncolliding)
+	if self._fx then
+		self:BindFX(self._fx, 0.1, -1)
+	end
+	self.timer = 10
+	self:BindSound("misc/fontain-blowupmetheor")
+end
+--============================================================================
+function o:OnUpdate()
+	if self.timer then
+		self.timer = self.timer - 1
+		if self.timer < 0 then
+			ENTITY.PO_SetCollisionGroup(self._Entity, ECollisionGroups.HCGNormalNCWithSelf)
+			ENTITY.EnableCollisions(self._Entity, true, 0.3, 8, 0.3)
+			self.timer = nil
+		end
+	end
+end

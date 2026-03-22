@@ -1,0 +1,20 @@
+-- Special enemy version from Supernatural
+o.BaseObj = "Fire_Spectre.CActor"
+o.Health = 180
+o.WalkSpeed = 12.0
+o.RunSpeed = 3.0
+o.RotateSpeed = 18
+o.throwHeart = "electro"
+o.Animation = "idle_rozwiazany"
+o.disableFreeze = true
+o.notBleeding = true
+-------
+o.NoSlowed = true
+o.NoReincarnation = true
+-------
+o.DeadAnimChance = 0
+o.DeathTimer = 40
+o.shadow = 0
+o.meshestable = {'polySurfaceShape1149','polySurfaceShape1148','polySurfaceShape1153','polySurfaceShape1151','polySurfaceShape1158','polySurfaceShape1159',
+		 'polySurfaceShape1137','polySurfaceShape1177','polySurfaceShape1160','polySurfaceShape1232','polySurfaceShape1234','polySurfaceShape1152',
+		 'polySurfaceShape1150','polySurfaceShape1183','polySurfaceShape1179','polySurfaceShape1180','polySurfaceShape1181','polySurfaceShape1182'}

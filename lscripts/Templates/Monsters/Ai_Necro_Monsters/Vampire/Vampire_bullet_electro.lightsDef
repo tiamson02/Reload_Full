@@ -1,0 +1,4 @@
+o.s_SubClass.LightDefinitions = {
+	-- "template, "joint", {x,y,z}, r,g,b, range, intensity
+	{"SpawnLight.CLight", nil, {0, 2, 0}, nil, nil, nil, 5, 5},
+}

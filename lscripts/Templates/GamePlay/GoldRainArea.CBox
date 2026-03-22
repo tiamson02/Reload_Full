@@ -1,0 +1,57 @@
+o.GoldCount = 1500
+o.Frozen = false
+o.GoldTemplate = "CoinG.CItem"
+o.GoldScale = { 1, 1 }
+o.NextGoldTime = { 1, 2}
+o.ActiveWhenPlayerInside = true
+------------
+o.ABoxColor = Color:New(120,180,250,0)
+o.ABoxLineColor = Color:New(255,128,64,0)
+------------
+--======================================================================
+function GoldRainArea:OnApply()     	    
+    self._GoldDelay =  0
+end
+--======================================================================
+function GoldRainArea:OnLaunch(b)
+    self._launched = b 
+end
+--======================================================================
+function GoldRainArea:Update()
+    
+    if self.GoldCount <= 0 then 
+        GObjects:ToKill(self)
+        return 
+    end
+    
+    if (not self.Frozen and self.ActiveWhenPlayerInside and self:IsInside(PX,PY,PZ) )  or self._launched then
+        if self._GoldDelay <= 0 then
+            -- LaunchMeteor
+            self.GoldCount = self.GoldCount - 1
+            local w,h,d = self.Size.Width/2, self.Size.Height/2, self.Size.Depth/2
+            
+            local v = Vector:New( self.Pos.X+FRand(-w,w), self.Pos.Y+h, self.Pos.Z+FRand(-d,d) )
+            
+			local obj = GObjects:Add( TempObjName(),CloneTemplate(self.GoldTemplate) )
+			obj.Pos = Clone(v)
+			obj.Scale = 0.2
+			obj:Apply()
+            
+			obj.soundBindPosY = 200
+			obj.mode = 4
+            
+            self._GoldDelay = math.random( self.NextGoldTime[1], self.NextGoldTime[2] )
+        else
+            self._GoldDelay = self._GoldDelay -1
+        end
+    end
+end
+--======================================================================
+function GoldRainArea:FillItems()  
+    tmp_tab = {}  
+    local tab = FS.FindFiles("../Data/LScripts/Templates/Items/*.CItem",1,0)     
+    
+    for i,v in tab do      
+      table.insert( tmp_tab, v )      
+    end  
+end

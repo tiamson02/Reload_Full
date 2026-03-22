@@ -1,0 +1,4 @@
+o.Model = "skull_necklace2"
+o.Scale = 1
+o.Health = 10000
+o.Immortal = true

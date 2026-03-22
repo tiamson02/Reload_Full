@@ -1,0 +1,21 @@
+o.Mesh = "sm_en_col_vase_01_01shape"
+o.Pack = "vase_04.dat"
+o.DestroyPack = "vase_04_broken.dat"
+o.Scale = 0.18
+o.Health = 2
+o.Mass = 60
+o.Destroy.ExplosionStrength = 0
+o.Destroy.AverageDelay = 0
+o.Destroy.AverageVariation = 0
+o.Destroy.Strength = 8
+o.Destroy.Effect = "explode_dust"
+o.Destroy.EffectScale = 0.3
+o.Destroy.Treasures = {Coins = {3,'g'}}
+o.Destroy.MinSpeedOnCollision = 10
+o.SoundHitByBulletMiniGunOnly = true
+o.OnInitTemplate = CItem.StdOnInitTemplate
+o.s_SubClass.SoundsDefinitions = {path = "impacts/",SoundImpact = {samples = {"figure-stone-impact1","figure-stone-impact2"}},DestroySound = {samples = {"ceramic-crash1","ceramic-crash2","ceramic-crash5","ceramic-crash3","ceramic-crash4","ceramic-crash6"}},SoundHitByBullet = {samples = {"bullet-stone","bullet-stone2","bullet-stone3","bullet-stone4",}}}
+
+function VaseHD2:OnCreateEntity()
+self:PO_Create(BodyTypes.FromMesh)
+end

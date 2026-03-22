@@ -1,0 +1,20 @@
+o.Mesh = "sm_en_Vase_04_01"
+o.Pack = "Ai_Vase_DA.dat"
+o.DestroyPack = "Ai_Vase_DA_destroy.dat"
+o.Scale = 0.07
+o.Health = 80
+
+o.Destroy.ExplosionStrength = 0
+o.Destroy.AverageDelay = 1
+o.Destroy.AverageVariation = nil
+o.Destroy.Strength = 120
+o.Destroy.Effect = "stone_crash_nawa_test"
+o.Destroy.EffectScale = 0.8
+o.Destroy.Treasures = 
+{
+    Coins  = {4, 'g'},
+}
+o.Destroy.MinSpeedOnCollision = 12
+o.Destroy.ExplosionDamage = 0
+o.Destroy.ExplosionRadius = 0
+o.Destroy.LifetimeAfterExplosion = 5

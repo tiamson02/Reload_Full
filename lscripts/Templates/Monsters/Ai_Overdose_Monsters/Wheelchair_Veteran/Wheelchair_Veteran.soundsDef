@@ -1,0 +1,73 @@
+o.s_SubClass.SoundsDefinitions = {
+	hit = {
+		samples = {'hellbv3-hit1','hellbv3-hit2','hellbv3-hit3','hellbv3-hit4'},
+		dist1 = 30,
+		dist2 = 70,
+	},
+	run = {
+		samples = {'hellb-run1_1','hellb-run2_2','hellb-run1_2','hellb-run2_1'},
+		dist1 = 10,
+		dist2 = 40,
+	},
+	shot = {
+		samples = {'hellbv3_shot'},
+		dist1 = 16,
+		dist2 = 52,
+	},
+	bodyfalls = {
+		samples = {'hellbv3-boddyfalls1','hellbv3-boddyfalls2'},
+		dist1 = 16,
+		dist2 = 60,
+	},
+	atak1hit = {
+		samples = {'hellbv3_atakhit1','hellbv3_atakhit2','hellbv3_atakhit3'},
+		dist1 = 10,
+		dist2 = 30,
+		disablePitch = true,
+	},
+	atak1swish1 = {
+		samples = {'hellbv3_swish1'},
+		dist1 = 10,
+		dist2 = 30,
+		disablePitch = true,
+	},
+	atak1swish2 = {
+		samples = {'hellbv3_swish2'},
+		dist1 = 10,
+		dist2 = 30,
+		disablePitch = true,
+	},
+	atak1missed = {
+		samples = {'hellbv3_pipe-onground2','hellbv3_pipe-onground1',},
+		dist1 = 5,
+		dist2 = 30,
+		disablePitch = true,
+	},
+	weaponlost = {
+		samples = {'hellbv3_weapon-lost3','hellbv3_weapon-lost4'},
+		dist1 = 16,
+		dist2 = 60,
+	},
+
+	death = {
+		samples = {"hellbv3-death1","hellbv3-death2","hellbv3-death3"},
+		dist1 = 16,
+		dist2 = 60,
+	},
+
+   damage = {
+		samples = {'hellbv3_pipe-hit'},
+	},
+
+	wheel = {
+		samples = {'hellbv3_wheel1','hellbv3_wheel2','hellbv3_wheel3','hellbv3_wheel4'},
+		dist1 = 10,
+		dist2 = 30,
+	},
+
+	onAttackOnce = {
+		samples = {'hellbv3-halt3', 'hellbv3-halt4', 'hellbv3-halt1', 'hellbv3-halt2'},
+		dist1 = 30,
+		dist2 = 70,
+	},
+}

@@ -1,0 +1,4 @@
+o.BaseObj = "Fireplace01.CItem"
+
+o.Pack = "Fireplace02.dat"
+o.Mesh = "Fireplace02_Shape"

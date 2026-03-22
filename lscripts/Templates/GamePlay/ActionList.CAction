@@ -1,0 +1,36 @@
+o.Pos = Vector:New(0,0,0)
+o.Actions = {}
+o.ActionsEx = {}
+
+o.Tick = nil
+
+--============================================================================
+function ActionList:RestoreFromSave()  
+   self.Tick = nil
+end
+--============================================================================
+function ActionList:Apply() 
+end
+--============================================================================
+function ActionList:OnLaunch(obj)
+
+	if obj then			
+        	obj:LaunchAction(self.Actions)
+        	obj:LaunchAction(self.ActionsEx)
+    	else
+		
+		local action = {}    
+		for i,v in self.Actions do
+			table.insert(action,{v})
+		end
+		
+		AddAction( action,self,"p._ToKill" )
+
+		local actionEx = {}    
+		for i,v in self.ActionsEx do
+			table.insert(actionEx,{v})
+		end
+		
+		AddAction( actionEx,self,"p._ToKill" )
+    end
+end

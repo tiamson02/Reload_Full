@@ -1,0 +1,3 @@
+o.BaseObj = "rain.CParticleFX"
+o.Effect = "rain_japan"
+o.Pos = Vector:New(35.4746,24.5547,120.839)

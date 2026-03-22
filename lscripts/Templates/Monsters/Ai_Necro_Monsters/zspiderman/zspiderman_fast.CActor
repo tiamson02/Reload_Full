@@ -1,0 +1,7 @@
+o.BaseObj = "zspiderman.CActor"
+o.WalkSpeed = 1
+o.RunSpeed = 2
+o.NeverWalk = true
+o.Zspiderman_ressurect = false
+
+o.AiParams.aiGoals = {"idle", "attack", "closeAttack", "hunt",  "hear" }

@@ -1,0 +1,152 @@
+o.s_SubClass.SoundsDefinitions = 
+{
+    path = "weapons/Assault-Rifle",
+    dist1   = 15,
+    dist2   = 50,
+    disablePitch = true,
+-------------------------------------------------------------------------------------
+-- WeaponRespect
+-----------------------
+    rtf_show			= {path = "weapons/Ai_WeaponRespect/rtf", samples = {"rtf_show"}},
+
+    rtf_startflame		= {path = "weapons/Ai_WeaponRespect/rtf", samples = {"rtf_startflame"}},
+
+    rtf_clip_in_squeak		= {path = "weapons/Ai_WeaponRespect/rtf", samples = {"rtf_clip_in_squeak"}},
+
+    weapon_rifle_blower		= {path = "weapons/Assault-Rifle", samples = {"weapon_rifle_blower"}},
+
+    rtf_switch_1		= {path = "weapons/Ai_WeaponRespect/rtf", samples = {"rtf_switch_1"}},
+
+    rtf_switch_2		= {path = "weapons/Ai_WeaponRespect/rtf", samples = {"rtf_switch_2"}},
+
+    rtf_rotate1			= {path = "weapons/Ai_WeaponRespect/rtf", samples = {"rtf_rotate1"}},
+
+    rtf_foley_start		= {path = "weapons/Ai_WeaponRespect/rtf", samples = {"rtf_foley_start"}},
+
+-----------------------
+
+    weapon_generic_Foley	= {path = "weapons/Ai_WeaponRespect", samples = {"weapon_generic_Foley"}},
+
+    weapon_generic_deploy	= {path = "weapons/Ai_WeaponRespect", samples = {"weapon_generic_deploy"}},
+
+------------------------------------------------------------------------
+-- Upgrade
+-----------------
+
+    rifle_shot_supressor = {path = "weapons/Assault-Rifle/RTF_Upgrade", samples = {"rtf_shot_supressor"}},
+
+    rtf_shot_supressor_r = {path = "weapons/Assault-Rifle/RTF_Upgrade", samples = {"rtf_shot_supressor_r_1","rtf_shot_supressor_r_2","rtf_shot_supressor_r_3"}},
+
+    rft_bolt_release = {path = "weapons/Assault-Rifle/RTF_Upgrade", samples = {"rft_bolt_release"}},
+
+    rft_bolt_back = {path = "weapons/Assault-Rifle/RTF_Upgrade", samples = {"rft_bolt_back"}},
+
+    rtf_change_rapidfire = {path = "weapons/Assault-Rifle/RTF_Upgrade", samples = {"rtf_change_rapidfire_1","rtf_change_rapidfire_2","rtf_change_rapidfire_3"}},
+
+    rft_cloth = {path = "weapons/Assault-Rifle/RTF_Upgrade", samples = {"rft_cloth_1","rft_cloth_2","rft_cloth_3"}},
+
+    rtf_rifle_cloth = {path = "weapons/Assault-Rifle/RTF_Upgrade", samples = {"rtf_rifle_cloth_1","rtf_rifle_cloth_2","rtf_rifle_cloth_3","rtf_rifle_cloth_4","rtf_rifle_cloth_5"}},
+
+    rtf_pistons_move = {path = "weapons/Assault-Rifle/RTF_Upgrade", samples = {"rtf_pistons_move_1","rtf_pistons_move_2","rtf_pistons_move_3","rtf_pistons_move_4"}},
+
+    rtf_change_supressor = {path = "weapons/Assault-Rifle/RTF_Upgrade", samples = {"rtf_change_supressor_1","rtf_change_supressor_2","rtf_change_supressor_3","rtf_change_supressor_4","rtf_change_supressor_5"}},
+
+    rtf_barrel_ready = {path = "weapons/Assault-Rifle/RTF_Upgrade", samples = {"rtf_barrel_ready_1","rtf_barrel_ready_2","rtf_barrel_ready_3","rtf_barrel_ready_4","rtf_barrel_ready_5"}},
+
+    rtf_mag_clipse = {path = "weapons/Assault-Rifle/RTF_Upgrade", samples = {"rtf_mag_clipse_1","rtf_mag_clipse_2","rtf_mag_clipse_3"}},
+
+    rtf_mag_enter = {path = "weapons/Assault-Rifle/RTF_Upgrade", samples = {"rtf_mag_enter_1","rtf_mag_enter_2","rtf_mag_enter_3"}},
+
+    rtf_cooland = {path = "weapons/Assault-Rifle/RTF_Upgrade", samples = {"rtf_cooland"}},
+
+------------------------------------------------------------------------
+-- Fire
+-----------------
+    rifle_shot = 
+    {
+        samples = {"weapon_rifle_shoot_alt"},
+    },
+
+    rtf_rapidfire = 
+    {
+        samples = {"rtf_rapidfire_1","rtf_rapidfire_2","rtf_rapidfire_3"}, --{"rtf_rapidfire_1","rtf_rapidfire_2","rtf_rapidfire_3","rtf_rapidfire_4"},
+    },
+
+    rifle_shell = 
+    {
+    path = "weapons/Ai_Shells",
+        samples = {"weapon_rifle_shell1","weapon_rifle_shell2","weapon_rifle_shell3","weapon_rifle_shell4"},
+    },
+    rifle_reload = 
+    {
+        samples = {"weapon_rifle_reload"},
+    },
+
+    low_ammo = 
+    {
+    path = "weapons/Ai_LowAmmo",
+        samples = {"bgun_low_ammo"}
+    },
+------------------------------------------------------
+-- Alt Fire
+----------------------------
+    flame_start = 
+    {
+        samples = {"flametrower-start"},
+    },
+    flame_startburning = 
+    {
+        samples = {"flametrower_blowfire-start"},
+    },
+    flame_stop = 
+    { 
+        samples = {"flametrower-stop"},
+    },
+    flame_loop = 
+    {
+        samples = {"flametrower-loop"},
+    },
+
+    blower_reload =
+    {
+        samples = {"weapon_rifle_blower"},
+    },
+---------------------------------
+-- Others
+--------------
+
+    Combo_Fire = 
+    {
+        path = "weapons/Necro_Weapons/PlayerDragon",
+        samples = {"dragon_fireball1","dragon_fireball2","dragon_fireball3","dragon_fireball4","dragon_fireball5"},
+    },
+
+    out_of_ammo = 
+    {
+        samples = {"weapon_rifle_empty"},
+    },
+    bullet_hit_wall = 
+    {
+        path = "impacts",
+        samples = {"bullet-stone","bullet-stone2","bullet-stone3","bullet-stone4",
+                    "ricochet1","ricochet2","ricochet3","ricochet4"},
+    },
+     bullet_hit_water = 
+    {
+        path = "impacts",
+        samples = {"bullet-water1","bullet-water2","bullet-water3","bullet-water4",
+                    "bullet-water5"},
+    },
+
+    zoom_in = 
+    {
+    path = "weapons/BoltGunHeater",
+        samples = {"zoom-in"},
+    },
+
+    zoom_loop = 
+    {
+    path = "weapons/BoltGunHeater",
+        samples = {"zoom-loop"},
+    },
+}

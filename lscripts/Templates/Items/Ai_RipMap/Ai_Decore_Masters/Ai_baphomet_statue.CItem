@@ -1,0 +1,5 @@
+o.Mesh = "baphomet_statue"
+o.Pack = "Ai_baphomet_statue.dat"
+o.Scale = 0.15
+o.Pinned = true
+o.OnInitTemplate = CItem.StdOnInitTemplate

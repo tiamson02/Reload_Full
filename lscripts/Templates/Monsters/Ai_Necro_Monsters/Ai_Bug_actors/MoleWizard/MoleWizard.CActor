@@ -1,0 +1,246 @@
+o.Model = "MoleWizard"
+o.Scale = 1
+o.Health = 200
+o.CreatePO = true
+o.WalkSpeed = 1.5
+o.RunSpeed = 6
+o.RotateSpeed = 5
+o.throwHeart = false
+o.stakeCanHitNotLinkedJoint = true
+o.flamerFX = "molewizardflame"
+o.flamerFXScale = 0.4
+o.flameDamage = 7
+o.spawnFX = "zombie_spawn"
+o.spawnTemplate = "Vampire.CActor"
+o.ImmuneToKillAction = true
+o.DisiableVisTestWhenDead = true
+
+o.disableFreeze = true
+-----------------------------------------------------
+-- przy wylaczonym AI nie nastepuje teleportacja !!!
+-----------------------------------------------------
+o.spawnMinRadius=4  			-- minimalna odleglosc spawnowania przeciwnikow
+o.spawnMaxRadius=8  			-- maksymalna odleglosc spawnowania przeciwnikow
+--o.spawnActivationRadius=18  		-- odleglos ponizej ktorej nastepuje przejscie do trybu spawn
+o.spawnIntervalTime=10  		-- czestotliwosc spawnowania przeciwnikow
+o.spawnAngle=360    			-- zakres katowy spawnowania przeciwnikow
+o.spawnSymmetry=true			-- czy spawnowanie ma byc smetryczne, jak tak, to spawnAngle jest dzielone na 3 i nastepuje rownomierne rozlozenie spawnowanych przeciwnikow
+o.spawnEnemiesCount=3       -- liczba spawnowanych przeciwnikow za jednym razem
+o.spawnGroupsCount=3        -- ile razy MoleWizard bedzie spawnowal grupe przeciwnikow o liczbie spawnEnemiesCount
+o.spawnEnabled=false         -- czy spawnowanie jest aktywne
+
+o.teleportAreaUse=false     -- czy teleportowac sie po sciezce
+o.teleportArea=""           -- sciezka kolejnych punktow teleportacji
+o.teleportRandomWithArea=false  -- czy po podejsciu gracza do mola teleportowac sie w losowe miejsce czy do nastepnego punktu w sciezce
+o.teleportDist=15           -- jezeli gracz znajdzie sie blizej niz ta wartosc to nastepuje teleport
+o.teleportMinTime=6           -- jezeli gracz znajdzie sie blizej niz ta wartosc to nastepuje teleport
+o.teleportYEpsilon=0         -- tolerancja wysokosci nowo znalezionego punktu 
+o.fireballDistance=25       -- odleglosc ponizej ktorej nastepuej atak ogniem
+
+o.SpawnFromCrouch = false
+o.Animation = "idle"
+
+o.HitAlwaysStop = true
+o.BreakWalkActionWhenNearPlayer = 17 -- odleglosc, przerywa akcje typu Run i atakuje (default 5)
+
+o.s_Physics = {
+    BodyType = BodyTypes.Fatter,
+    Mass     = 800,
+}
+
+o.s_SubClass = {
+    rotateHead = 3.1415 * 0.1,			-- zakres
+    rotateHeadBone = "Neck",
+    rotateHeadMaxSpeed = 0.2,
+    SoundDir = "MoleWizard",
+	Animations = {
+		idle    = {1.0, false, {
+            {0.1,"StopFlame"},
+            {0.1,"SpawnFXDie"},
+        }},
+        
+		bad_condition    = {0.6, false, {
+            {0.1,"StopFlame"},
+            {0.1,"SpawnFXDie"},
+        }},
+        
+		fly     = {1.0, false,{
+            {0.1,"StopFlame"},
+            {0.1,"SpawnFXDie"},
+        }},
+		hit1 = {1.0, false,{
+            {0.1,"StopFlame"},
+            {0.1,"SpawnFXDie"},
+	    {0.1,'PlaySound',"hit_voice"},
+        }},
+        hit2 = {1.0, false,{
+            {0.1,"StopFlame"},
+            {0.1,"SpawnFXDie"},
+	    {0.1,'PlaySound',"hit_voice"},
+        }},
+		fireball = {1.0, false,{                                            
+            {1.1,"StartFlame"},
+            {2.0,"StopFlame"},
+	    {0.0,'PlaySound',"fireball"},
+	    {0.0,'PlaySound',"fireball_voice"},
+		{0.2,'PlaySound',"fireball_ambient"},
+            }},
+        
+        awake = {1.0, false,{
+            {0.1,"SpawnFXDie"},
+            {0.9,"SpawnStart"},
+	    {0.0,'PlaySound',"awake"},
+	    {0.0,'PlaySound',"awake_voice"},
+            }},
+        strafeLeft = { 1.0, false },
+        strafeRight = { 1.0, false},        
+    },
+
+	RagdollCollisions = {
+		MinStren = 4.2,
+		MinTime = 0.6,
+		Bones = {
+				{"Neck", "bodyfalls", true},		-- joint, {sound}, blood
+				{"gun","weaponlost",false},
+			}
+	},
+    notBleedingJoints = {
+		gun = {},
+    },
+
+	Hits = {"hit1", "hit2"},
+	ragdollJoint = "root",
+	Ambients = {"idle"},
+	run = {"fly"},
+
+    
+	--BreakableJoints = {},
+	DeathJoints = {
+	    'k_ogo','k_zebra','k_ramiona',
+	    'n_p_kolano','n_l_kolano',
+	    'dlo_prawa_root','dlo_lewa_root','s_p_kostka','s_l_kostka',
+	    'r_p_lokiec', 'r_l_lokiec',
+	},
+
+    gibFX = "gibExplosion",
+	GibEmitters = {
+				{"n_p_biodro","FX_gib_blood",-1},
+				{"n_l_biodro","FX_gib_blood",-1},
+				{"r_l_bark","FX_gib_blood",-1},
+				{"r_p_bark","FX_gib_blood",1},
+				{"r_p_bark_root","FX_gib_blood",1},
+				{"r_l_bark_root","FX_gib_blood",-1},
+				{"Neck","FX_gib_blood",-1},
+    },
+	gibShader = "palskinned_bloody",
+    	
+	GibExplosionStrength = 7000,
+	GibExplosionRange = 2.0,
+	GibExplosionDeltaY = -1.0,
+	
+    RagdollCollisionsGib = {
+        MinStren = 6.0,
+        MinTime = 0.8,
+        Bones = {
+				{"n_l_biodro", "gibSplash", true},
+				{"n_p_biodro", "gibSplash", true},
+				{"r_l_bark", "gibSplash", true},
+				{"r_p_bark", "gibSplash", true},
+				{"r_p_bark_root", "gibSplash", true},
+				{"r_l_bark_root", "gibSplash", true},
+				{"Neck", "gibSplash", true},
+				{"gun","weaponlost",false},
+			},
+    },
+}
+
+
+o.DeathTimer = 1
+o.PinAfterdeathTime = 30
+
+o.AiParams = {}
+o.AiParams.aiGoals = {"MoleIdle","MoleFireballAttack",--[["MoleSpawnAttack","MoleTeleport",--]]"hear"}--,"attack","hear","hunt"}
+o.AiParams.viewDistance = 40			-- zasieg widzenia
+o.AiParams.viewAngle = 90				-- kat widzenia
+o.AiParams.viewDistance360 = 20			-- zasieg widzenia z katem widzenia 360 stopni
+    
+o.AiParams.hearing = 1.0				-- zasieg sluchu
+o.AiParams.perception = 1.0				-- szansa uslyszenia halasu
+o.AiParams.walkStep = 7.0
+
+o.AiParams.GuardStill = false			-- true, nie bedzie sie poruszal w trybie guard
+o.AiParams.guardAngle = {0,0}			-- (min, max) kat o jaki sie nie bedzie sie poruszal w "idle"
+o.AiParams.guardAngleRandom = true
+o.AiParams.guardChangePosition = {30,60}-- (min, max) dlugosc pauzy pomiedzy obrotami
+o.AiParams.guardRange = 30				-- max. zasieg patrolu
+--o.AiParams.useOnlyWaypointsWhenGuard = false	-- wykorzystuje tylko WayPointy przy chodzeniu w trybie guard
+o.AiParams.stopAfterWalking = 1			-- szansa zatrzymania po przejsciu do kolejnego punktu
+o.AiParams.stopAfterWalkingTime = {30,90}	-- (min, max) czas zatrzymania
+
+--o.AiParams.walkArea = ""
+o.AiParams.walkAreaRandom = false
+o.AiParams.WalkAreaWhenAttack = true
+o.AiParams.FinishMovementBeforeAttack = false	-- atakuje dopiero gdy dojdzie do wczesniej zaplanowanego punktu
+
+o.AiParams.changePosAfterFire = 0.84		-- szansa, ze zmieni pozycje po strzale
+o.AiParams.delayBetweenAttacks = 26
+o.AiParams.moveDisplacement = 2.0
+
+o.AiParams.chanceOfEscapeAfterFire = 0.0	-- szansa, ze moster ucieknie po strzale
+o.AiParams.escapeTime = 120			-- typowy czas ucieczki
+
+o.AiParams.updateSpeed = 0.33
+o.AiParams.alwaysSee = false
+o.AiParams.huntPlayer = false
+    
+o.AiParams.doNotRotateWhenShooting = false
+o.AiParams.soundAmbientDelay = 4
+
+o.AiParams.teleportHidePFX = "MoleWizard_teleport"
+o.AiParams.teleportShowPFX = "MoleWizard_show"
+
+o.AiParams.weapon = {
+		bulletsPerShot = 1,
+		maxDist = 40,
+		minDist = 2.0,
+		spreadAngle = 2.0,
+		damagePerBullet = 5,
+		PO_HitForce = 333,
+		maxYaw = 45,				-- maksymalna odchylka broni lewo/prawo w stos. do kata patrzenia
+		maxPitch = 45,				-- maksymalna odchylka broni gora/dol
+		fireParticle = "shot",	
+		fireParticleSize = 0.2,
+	}
+o.AiParams.weaponBindPos = "gun"					-- skad wylatuja pociski (i Particle)
+o.AiParams.weaponBindPosShift = Vector:New(0,0,1)
+o.AiParams.confused = false                             --czy atakuje wszystkich dookola
+
+
+o.minimumTimeBetweenHitAnimation = 12
+o.shadow = 128
+
+o.AiParams.continousAttack = true
+
+o.burnPFX = "ssburn"
+o.burnPFXSize = 0.15
+
+o.AiParams.hideMesh = nil
+
+o.AiParams.burningWalkSpeedGain = 1.2
+o.AiParams.burningHealthGain = 2
+o.canBurn = true
+
+--o.AiParams.FarAttack={"FarAttack"}
+
+-- bliski atak --
+
+o.AiParams.attackRange = 4.8
+o.AiParams.weaponDamage = 25
+o.AiParams.attackRangeAngle = 80
+
+--
+o.AiParams.findPathSpeed = 0.08      -- domyslnie jest 0.14 (czyli 30 razy na sek. z szansa 0.14 jest wyliczna sciezka do playera)
+
+o.StompTimeOut = 12
+o.StompRange = 30
+o.CameraM = 0.2

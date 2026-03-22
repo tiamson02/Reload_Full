@@ -1,0 +1,9 @@
+o.Volume = 170
+o.Falloff.Start = 15
+o.Falloff.End = 35
+o.Interval = 5
+o.EnvironmentIntensity = 6
+o.RandomShift = 1
+o.BaseObj = "CSound"
+o.Sound = "atmosphere/animals/ambient_frog01;atmosphere/animals/ambient_frog02;atmosphere/animals/ambient_frog03;atmosphere/animals/ambient_frog04;c8l04_dead_march/frog1;c8l04_dead_march/frog2;c8l04_dead_march/frog3;c8l04_dead_march/frog4"
+o.Pos = Vector:New(710.64086914063,-2.0580444335938,275.607421875)

@@ -1,0 +1,11 @@
+o.Mesh = "key_MoleBeast_Shape"
+o.Pack = "key_MoleBeast.dat"
+o.Scale = 0.1
+o.rotationAngle = Vector:New(1,2,3)
+--o.PickUpFirst = true
+o.UseDistance = 2
+o.takeDistance = 1.5
+o.BaseObj = "CItem"
+
+o.Pinned = false
+o.DisableLights = false

@@ -1,0 +1,15 @@
+o.BaseObj = "VampireBeast.CActor"
+o.Health = 4000
+
+function o:OnCreateEntity()
+	self._time=INP.GetTime()
+	    MDL.SetTexture(self._Entity, "VampireBeast_1", "VampireBeastHell_1")
+	    MDL.SetTexture(self._Entity, "VampireBeast_2", "VampireBeastHell_2")
+	    MDL.SetTexture(self._Entity, "VampireBeast_3", "VampireBeastHell_3")
+end
+
+o.s_SubClass.xchgTextures = {
+		{"VampireBeast_1", "VampireBeastHell_1"},
+		{"VampireBeast_2", "VampireBeastHell_2"},
+		{"VampireBeast_3", "VampireBeastHell_3"},
+	}

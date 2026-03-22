@@ -1,0 +1,32 @@
+SlabDoor.s_Editor["Actions.OnOpen.[new]"]   = { "TextEdit" }
+SlabDoor.s_Editor["Actions.OnClose.[new]"]   = { "TextEdit" }
+
+SlabDoor.s_Editor["Actions.OnOpenEnd.[new]"]   = { "TextEdit" }
+SlabDoor.s_Editor["Actions.OnCloseEnd.[new]"]   = { "TextEdit" }
+
+SlabDoor.s_Editor["Portals.[new]"] = { "ComboBox", "Templates['SlabDoor.CItem'].FillPortals" }
+SlabDoor.s_Editor["AntiPortals.[new]"] = { "ComboBox", "Templates['SlabDoor.CItem'].FillAntiPortals" }
+SlabDoor.s_Editor["Appearance1Door"] = { "ComboBox", "Templates['SlabDoor.CItem'].FillAppearance" }
+SlabDoor.s_Editor.MoveType = { "ComboBox", "Templates['SlabDoor.CItem'].FillMoveTypes" }
+
+function SlabDoor:FillPortals()
+    tmp_tab = WORLD.EnumeratePortals()
+    table.insert(tmp_tab,1,"-remove-")    
+end
+
+function SlabDoor:FillAntiPortals()
+    tmp_tab = WORLD.EnumerateAntiPortals()
+    table.insert(tmp_tab,1,"-remove-")    
+end
+
+function SlabDoor:FillAppearance()
+    tmp_tab = {"SilosCover","Doom_door_metal","Doom_door_lion","Setka_Vorota","Slab", "Gate_crate",  "door_1_wooden", "door_2_steel_wooden", "door_3_steel", "door_3_steel_resized", "door_4_round", "door_5_steel_round", "door_6_wooden_round", 
+    "doors_9_steel_crate", "doors_10_double_left", "doors_10_double_right", "doors_11_big_steel_crate", "doors_12_crate", "doors_13_bars_floor", "doors_14", "doors_15_bunker", "doors_16_cage", "doors_18_vampiric_bars", 
+    "doors_19_steel_ornament","doors_20_hatch_v1","doors_21_hatch_v2", "doors_22_doorlab", "door_23_wavy_brass", 
+    "doors_25_huge_gate", "doors_26_onewinggate", "doors_9_steel_crate_v02", "doors_9_steel_crate_v03", "doors_29_WaterGateLeft", "doors_29_WaterGateRight", "doors_28_Tunnel2wingedGateRight", 
+    "doors_28_Tunnel2wingedGateLeft"}
+end
+
+function SlabDoor:FillMoveTypes()
+    tmp_tab = { "Horizontal", "Vertical" }
+end

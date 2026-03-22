@@ -1,0 +1,8 @@
+o.Corona.MinSize = 4
+o.Corona.Enabled = true
+o.Texture = "okno"
+o.Alpha = 0.2
+o.Color = Color:New(211,196,163,0)
+o.BaseObj = "CBillboard"
+o.Size = 7
+o.Pos = Vector:New(169.49658203125,16.634765625,21.88623046875)

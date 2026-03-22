@@ -1,0 +1,4 @@
+o.BaseObj = "kolumienka_lvl9.CItem"
+o.DisableLights = true
+o.Health = 450
+o.Scale = 0.5

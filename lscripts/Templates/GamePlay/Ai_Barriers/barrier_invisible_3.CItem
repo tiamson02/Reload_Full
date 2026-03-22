@@ -1,0 +1,4 @@
+o.Mesh = "notrace_invisible_Shape"
+o.Pack = "barrier_invisible_3.dat"
+o.BaseObj = "barrier_invisible.CItem"
+o.Scale = 0.3

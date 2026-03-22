@@ -1,0 +1,8 @@
+o.Corona.DistScale = 100
+o.Corona.OffDistance = 7000
+o.Corona.MaxDistance = 2000
+o.Corona.Enabled = true
+o.Alpha = 1
+o.BaseObj = "Corona_Fog.CBillboard"
+o.Size = 700
+o.Pos = Vector:New(-833.953125,474.34375,204.703125)

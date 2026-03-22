@@ -1,0 +1,28 @@
+SlabDoorRot.s_Editor["Actions.OnOpen.[new]"]   = { "TextEdit" }
+SlabDoorRot.s_Editor["Actions.OnClose.[new]"]   = { "TextEdit" }
+
+SlabDoorRot.s_Editor["Actions.OnOpenEnd.[new]"]   = { "TextEdit" }
+SlabDoorRot.s_Editor["Actions.OnCloseEnd.[new]"]   = { "TextEdit" }
+
+SlabDoorRot.s_Editor["Portals.[new]"] = { "ComboBox", "Templates['SlabDoorRot.CItem'].FillPortals" }
+SlabDoorRot.s_Editor["AntiPortals.[new]"] = { "ComboBox", "Templates['SlabDoorRot.CItem'].FillAntiPortals" }
+SlabDoorRot.s_Editor["AppearanceRot"] = { "ComboBox", "Templates['SlabDoorRot.CItem'].FillAppearance" }
+
+
+function SlabDoorRot:FillPortals()
+    tmp_tab = WORLD.EnumeratePortals()
+    table.insert(tmp_tab,1,"-remove-")    
+end
+
+function SlabDoorRot:FillAntiPortals()
+    tmp_tab = WORLD.EnumerateAntiPortals()
+    table.insert(tmp_tab,1,"-remove-")    
+end
+
+function SlabDoorRot:FillAppearance()
+    tmp_tab = {"Slab", "Gate_crate", "gate_fence", "gate_spiked", "door_1_wooden", "door_2_steel_wooden", "door_3_steel", "door_3_steel_resized", "door_4_round", "door_5_steel_round", "door_6_wooden_round", 
+    "doors_9_steel_crate", "doors_9_steel_crate_v05", "doors_10_double_left", "doors_10_double_right", "doors_11_big_steel_crate", "doors_12_crate", "doors_13_bars_floor",
+    "doors_14", "doors_15_bunker", "doors_16_cage", "doors_17_gate_2_left", "doors_17_gate_2_right", "barb_wire_gate", "doors_19_steel_ornament", "doors_20_hatch_v1", "doors_21_hatch_v2", "doors_22_doorlab"
+    , "doors_26_onewinggate", "doors_27_steel_gate", "doors_9_steel_crate_v02", "doors_9_steel_crate_v03", "doors_27_steel_gate_v02", "doors_9_steel_crate_v04", "doors_30",
+    "doors_31_left", "doors_31_right", "doors_32", "doors_33_left", "doors_33_right" }
+end

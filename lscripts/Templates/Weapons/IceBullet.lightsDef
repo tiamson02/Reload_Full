@@ -1,0 +1,4 @@
+o.s_SubClass.LightDefinitions = {
+	-- "template, "joint", {x,y,z}, r,g,b, range, intensity
+	{"IceBall.CLight", nil, {0, 3, 0}, nil, nil, nil, 7, 3.5},
+}

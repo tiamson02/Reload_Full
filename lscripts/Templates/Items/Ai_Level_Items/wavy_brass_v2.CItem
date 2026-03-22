@@ -1,0 +1,8 @@
+o.Mesh = "wavy_brass_v2_Shape"
+o.Pack = "wavy_brass_v2.dat"
+o.Destroy.Strength = 50
+o.Scale = 0.3
+o.Mass = 10000
+o.Health = 10000
+o.Pinned = true
+o.Immortal = true

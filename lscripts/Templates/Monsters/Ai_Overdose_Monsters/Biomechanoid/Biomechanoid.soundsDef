@@ -1,0 +1,63 @@
+o.s_SubClass.SoundsDefinitions = {
+	bio_flame = {
+		samples = {"biomech_flamethr"},
+		dist1 = 8,
+		dist2 = 30,
+	},
+	bio_voice = {
+		samples = {"biomech_voice1","biomech_voice1",},
+		dist1 = 8,
+		dist2 = 30,
+	},
+	bio_attack1 = {
+		samples = {"biomech_attack1"},
+		dist1 = 8,
+		dist2 = 30,
+	},
+	shield = {
+		samples = {"biomech_hit"},
+		dist1 = 8,
+		dist2 = 30,
+	},
+	step1 = {
+		samples = {'biomech_krok1',},
+		dist1 = 3,
+		dist2 = 20,
+	},
+	step2 = {
+		samples = {'biomech_krok2',},
+		dist1 = 3,
+		dist2 = 20,
+	},
+	bodyfalls = {
+		samples = {"biomech_bodyfall",},
+		dist1 = 16,
+		dist2 = 60,
+	},
+
+	bio_halt = {
+		samples = {"biomech_halt1", "biomech_halt2"},
+		dist1 = 5,
+		dist2 = 20,
+		playChance = 0.1,
+	},
+
+	
+	onAttackOnce = {
+		samples = {"biomech_halt1", "biomech_halt2"},
+		dist1 = 20,
+		dist2 = 50,
+	},
+
+	hit = {
+		samples = {'biomech_hit1','biomech_hit2','biomech_hit3','biomech_hit4'},
+		dist1 = 30,
+		dist2 = 70,
+	},
+
+	death = {
+		samples= {"biomech_death1","biomech_death2"},
+		dist1 = 16,
+		dist2 = 60,
+	},
+}

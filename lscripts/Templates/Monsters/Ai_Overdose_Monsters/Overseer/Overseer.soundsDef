@@ -1,0 +1,62 @@
+o.s_SubClass.SoundsDefinitions = {
+	hit = {
+		samples = {'overseer_hit1','overseer_hit2','overseer_hit3'},
+		dist1 = 8,
+		dist2 = 40,
+	},
+	attack_voice = {
+		samples = {'overseer_attackvoice1','overseer_attackvoice2','overseer_attackvoice3',},
+		dist1 = 12,
+		dist2 = 40,
+	},
+	swish1 = {
+   		path = "weapons/hellblade",
+		samples = {'hellblase_throwswish1',},
+		dist1 = 12,
+		dist2 = 40,
+	},
+	swish2 = {
+		samples = {'swish2',},
+		dist1 = 12,
+		dist2 = 40,
+	},
+	step1 = {
+		samples = {'overseer_krokl',},
+		dist1 = 5,
+		dist2 = 20,
+	},
+	step2 = {
+		samples = {'overseer_krokp',},
+		dist1 = 5,
+		dist2 = 20,
+	},
+	throw = {
+		samples = {'throw'},
+		dist1 = 12,
+		dist2 = 40,
+		disablePitch = true,
+	},
+	damage = {
+		samples = {"damage"},
+    },
+	bodyfalls = {
+		samples = {"$/actor/devilmonk/devil_bodyfalls"},
+		dist1 = 16,
+		dist2 = 60,
+	},
+	weaponlost = {
+		samples = {"$/impacts/stake-ground1"},
+		dist1 = 16,
+		dist2 = 60,
+	},
+	onAttackOnce = {
+		samples = {"overseer_attackvoice1", "overseer_attackvoice2", "overseer_attackvoice3",},
+		dist1 = 16,
+		dist2 = 60,
+	},
+    death = {
+		samples = {"overseer_death1","overseer_death2","overseer_death3"},
+		dist1 = 16,
+		dist2 = 60,
+	},
+}

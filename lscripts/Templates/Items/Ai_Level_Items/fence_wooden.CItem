@@ -1,0 +1,7 @@
+o.Mesh = "fence_wooden_Shape"
+o.Pack = "fence_wooden.dat"
+o.Scale = 0.3
+o.Mass = 10000
+o.Health = 10000
+o.Pinned = true
+o.Immortal = true

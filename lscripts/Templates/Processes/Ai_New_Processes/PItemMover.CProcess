@@ -1,0 +1,68 @@
+--[[
+ Usage:
+--=======================================================================
+function CAction:Action_MoveItem(obj,traveltime,ox,oy,oz,useCos)
+    if not (obj and traveltime) then return end
+    
+    local _ox,_oy,_oz
+    if not oz then
+        _ox,_oy,_oz = 0,0,0
+    else
+        _ox,_oy,_oz = ox,oy,oz
+    end
+    
+    table.insert(self._Processes,Templates["PItemMover.CProcess"]:New(obj,traveltime,_ox,_oy,_oz,useCos))       
+end
+--=======================================================================
+AddAction({{"MoveItem:ItemName,TimeInSeconds,0,0,0"}})
+or
+GObjects:Add("ItemMover"..TempObjName(),Templates["PItemMover.CProcess"]:New(ItemName,TimeInSeconds,0,0,0,false))
+--]]
+o.BaseName = "PItemMover.CProcess"
+o.tanh = function(x) return (math.exp(x)-math.exp(-x))/(math.exp(x)+math.exp(-x)) end
+--============================================================================
+function PItemMover:New(obj,traveltime,x,y,z,useCos)
+    local p = Clone(self)
+    
+    p._useCos = useCos
+    p._rule = "hyperTan"
+    if p._useCos then p._rule = "sinusoid" end
+    
+    local path = {obj.Pos, Vector:New(x,y,z)}
+    p._path = CalcNaturalCubicSpline(path)
+    p._obj = obj
+    p._traveltime = traveltime
+    p._time = 0
+    
+    p.__time = 0
+    return p
+end
+--============================================================================
+function PItemMover:Tick(delta)
+    local obj = self._obj
+    
+    if self._useCos then
+        self._time = self._time + delta
+        self._Factor = 0.5 * (1 - math.cos(self._time * math.pi / self._traveltime))
+        if self._time >= self._traveltime then self._Kill = true end
+        
+        self.__time = self._time
+    else        
+        self._time = self._time + delta * 3.106303 / self._traveltime -- 3.106303 = atanh(0.996)
+        self._Factor = self.tanh(self._time)
+        if self._Factor > 0.996 then self._Kill = true end
+        
+        self.__time = self.__time + delta
+    end
+    
+    if self._Kill or obj._ToKill then
+        GObjects:ToKill(self)
+  --      CONSOLE.AddMessage("duration: ".. tonumber(string.format("%.f", self.__time)) .." seconds\nspeed rule: ".. self._rule)
+    end
+    
+    local p = NCubicPoint(self._path, self._Factor)    
+    
+    obj.Pos = p
+    obj.Pos:ToEntity( obj._Entity )
+    if obj._Region then ENTITY.SetPosition(obj._Region, p.X, p.Y, p.Z) end
+end

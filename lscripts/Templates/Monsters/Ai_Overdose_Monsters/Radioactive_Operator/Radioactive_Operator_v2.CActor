@@ -1,0 +1,16 @@
+o.BaseObj = "radioactive_operator.CActor"
+o.s_SubClass.xchgTextures = {
+		{"radioactive_operator_02","radioactive_operator_add"},
+	}
+o.Health = 125
+o._GreenBlood = true
+
+o.s_SubClass.GibEmitters = {
+				{"n_p_biodro","FX_gib_blood_green",-1},
+				{"n_l_biodro","FX_gib_blood_green",-1},
+				{"r_l_bark","FX_gib_blood_green",-1},
+				{"r_p_bark","FX_gib_blood_green",1},
+				{"r_p_bark_root","FX_gib_blood_green",1},
+				{"r_l_bark_root","FX_gib_blood_green",-1},
+				{"k_szyjaa","FX_gib_blood_green",-1},
+    }

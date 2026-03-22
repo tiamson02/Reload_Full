@@ -1,0 +1,91 @@
+o.s_SubClass.SoundsDefinitions = {
+	hit = {
+		samples = {"lizardman_hit1","lizardman_hit2"},
+		dist1 = 30,
+		dist2 = 70,
+	},
+	step1 = {
+		samples = {'lizardman_step1','lizardman_step2'},
+		dist1 = 4,
+		dist2 = 25,
+		disablePitch = true,
+	},
+
+	step2 = {
+		samples = {'lizardman_step3','lizardman_step4'},
+		dist1 = 4,
+		dist2 = 25,
+		disablePitch = true,
+	},
+
+	step1_step2 = {
+		samples = {'lizardman_step1','lizardman_step2','lizardman_step3','lizardman_step4'},
+		dist1 = 4,
+		dist2 = 25,
+		disablePitch = true,
+	},
+
+	melee_attack1 = {
+		samples = {"Lizardman-atack-melee1",},
+		dist1 = 12,
+		dist2 = 48,
+	},
+	melee_attack2 = {
+		samples = {"Lizardman-atack-melee2",},
+		dist1 = 12,
+		dist2 = 48,
+	},
+	melee_attack3 = {
+		samples = {"Lizardman-atack-melee3",},
+		dist1 = 12,
+		dist2 = 48,
+	},
+	atakvoice = {
+		samples = {"Lizardman-atack-voice1","Lizardman-atack-voice2","Lizardman-atack-voice3","Lizardman-atack-voice4"},
+ -- "Lizardman-atack-voice5","Lizardman-atack-voice6"},
+		playChance = 0.2,
+		dist1 = 12,
+		dist2 = 48,
+	},
+	crawl_attack1 = {
+		samples = {"Lizardman_crawl_attack1"},
+		dist1 = 16,
+		dist2 = 60,
+	},
+	crawl_attack2 = {
+		samples = {"Lizardman_crawl_attack2"},
+		dist1 = 16,
+		dist2 = 60,
+	},
+	crawl_attack3 = {
+		samples = {"Lizardman_crawl_attack3"},
+		dist1 = 16,
+		dist2 = 60,
+	},
+
+	death = {
+		samples = {"lizardman_death1","lizardman_death2","lizardman_death3"},
+	        dist1 = 12,
+		dist2 = 48,
+	},
+    
+   	onAttack = {
+		samples = {"Lizardman-atack-voice1","Lizardman-atack-voice2"},
+		playChance = 0.2,
+	    dist1 = 16,
+		dist2 = 60,
+	},
+
+	attackAmbient= {
+		samples = {"Lizardman-atack-voice1","Lizardman-atack-voice2"},
+		playChance = 0.2,
+	        dist1 = 16,
+		dist2 = 60,
+	},
+
+	morph = {
+		samples = {"LizardmanUndefined1","LizardmanUndefined2","LizardmanUndefined3","LizardmanUndefined4","LizardmanUndefined5","LizardmanUndefined6","LizardmanUndefined7",},
+		dist1 = 30,
+		dist2 = 70,
+	},
+}

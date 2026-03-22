@@ -1,0 +1,10 @@
+o.BaseObj = "CItem"
+o.Scale = 2
+o.Model = "VampireBanner"
+o.s_SubClass.bindFX = {
+
+ {"Blooddrops", 1.0, "joint5"},
+ {"Blooddrops", 1.0, "joint9"},
+ {"Blooddrops", 1.0, "joint2_getmass"},
+
+}

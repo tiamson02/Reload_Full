@@ -1,0 +1,5 @@
+o.BaseObj = "kolumienka_lvl9_Lvl10.CItem"
+
+o.IfEffect = false
+o.DisableLights = true
+o.UseLightParams = false

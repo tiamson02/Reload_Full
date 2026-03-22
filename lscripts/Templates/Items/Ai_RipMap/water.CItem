@@ -1,0 +1,16 @@
+o.Mesh = "water" 
+o.Pack = "Ai_water.dat" 
+o.Scale = 0.3 
+o.Pinned = true 
+o.DefaultMaterial = "water_ntu_refl" 
+o.DetailMap.Tex = "special/detail" 
+o.TileMultiplier = 1 
+o.NormalMap.Tex = "special/ripples_00" 
+o.OnInitTemplate = CItem.StdOnInitTemplate
+--===========================================
+function o:RestoreFromSave()
+   MESH.SetDetailMap(self._Entity,"") 
+   MESH.SetNormalMap(self._Entity,"") 
+   MESH.SetDefaultMaterial(self._Entity,self.DefaultMaterial) 
+   CItem_ApplyTextures(self._Entity,self) 
+end

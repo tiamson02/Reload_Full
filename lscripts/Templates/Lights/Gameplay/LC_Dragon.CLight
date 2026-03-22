@@ -1,0 +1,10 @@
+o.Pos = Vector:New(803.2333984375,222.4443359375,872.712890625)
+o.PulseYScale = 1
+o.Intensity = 3
+o.StartFalloff = 0.53333333333333
+o.Direction = Vector:New(0,-1,5.9604648328104e-008)
+o.PulseYShift = 0
+o.TickByEngine = false
+o.Range = 16
+o.BaseObj = "Dragon.CLight"
+o.Pulse = false

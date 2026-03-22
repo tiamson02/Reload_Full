@@ -1,0 +1,23 @@
+o.Mesh = "ammo_box_1Shape"
+o.Pack = "ammo_box_1.dat"
+o.DestroyPack = "ammo_box_1_broken.dat"
+o.Health = 40
+o.Scale = 0.3
+o.TestDeathZone = true
+o.Pinned = false
+o.Destroy.ExplosionStrength = 2600
+o.Destroy.ExplosionDamage = 1
+o.Destroy.ExplosionRadius = 1
+o.Destroy.AverageDelay = 0
+o.Destroy.AverageVariation = 1
+o.Destroy.Strength = 50	
+o.Destroy.MinSpeedOnCollision = 13
+o.Destroy.Effect = "explo_ammobox_1"
+o.Destroy.EffectScale = 0.6
+o.Destroy.LifetimeAfterExplosion = 1
+
+o.SoundHitByBulletMiniGunOnly = true
+
+o.Destroy.ThrowItem = {"Ammo_Railgun.CItem","Ammo_Railgun_Big.CItem"}
+o.Destroy.ThrowItemCount = 2
+

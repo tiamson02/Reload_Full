@@ -1,0 +1,234 @@
+o.Model = "GRFL"
+o.Scale = 0.6
+o.Pos = Vector:New(0.32, -0.44, -0.95)
+o.Ang = Vector:New(0, -1.62, -0.02)
+o.WidescreenPos = Vector:New(0.3, -0.43, -1.03)
+o.WidescreenAng = Vector:New(0, -1.57, -0.04)
+o._ShotNr = 0
+o.SecondaryIdle = true
+o.randomIdleNum = 2
+o.BoneDelay = "joint5"
+o.upAngleWhenShot = 0.016
+o.backTimeAfterShot = 0.2
+o.maxHorizontalDisplace = 0.1
+o.UpTimeAfterShot = 0.1
+o.s_SubClass = {
+  ShotCamMove = 0.005,
+  ShotCamRotate = 0.005,
+  FireTimeout = 3.3,
+  AltFireTimeout = 23,
+  ReloadTimeout = 0.1,
+  PlasmaDamage = 50,
+  PlasmaSpeed = 50,
+  PlasmaSpreadingUp = -1.2,
+  PlasmaSpreadingDown = 1.3,
+  PlasmaExplosionStrength = 1500,
+  PlasmaExplosionRange = 1.5,
+  GrenadeDamage = 70,
+  GrenadeVelocityUp = 5,
+  GrenadeVelocityForward = 35,
+  GrenadeExplosionStrength = 4000,
+  GrenadeExplosionRange = 7.5,
+  GrenadeWMGasAmount = 30,
+  GrenadeWMGasDamage = 1,
+  GrenadeWMGasRange = 2,
+  GrenadeWMGasLifeTime = 5.5,
+  FlameRangePoints = {
+    {
+      0,
+      0,
+      15
+    },
+    {
+      1,
+      1,
+      13
+    },
+    {
+      1,
+      -1,
+      13
+    },
+    {
+      -1,
+      1,
+      13
+    },
+    {
+      -1,
+      -1,
+      13
+    }
+  },
+  FlameDamage = 12,
+  EnemyThrowBack = 0,
+  EnemyThrowUp = 0,
+  Animations = {
+    idle = {1, 0.3},
+    idle1 = {
+      0.9,
+      0.2,
+      {
+        {
+          0.1,
+          "Snd2D",
+          "weapon_generic_Foley"
+        },
+        {
+          3.1,
+          "Snd2D",
+          "weapon_generic_back"
+        },
+        {
+          6.3,
+          "Snd2D",
+          "weapon_generic_deploy"
+        }
+      }
+    },
+    idle2 = {
+      0.9,
+      0.2,
+      {
+        {
+          0.2,
+          "Snd2D",
+          "weapon_generic_Foley"
+        },
+        {
+          2.7,
+          "Snd2D",
+          "weapon_generic_start"
+        },
+        {
+          5.5,
+          "Snd2D",
+          "weapon_generic_deploy"
+        }
+      }
+    },
+    walk = {1, 0.3},
+    grshot = {1.5, 0},
+    ReloadAmmo_1 = {
+      0.9,
+      0.2,
+      {
+        {
+          0.2,
+          "Snd2D",
+          "weapon_generic_Foley"
+        },
+        {
+          0.5,
+          "Snd2D",
+          "grfl_ammo_start"
+        },
+        {
+          0.8,
+          "Snd2D",
+          "grfl_barrel_close"
+        },
+        {
+          1.4,
+          "Snd2D",
+          "weapon_generic_deploy"
+        }
+      }
+    },
+    ReloadAmmo_2 = {
+      0.9,
+      0.2,
+      {
+        {
+          0.2,
+          "Snd2D",
+          "weapon_generic_Foley"
+        },
+        {
+          0.5,
+          "Snd2D",
+          "grfl_ammo_start"
+        },
+        {
+          0.8,
+          "Snd2D",
+          "grfl_barrel_close"
+        },
+        {
+          1.4,
+          "Snd2D",
+          "weapon_generic_deploy"
+        }
+      }
+    },
+    shot1 = {0.8, 0},
+    shot2 = {1, 0},
+    shot3 = {1.2, 0},
+    shot4 = {1.2, 0},
+    shot5 = {1.2, 0},
+    shot6 = {1.2, 0},
+    shot7 = {1, 0},
+    shot7EA = {0.6, 0},
+    respect = {
+      1,
+      0.1,
+      {
+        {
+          0.2,
+          "Snd2D",
+          "rtf_switch_2"
+        },
+        {
+          1.1,
+          "Snd2D",
+          "grfl_gl_open"
+        },
+        {
+          1.5,
+          "Snd2D",
+          "drg_Stretch03"
+        },
+        {
+          3.2,
+          "Snd2D",
+          "grfl_rotate_weapon_1"
+        },
+        {
+          3.5,
+          "Snd2D",
+          "grfl_gl_rotate"
+        },
+        {
+          4.5,
+          "Snd2D",
+          "grfl_rotate_weapon_2"
+        },
+        {
+          5.3,
+          "Snd2D",
+          "grfl_gl_close"
+        },
+        {
+          5.8,
+          "Snd2D",
+          "grfl_cloth_fal_holster_stock"
+        },
+        {
+          7.7,
+          "Snd2D",
+          "grfl_magin_in"
+        },
+        {
+          8.3,
+          "Snd2D",
+          "grfl_barrel_close"
+        },
+        {
+          8.65,
+          "Snd2D",
+          "Deploy_3"
+        }
+      }
+    }
+  }
+}

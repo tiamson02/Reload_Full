@@ -1,0 +1,210 @@
+o.Model = "phantom"
+o.Scale = 2.0
+o.CreatePO = true
+o.Health = 3000
+o.FlySpeed = 8.0
+o.RotateSpeed = 7
+o.throwHeart = false
+o.ResRange = 45.0               --zasieg dzialania wskrzeszania
+o.MaxResCount = 2               --ile na raz jest wskrzeszonych
+o.TotalResToAttack = 10
+o.flameDamage = 4
+o.flamerFX = "alastorflamethr"	
+o.notBleeding = true
+o.DamageToTeleport = 450
+
+o.MinTeleportDist = 10
+o.MaxTeleportDist = 50
+
+o.TeleportFx = "phantom_teleport"
+o.TeleportFxScale = 1.6
+
+o.TeleportEndFx = "phantom_teleport"
+o.TeleportEndFxScale = 1.6
+
+o.BTDChainStopInContact = true
+o.NoBTD_whenActordeath = true
+o.NoReincarnation = true
+o.NoSlowed = true
+o.disableFreeze = true
+
+o.s_Physics = {
+    BodyType = BodyTypes.Simple,
+    Mass     = 1500,
+    --Friction = 0.9,
+}
+
+
+o.s_SubClass = {
+    rotateHead = 0.48,
+    rotateHeadBone = "Neck",
+    rotateHeadMaxSpeed = 0.2,
+    rotateHeadRight = Vector:New(-1.0, 1.0, 1.0),
+    rotateHeadLeft =  Vector:New(-1.0, 1.0, 1.0),
+    rotateHeadCoords = Vector:New(2, 3, 2),			-- rotoations by coord: 2 == x, 3 == y, 1 == do not use
+
+    Animations = {
+                awake       = {1.0, false, {
+	                                      {0.0,"EnableWakeEffect",true},
+                                              {2.0,"EnableWakeEffect",false}
+					},0.9, false},
+
+		fireball    = {2.6, false, {       
+                                                    { 2.0,'BindFX', 'Hellbound_Pentagram',0.1,'R_FingerBig1',0,0,0},
+                                                   --{ 5.0, "TakeToThrow"},
+                                                    { 5.01,  "PerformThrow"},
+                                                    { 0.0, 'PlayRandomSound2D',"fireball"}
+                                    } ,0.9, false},
+
+
+          melee2    = {2.0, false, {
+           			     {0.0,'PlayRandomSound2D',"melee_attack2"},
+           			     {0.0,'PlayRandomSound2D',"atakvoice"},
+	 			     },nil},
+
+
+                                           
+                fly         = {1.0, false, { }, 0.9, false},
+                hit1        = {1.0,  false, { }, 0.9, false},
+                hit2        = {0.5, false, { }, 0.9, false},
+                idle        = {1.0,  false, { }, 0.9, false},
+                rot_l       = {1.0,  false, { }, 0.9, false},          
+                rot_l_e       = {1.0,  false, { }, 0.9, false},                 
+                rot_l_p       = {1.0,  false, { }, 0.9, false}, 
+                rot_r       = {1.0,  false, { }, 0.9, false},          
+                rot_r_e       = {1.0,  false, { }, 0.9, false},                 
+                rot_r_p       = {1.0,  false, { }, 0.9, false},                   
+                strafeLeft        = {1.0,  false, { }, 0.9, false},
+                strafeRight        = {1.0, false, { }, 0.9, false},
+    },
+   
+    flyWalk = {"fly"},
+    flyRun = {"fly"},
+   
+    Hits = {"hit1", "hit2","strafeRight","strafeLeft"},
+    Ambients = {"idle"},
+
+    DeathJoints = {
+	'Root','Tail','Tail1','Tail2','R_Arm','R_Elbow','L_Arm','L_Elbow','Neck','Jaw'
+    },
+
+    RagdollCollisions = {
+        MinStren = 4.0,
+        MinTime = 0.8,
+        Bones = {
+				{"Root", "bodyfalls", true},		-- joint, {sounds}, blood
+				{"Tail", "bodyfalls", true},
+				{"Tail1", "bodyfalls", true},
+				{"Tail2", "bodyfalls", true},
+                                {"R_Arm", "bodyfalls", true},
+                                {"R_Elbow", "bodyfalls", true},
+                                {"L_Arm", "bodyfalls", true},
+                                {"L_Elbow", "bodyfalls", true},
+                                {"R_Arm", "bodyfalls", true},
+                                {"Neck", "bodyfalls", true},
+                                {"Jaw", "bodyfalls", true},
+                                {"R_Szmata_Back", "bodyfalls", true},
+                                {"L_Szmata_Back", "bodyfalls", true},
+			},
+    },
+	GibExplosionStrength = 60000,
+	GibExplosionRange = 4.6,
+	GibExplosionDeltaY = -2.5,
+	gibFX = "gibExplosion",
+	GibEmitters = {
+				{"Root","witch_flame",-1},
+				
+	},
+	gibShader = "palskinned_bloody",
+    
+	RagdollCollisionsGib = {
+        	MinStren = 6.0,
+	        MinTime = 0.8,
+	        Bones = {
+                                {"Root", "gibSplash", true},		-- joint, {sounds}, blood
+				{"Tail", "gibSplash", true},
+				{"Tail1", "gibSplash", true},
+				{"Tail2", "gibSplash", true},
+                                {"R_Arm", "gibSplash", true},
+                                {"R_Elbow", "gibSplash", true},
+                                {"L_Arm", "gibSplash", true},
+                                {"L_Elbow", "gibSplash", true},
+                                {"R_Arm", "gibSplash", true},
+                                {"Neck", "gibSplash", true},
+                                {"Jaw", "gibSplash", true},
+                                {"R_Szmata_Back", "gibSplash", true},
+                                {"L_Szmata_Back", "gibSplash", true},				
+			},
+	    },
+
+}
+o.FireballDeathTimer = 60                        -- czas zycia rzucanego fireballa
+
+o.AiParams = {}
+o.AiParams.aiGoals = {"resurrect","throw","DemonIdle"}
+
+o.AiParams.viewDistance = 100
+o.AiParams.viewDistance360 = 100
+o.AiParams.viewAngle = 90
+o.AiParams.seeThruWalls = false
+o.AiParams.alwaysSee = true
+o.AiParams.huntPlayer = true
+
+o.AiParams.perception = 0.7
+o.AiParams.walkStep = 10.0
+o.AiParams.escapeTime = 120
+
+o.AiParams.updateSpeed = 0.33
+o.AiParams.ThrowableItem = "PhantomFireball.CItem"
+o.AiParams.throwAnim = "fireball"
+o.AiParams.throwAmmo = 999
+o.AiParams.throwRangeMin = 3
+o.AiParams.throwRangeMax = 30
+o.AiParams.minDelayBetweenThrow = 2.1
+o.AiParams.escapeAfterThrowTime = 40		-- 0 - no escape
+--o.AiParams.throwAngle = 10
+o.AiParams.throwVelocity = 50.0
+o.AiParams.throwDistMinus = 0.0			-- <0 celuje za gracza, 0> przed gracza
+o.AiParams.throwItemBindTo = "R_FingerMed1"
+o.AiParams.throwMaxAngleYawDiff = 90.0
+o.AiParams.throwMaxAnglePitchDiff = 90.0
+o.AiParams.RotateToPlayerWhenThrowing = true
+
+o.AiParams.GuardStill = false
+o.AiParams.guardAngle = {45,90}
+o.AiParams.guardRange = -1
+o.AiParams.guardAngleRandom = false
+o.AiParams.guardChangePosition = {30,60}	-- {} - wylacza 1/30sec
+o.AiParams.stopAfterWalking = 0.0
+o.AiParams.stopAfterWalkingTime = {30,60}
+o.AiParams.walkAreaRandom = false
+o.AiParams.walkStep = 5.0
+
+o.AiParams.walkArea = "TestArea"
+o.AiParams.walkAreaPingPong = true			-- true, lata tam i z powrotem po krzywej
+o.AiParams.screamDistance = 40
+
+o.doNotUseWP = true
+o._DontCheckFloors = true
+o.flyingMode = true
+--o.smoothFly = 10
+
+o.shadow = 0
+o.pushRagdollAtDeathSpeed = 20
+o.minimumTimeBetweenHitAnimation = 24
+o.minimumTimeBetweenResurrect = {10,20}
+o.DeathTimer = 1
+o.PinAfterdeathTime = 1
+
+o.AiParams.walkAreaOnce = false			-- nie biega w kolko po sciezce 
+
+o.AiParams.moveDelays = {8,14}
+o.AiParams.moveUpRange = 3
+o.AiParams.keepMinHeight = 2.0
+o.AiParams.strafeDist = 2
+
+o.AiParams.throwAcid = false
+
+o.AiParams.attackRange = 2
+o.AiParams.attackRangeAcid = 5.0
+o.AiParams.weaponDamage = 5

@@ -1,0 +1,19 @@
+o.BaseObj = "Ai_PK_Pups_devilmonk_Cross.CItem"
+o.Mesh = "Preacher_findcross"
+o.Pack = "Ai_PK_Pups_Preacher_Find_cross.dat"
+
+o.s_SubClass.bindFX = {
+        {"flarka_kielich", 0.25, nil, {0.12, 0.22, 0.05}, {0, 0, 0}},
+        {"FLARA_HOSTIE", 1.3, nil, {0,0,0}, {0.2, 0, 0.2}},
+	{"ai_egyrt_treaschure_FX", 0.5, nil, {0, 0, 0}, {0, 0, 0}},
+}
+--============================================================================
+function o:OnTake(player)	
+    self.Client_OnTake(player.ClientID,player._Entity,self._Entity,"Ai_PK_Pups_Preacher_Find_cross")
+	player:PickupFX("gold")
+
+	Player.BelialHand:StartFuck("Preacher")
+
+	Game:GetProfile().Check_when_Player_Find_Preacher_Pups = true
+end
+--============================================================================

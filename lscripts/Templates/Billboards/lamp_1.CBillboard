@@ -1,0 +1,9 @@
+o.Corona.FadeInTime = 0.6
+o.Corona.FadeOutTime = 0.6
+o.Corona.MinDistance = 25
+o.Corona.MaxDistance = 200
+o.Texture = "sflare1"
+o.Alpha = 0.3
+o.Color = Color:New(245,168,73,0)
+o.BaseObj = "yello.CBillboard"
+o.Size = 10

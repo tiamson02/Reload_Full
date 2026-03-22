@@ -1,0 +1,4 @@
+o.s_SubClass.LightDefinitions = {
+	-- "template, "joint", {x,y,z}, r,g,b, range, intensity
+    {"Vampire_artifact_Fire.CLight", "joint4",{0,0,0}, nil, nil, nil, nil, nil},
+}

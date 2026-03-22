@@ -1,0 +1,7 @@
+o.BaseObj = "Kontener.CItem"
+o.Mesh = "polysurfaceshape04"
+o.Pack = "Ai_container_x4.DAT"
+o.Scale = 0.4
+o.Pinned = true
+o.NoGrenadeCollision = true
+o.OnInitTemplate = CItem.StdOnInitTemplate

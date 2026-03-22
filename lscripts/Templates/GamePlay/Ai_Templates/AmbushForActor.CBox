@@ -1,0 +1,32 @@
+-- Этот Бокс могут активировать только монстры. В поле Actor необходимо вписать имя монстра из каталога Game Objects.
+--===================================================================================================
+o.Actor = ""
+o.Frozen = false
+o.DeleteAfterTouch = true
+o.ABoxColor = Color:New(100,150,170,0)
+o.ABoxLineColor = Color:New(128,128,128,0)
+--===================================================================================================
+function AmbushForActor:OnLaunch()
+    if not self.Frozen then return end    
+    self.Frozen = false
+end
+--===================================================================================================
+-- zoptymalizowac
+function AmbushForActor:Tick()
+    if not self.Frozen then 
+        local actor = _G[self.Actor]
+        
+        if actor and self:IsInside(actor.Pos.X, actor.Pos.Y, actor.Pos.Z) then         
+            if not self._isinside then
+                self._isinside = true
+                self:LaunchObjects()
+                if self.DeleteAfterTouch then
+                    GObjects:ToKill(self)
+                end
+            end
+        else
+            self._isinside = nil
+        end
+    end
+end
+--===================================================================================================

@@ -1,0 +1,14 @@
+o.Mesh = "kolumienka_lvl9_Shape"
+o.Pack = "kolumienka_lvl9.dat"
+o.DestroyPack = "kolumienka_lvl9_broken.dat"
+o.Scale = 0.3
+o.Mass = 10000
+o.Health = 250
+o.Pinned = true
+o.Immortal = false
+
+o.DefaultMaterial = "Warp"
+o.Destroy.Effect = "explo_crystal"
+o.Destroy.EffectScale = 3
+
+o.IfEffect = true

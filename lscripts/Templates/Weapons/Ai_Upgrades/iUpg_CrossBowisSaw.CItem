@@ -1,0 +1,12 @@
+o.Model = "crossbow_upgrade"
+o.Scale = 1
+o.BaseObj = "CItem"
+o.DisableLights = false
+o.takeDistance = 1.7
+o.angularDamping = 0.5
+o.Friction = 2.5
+o.Frozen = false
+o.IsRotate = true
+o.ToggleUpgrade = true
+o.StaticModel = true
+o.RotateSpeed = 0.5

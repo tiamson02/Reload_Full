@@ -1,0 +1,6 @@
+o.Mesh = "plane_trans_2sided_09"
+o.Pack = "Ai_foliage.dat"
+o.Scale = 0.15
+o.Pinned = true
+o.Immortal = true
+o.OnInitTemplate = CItem.StdOnInitTemplate

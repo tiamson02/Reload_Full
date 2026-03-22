@@ -1,0 +1,35 @@
+o.BaseObj = "BlackDemon.CActor"
+o.Model = "TemplarBoss"
+o.Health = 900
+
+o.AiParams.ThrowTab =
+{
+    {
+        nil,				-- ThrowableItem
+        "attackground_1hand",		-- throwAnim
+        "r_l_dlo_k2",			-- throwItemBindTo
+        0.0,				-- throwMaxAngleYawDiff
+        0.0,				-- throwMaxAnglePitchDiff
+        Vector:New(0.0,0.0,0.0)		-- throwItemBindToOffset
+    },
+
+    {
+        nil,				-- ThrowableItem
+        "attackground_2hands",		-- throwAnim
+        "r_l_dlo_k2",			-- throwItemBindTo
+        0.0,				-- throwMaxAngleYawDiff
+        0.0,				-- throwMaxAnglePitchDiff
+        Vector:New(0.0,0.0,0.0)		-- throwItemBindToOffset
+    },
+
+    {
+        "FreezeSpell.CItem","spell","r_l_dlo_k2",30.0,45.0,Vector:New(0.0,0.0,-0.3)
+    },
+
+    {
+        nil,"flamewall","r_l_dlo_k2",30.0,45.0,Vector:New(0.0,0.0,-0.3)
+    },
+}
+
+o.AiParams.ThrowableIWalltem = "TemplarBoss_SnowWallPart.CItem"
+o.AiParams.ThrowableIWalltem_Sound = "Atmosphere/Water/amb_water_stream_falls_02_lp"

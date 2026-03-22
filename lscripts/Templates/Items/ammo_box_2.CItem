@@ -1,0 +1,13 @@
+o.Mesh = "ammo_box_2Shape"
+o.Pack = "ammo_box_2.dat"
+o.Scale = 0.3
+o.Mass = 300
+o.TestDeathZone = true
+o.Friction = 3
+o.Immortal = true
+o.Pinned = false
+
+--o.s_SubClass.SoundImpact = {"barrel_metal_impact1","barrel_metal_impact2","barrel_metal_impact3","barrel_metal_impact4",}
+--o.s_SubClass.SoundHitByBullet = {"bullet-metal1","bullet-metal2","bullet-metal3","bullet-metal4","bullet-metal5","bullet-metal6",}
+
+o.SoundHitByBulletMiniGunOnly = true

@@ -1,0 +1,4 @@
+	o.s_SubClass.bindFX =	{
+				{"sammael3_aura", 0.6, nil, {0,-1.5,0}, {0,0,0} },
+				{"Nun_fx_red", 0.3, nil, {0,-1.6,0}, {0,0,0} },
+			}

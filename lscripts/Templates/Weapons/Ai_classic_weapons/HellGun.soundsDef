@@ -1,0 +1,111 @@
+o.s_SubClass.SoundsDefinitions = 
+{
+    path = "weapons/hellgun",
+    dist1   = 15,
+    dist2   = 50,
+    disablePitch = true,
+-------------------------------------------------------------------------------------
+-- WeaponRespect
+-----------------------
+	grfl_rotate_weapon_1		= {path = "weapons/Ai_WeaponRespect/grfl", samples = {"grfl_rotate_weapon_1"}},
+
+	grfl_rotate_weapon_2		= {path = "weapons/Ai_WeaponRespect/grfl", samples = {"grfl_rotate_weapon_2"}},
+
+	grfl_gl_open			= {path = "weapons/Ai_WeaponRespect/grfl", samples = {"grfl_gl_open"}},
+
+	grfl_gl_rotate			= {path = "weapons/Ai_WeaponRespect/grfl", samples = {"grfl_gl_rotate"}},
+
+	grfl_gl_close			= {path = "weapons/Ai_WeaponRespect/grfl", samples = {"grfl_gl_close"}},
+
+	grfl_cloth_fal_holster_stock	= {path = "weapons/Ai_WeaponRespect/grfl", samples = {"grfl_cloth_fal_holster_stock"}},
+
+	grfl_magin_in			= {path = "weapons/Ai_WeaponRespect/grfl", samples = {"grfl_magin_in"}},
+
+	grfl_barrel_close		= {path = "weapons/Ai_WeaponRespect/grfl", samples = {"grfl_barrel_close"}},
+
+	Deploy_3			= {path = "weapons/Ai_WeaponRespect/drg", samples = {"Deploy_3"}},
+
+	drg_Stretch03			= {path = "weapons/Ai_WeaponRespect/drg", samples = {"drg_Stretch03"}},
+
+	rtf_switch_2			= {path = "weapons/Ai_WeaponRespect/rtf", samples = {"rtf_switch_2"}},
+
+	grfl_ammo_start			= {path = "weapons/Ai_WeaponRespect/crl", samples = {"crl_foley_ammo_start"}},
+----------------------
+
+    weapon_generic_Foley	= {path = "weapons/Ai_WeaponRespect", samples = {"weapon_generic_Foley"}},
+
+    weapon_generic_deploy	= {path = "weapons/Ai_WeaponRespect", samples = {"weapon_generic_deploy"}},
+
+    weapon_generic_back		= {path = "weapons/Ai_WeaponRespect", samples = {"weapon_generic_back"}},
+
+    weapon_generic_start	= {path = "weapons/Ai_WeaponRespect", samples = {"weapon_generic_start"}},
+
+------------------------------------------------------------------------------------------------
+--Plasma Rifle
+----------------------
+    Plasma_shot = 
+    {
+        path = "weapons/hellgun/PlasmaRifle",
+        samples = {"Weapon_PlasmaRifle_Shot_1","Weapon_PlasmaRifle_Shot_2","Weapon_PlasmaRifle_Shot_3","Weapon_PlasmaRifle_Shot_4","Weapon_PlasmaRifle_Shot_5","Weapon_PlasmaRifle_Shot_6"},
+    },
+    Plasma_shot_Alt = 
+    {
+        path = "weapons/hellgun//PlasmaRifle",
+        samples = {"Weapon_PlasmaRifle_Alt_1","Weapon_PlasmaRifle_Alt_2","Weapon_PlasmaRifle_Alt_3","Weapon_PlasmaRifle_Alt_4","Weapon_PlasmaRifle_Alt_5","Weapon_PlasmaRifle_Alt_6","Weapon_PlasmaRifle_Alt_7","Weapon_PlasmaRifle_Alt_8","Weapon_PlasmaRifle_Alt_9"},
+    },
+    PLPlasma_shot = 
+    {
+        path = "weapons/hellgun/PlasmaRifle",
+        samples = {"Weapon_PlasmaRifle_PLShot"},
+    },
+
+    low_ammo = 
+    {
+    path = "weapons/Ai_LowAmmo",
+        samples = {"drgun_low_ammo"}
+    },
+------------------------------------------------------------------------------------------------
+    Plasma_Reload = 
+    {
+        path = "weapons/hellgun/PlasmaRifle",
+        samples = {"Weapon_PlasmaRifle_Reload_1","Weapon_PlasmaRifle_Reload_2"},
+    },
+
+    Plasma_Shell = 
+    {
+        path = "weapons/hellgun/PlasmaRifle",
+        samples = {"Weapon_PlasmaRifle_Shell_1","Weapon_PlasmaRifle_Shell_2","Weapon_PlasmaRifle_Shell_3"},
+    },
+------------------------------------------------------------------------------------------------------
+-- Alt Fire
+--------------------------
+    grenade_shot = 
+    {
+        samples = {"weapon_napalmgun_fire"},
+    },
+    grenade_reload = 
+    {
+        path = "Weapons/grenadelauncher",
+        samples = {"weapon_grenade_reload"},
+    },
+---------------------------------------------------------------------------
+-- Others
+-------------------------
+    out_of_ammo = 
+    {
+        samples = {"weapon_hellgun_NoAmmo"},
+    },
+
+    bullet_hit_wall = 
+    {
+        path = "impacts",
+        samples = {"bullet-stone","bullet-stone2","bullet-stone3","bullet-stone4",
+                    "ricochet1","ricochet2","ricochet3","ricochet4"},
+    },
+     bullet_hit_water = 
+    {
+        path = "impacts",
+        samples = {"bullet-water1","bullet-water2","bullet-water3","bullet-water4",
+                    "bullet-water5"},
+    }
+}

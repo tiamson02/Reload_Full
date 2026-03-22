@@ -1,0 +1,82 @@
+ActionList.s_Editor["Actions.[new]"]    = { "TextEdit" }
+ActionList.s_Editor["ActionsEx.[new]"] = { "TextEdit" }        
+--============================================================================
+function ActionList:EditRender(delta)
+	if Editor.EditAreas then
+		R3D.RenderBox(self.Pos.X-0.35,self.Pos.Y-0.35,self.Pos.Z-0.35,self.Pos.X+0.35,self.Pos.Y+0.35,self.Pos.Z+0.35,Color:New(155,30,234):Compose())
+    		R3D.DrawSphere(1,Color:New(140,30,220):Compose(),self.Pos.X,self.Pos.Y,self.Pos.Z)
+
+		local distCam = R3D.DistToCamera(self.Pos.X,self.Pos.Y,self.Pos.Z)
+		local sx,sy,sz = R3D.VectorToScreen(self.Pos.X,self.Pos.Y,self.Pos.Z)
+		if sz<=0.985 and distCam < 30 then 
+			HUD.PrintXY(sx+3, sy+3, self._Name, "tahomabd", 225, 205, 50, 18)
+		end
+	end
+end
+--============================================================================
+function ActionList:EditTick(delta)
+    if Editor.SelObj == self then
+--------------------------
+        	if INP.Key(Keys.S) == 1 then
+			GObjects:SaveToCurrentLevel(Editor.SelObj)
+				CONSOLE.AddMessage("Item -- "..Editor.SelObj._Name.." -- Saved on level -- "..Lev._Name)
+				PlaySound2D("misc/Editor/Editor_saveObj")
+		end
+--------------------------
+        if INP.Key(Keys.X) == 1 then
+		Lev:LookAt(Editor.SelObj)
+		PlaySound2D("misc/Editor/Editor_lookatObj")
+        end
+--------------------------
+        if INP.Key(Keys.T) == 1 then
+        	self:LaunchAction(self.Actions)
+        	self:LaunchAction(self.ActionsEx)
+		PlaySound2D("misc/Editor/Editor_CloneObj")
+		CONSOLE.AddMessage("Item -- "..Editor.SelObj._Name.." run actions manually")
+        end
+--------------------------
+        	if INP.Key(Keys.G) == 1 then
+			self.Pos = OppositeToCamera()
+			if Editor.SelObj.Apply then Editor.SelObj:Apply() end
+			CONSOLE.AddMessage("Item -- "..Editor.SelObj._Name.." Moving Successful")
+			PlaySound2D("misc/Editor/Editor_moveObj")
+       		 end
+--------------------------
+        if INP.Key(Keys.R) == 1 then
+			local ipath = "../Data/Levels/"..Lev._Name.."/"..self._Class.."/"..Editor.SelObj._Name.."."..self._Class
+				if not Editor.SelObj == isFile(ipath) then 
+					CONSOLE.AddMessage("Item -- "..Editor.SelObj._Name.." -- Not Saved")
+					PlaySound2D("misc/Editor/Editor_ErrorObj")
+				else
+					CONSOLE.AddMessage("Item -- "..Editor.SelObj._Name.." -- Successful Reset")
+					GObjects:ResetObject(Editor.SelObj)
+					PlaySound2D("misc/Editor/Editor_resetObj")
+				end
+        end
+--------------------------
+			if INP.Key(Keys.C) == 1 and INP.Key(Keys.LeftCtrl) == 2 then
+    					INP.Reset() 
+    					Editor.SelObj = Editor:CloneObject(Editor.SelObj,true)
+
+					CONSOLE.AddMessage("Item -- "..self._Name.." Clone in Same Place Successful to "..Editor.SelObj._Name)
+					PlaySound2D("misc/Editor/Editor_CloneObj")
+
+			elseif INP.Key(Keys.C) == 1 then
+    					INP.Reset()
+    					Editor.SelObj = Editor:CloneObject(Editor.SelObj,false)
+
+					CONSOLE.AddMessage("Item -- "..self._Name.." Clone Successful to "..Editor.SelObj._Name)
+					PlaySound2D("misc/Editor/Editor_CloneObj")
+			end
+--------------------------
+    else
+        -- picking point 
+        if MOUSE.LB() == 1 then        
+            local sx,sy,sz = R3D.VectorToScreen(self.Pos:Get())
+            if Dist2D(MX,MY,sx,sy) < 15 then
+                Editor.ObjEdited = true                
+                if Editor.SelObj ~= self then Editor:SelectObject(self) end
+            end
+        end    
+    end
+end

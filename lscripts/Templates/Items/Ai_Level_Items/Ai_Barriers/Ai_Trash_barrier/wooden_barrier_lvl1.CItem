@@ -1,0 +1,29 @@
+o.Mesh = "wooden_barrier_lvl1_Shape"
+o.Pack = "wooden_barrier_lvl1.dat"
+o.DestroyPack = "wooden_barrier_lvl1_pack3.dat"
+o.Destroy.Strength = 10000
+
+o.Scale = 0.3
+o.Mass = 10000
+o.Health = 90
+o.Pinned = true
+o.Immortal = false
+
+o.Destroy.ExplosionStrength = 0 --SILA WYBUCHU GEOMETRII
+o.Destroy.ExplosionDamage = 1 --SILA WYBUCHU NA POSTACIE
+o.Destroy.ExplosionRadius = 1 --ODLEGLOSC RAZENIA POSTACI
+o.Destroy.AverageDelay = 1
+o.Destroy.AverageVariation = nil
+o.Destroy.Strength = 1 --ZAKRES WYWALENIA SZCZATEK
+o.Destroy.MinSpeedOnCollision = 13
+o.Destroy.LifetimeAfterExplosion = 10  --SZCZATKI PO WYBUCHU
+o.SoundHitByBulletMiniGunOnly = true
+--o.Destroy.Effect = "stone_crash_point"
+o.Destroy.EffectScale = 0
+
+o.Damaged = {
+    {0.9,"wooden_barrier_lvl1_pack1.dat","pinned_1levelShape", 1, 6, 2, false,nil,1 },
+        {0.6,"wooden_barrier_lvl1_pack2.dat","pinned_2levelShape", 1, 6, 2, false,nil,1 },
+    --        {0.3,"wooden_barrier_lvl1_pack3.dat","pinned_Shape", 1, 6, 2, false,nil,1 },
+
+}

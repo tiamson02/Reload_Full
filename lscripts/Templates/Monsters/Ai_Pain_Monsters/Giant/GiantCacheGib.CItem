@@ -1,0 +1,6 @@
+-- Only for Level Cache
+o.Mesh = "polySurfaceShape773"
+o.Pack = "giant_pociety.dat"
+o.DestroyPack = "giant_pociety.dat"
+o.Scale = 5
+o.NotCountable = true

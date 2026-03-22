@@ -1,0 +1,12 @@
+--[[o.s_SubClass.ParticlesDefinitions = {
+	warp = {
+		pfx = "flamewarp",
+		scale = 1.8,
+		offset = Vector:New(0,3,0),
+	}
+]]--
+
+
+o.s_SubClass.bindFX = {
+	{ "Molewizard_stick",0.7,'Laska_joint_RogA',0, 0, 0,true,0,00,90},
+    }

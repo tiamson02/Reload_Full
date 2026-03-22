@@ -1,0 +1,7 @@
+o.BaseObj = "TemplarBoss.CActor"
+o.Model = "WhiteDemon"
+o.s_SubClass.Hits = nil
+o.s_SubClass.ArmorReactBleeding = false
+
+o.Health = 1100
+o.s_SubClass.ArmorReact_sound = "$/impacts/armor_react/bullet-armorreact-metal_bs_"

@@ -1,0 +1,8 @@
+EvilMonk_ThrowAndDieShortsighted.BaseObj = "EvilMonk_ThrowAndDie.CActor"
+o.DeadAnimChance = 0
+o.NoBTD_whenActordeath = true
+EvilMonk_ThrowAndDieShortsighted.AiParams.viewDistance = 20
+EvilMonk_ThrowAndDieShortsighted.AiParams.viewDistance360 = 0
+EvilMonk_ThrowAndDieShortsighted.AiParams.attackRange = 20
+
+

@@ -1,0 +1,4 @@
+o.Scale = 3
+o.BaseObj = "Ai_Gas.CParticleFX"
+o.Effect = "stone_crashLC"
+o.Pos = Vector:New(33.97265625,40.037109375,-198.4375)

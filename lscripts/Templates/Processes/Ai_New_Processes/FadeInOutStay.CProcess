@@ -1,0 +1,80 @@
+--============================================================================
+-- FadeInOutStay Task	-- Fade с зависанием (тонкая настройка) FadeToBlack:250,0,0,80,3,2,1
+--============================================================================
+o.BaseName = "FadeInOutStay.CProcess"
+FadeInOutStay._timer = 0
+FadeInOutStay.inTime = 0
+FadeInOutStay.outTime = 0
+FadeInOutStay.stayTime = 0
+--============================================================================
+function FadeInOutStay:New(in_out,R,G,B,blend,inTime,stayTime,outTime)
+    if in_out then R3D.ClearScreen() end
+    local p = Clone(self)
+    p._timer = 0
+	
+	p.In = in_out
+
+    p.Blend = blend	-- настроить альфа наложение
+    p.Rcolor = R	-- настроить Красный цвет
+    p.Gcolor = G	-- настроить Зелёный цвет
+    p.Bcolor = B	-- настроить Синий цвет
+    
+    if not stayTime then stayTime = 0 end
+	if not outTime then outTime = 0.5 end
+	
+    p.inTime = inTime    
+	p.stayTime = stayTime    
+	p.outTime = outTime    
+    
+	if inTime == 0 then	
+		p.state = 1 -- 0 - in, 1 - stay , 2 - out
+	else
+		p.state = 0 -- 0 - in, 1 - stay , 2 - out
+	end
+	
+	return p
+end
+--============================================================================
+function FadeInOutStay:Tick(delta)
+
+    self._timer = self._timer + delta
+
+	if self.state == 0 then
+	-- in
+		if self._timer >= self.inTime then
+			self._timer = 0
+			self.state = 1
+		end
+	elseif self.state == 1 then
+	-- stay
+		if self._timer >= self.stayTime then
+			self._timer = 0
+			self.state = 2
+		end	
+			
+	elseif self.state == 2 then
+	-- out
+		if self._timer >= self.outTime then
+			self._timer = 0
+			self.state = 3 -- none
+			GObjects:ToKill(self)
+		end
+	end
+end
+--==================================================
+function FadeInOutStay:PostRender(delta)
+    
+	local w,h = R3D.ScreenSize()
+	local alpha = 0
+	
+	if self.state == 0 then
+		alpha = self._timer / self.inTime
+	elseif self.state == 1 then
+		alpha = 1
+	elseif self.state == 2 then
+		alpha = 1 - (self._timer / self.outTime)
+	end
+
+	HUD.DrawQuadRGBA(0,0,0,w,h,self.Rcolor,self.Gcolor,self.Bcolor,alpha * self.Blend)
+end
+--============================================================================

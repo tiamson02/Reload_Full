@@ -1,0 +1,5 @@
+o.Mesh = "grass_atest_2sided_03_05"
+o.Pack = "Ai_Trava30x6.DAT"
+o.Scale = 0.035
+o.Pinned = true
+o.OnInitTemplate = CItem.StdOnInitTemplate

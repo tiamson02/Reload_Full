@@ -1,0 +1,268 @@
+CBox.s_Editor = {
+        ["Size.Width"]  = { "SpinEdit", {"%.1f", 0.1, 999, 0.1} },
+        ["Size.Height"] = { "SpinEdit", {"%.1f", 0.1, 999, 0.1} },
+        ["Size.Depth"]  = { "SpinEdit", {"%.1f", 0.1, 999, 0.1} },
+        ["OrientedAngle"]  = { "SpinEdit", {"%.1f", 0.1, 999, 0.1} },
+        ["ToLaunch.[new]"] = { "ComboBox", "CBox.FillToLunchBox" },
+        ["Actions.OnTouch.[new]"]    = { "TextEdit" }, 
+        ["Actions.OnTouchEx.[new]"] = { "TextEdit" },  
+    }    
+--============================================================================
+function CBox:FillToLunchBox()
+    tmp_tab = {"-remove-"}
+    local boxes = GObjects:GetAllObjectsByClass("CSpawnPoint")
+    for i,v in boxes do
+        table.insert(tmp_tab,v._Name)
+    end
+    for i,v in GObjects.Elements do
+        if v.Frozen then 
+            table.insert(tmp_tab,v._Name)
+        end
+    end
+end
+--============================================================================
+function CBox:FillBoxes()
+    tmp_tab = {"-remove-"}
+    local boxes = GObjects:GetAllObjectsByClass("CBox")
+    
+    for i,v in boxes do
+        table.insert(tmp_tab,v._Name)
+    end
+	
+    for i,v in GObjects.Elements do
+        if v.Frozen and v._Class and v._Class ~= "CBox"  then 
+            table.insert(tmp_tab,v._Name)
+        end
+    end
+end
+--============================================================================
+function CBox:ShowToLaunch()
+    
+    if Editor.SelObj ~= self then return end
+    
+    for i,v in self.ToLaunch do        
+        local obj = _G[v]
+        
+        if obj then                
+                local p = self.Pos
+                local d = obj.Pos
+                local col = R3D.RGB(255,150,170)
+                R3D.RenderLine(p.X,p.Y,p.Z, d.X,d.Y,d.Z,col)
+        end            
+    end
+end
+--============================================================================
+function CBox:EditRender(delta)
+
+    if self._IsAE then
+        if not Editor.EditAcousticEnvs then return end
+    else
+        if not Editor.EditAreas then return end
+    end
+----------------------------------
+		local br,bg,bb = 100,150,170	-- ÷вет по умолчанию
+
+		if self.ABoxLineColor then 
+			br,bg,bb = self.ABoxLineColor.R,self.ABoxLineColor.G,self.ABoxLineColor.B
+		end
+--------------------
+		if self.Frozen then br,bg,bb = 255,0,0 end
+--------------------
+----------------------------------
+    local w = self.Size.Width/2
+    local h = self.Size.Height/2
+    local d = self.Size.Depth/2
+    
+    local p = {}
+    
+    p[1] = Vector:New(-w,-h,-d)
+    p[2] = Vector:New(-w,-h,d)
+    p[3] = Vector:New(w,-h,d)
+    p[4] = Vector:New(w,-h,-d)
+    p[5] = Vector:New(-w,h,-d)
+    p[6] = Vector:New(-w,h,d)
+    p[7] = Vector:New(w,h,d)
+    p[8] = Vector:New(w,h,-d)
+
+    if self.Oriented then
+        for i,v in p do
+            v:Rotate(0,-self.OrientedAngle,0)
+        end
+    end
+
+    for i,v in p do
+        if self.Rot then v.X, v.Y, v.Z =  self.Rot:TransformVector(v.X, v.Y, v.Z) end
+
+        v.X = v.X + self.Pos.X
+        v.Y = v.Y + self.Pos.Y
+        v.Z = v.Z + self.Pos.Z
+    end
+
+    local col = R3D.RGB(br,bg,bb)
+
+    R3D.RenderLine(p[1].X,p[1].Y,p[1].Z,p[2].X,p[2].Y,p[2].Z,col)
+    R3D.RenderLine(p[2].X,p[2].Y,p[2].Z,p[3].X,p[3].Y,p[3].Z,col)
+    R3D.RenderLine(p[3].X,p[3].Y,p[3].Z,p[4].X,p[4].Y,p[4].Z,col)
+    R3D.RenderLine(p[4].X,p[4].Y,p[4].Z,p[1].X,p[1].Y,p[1].Z,col)
+
+    R3D.RenderLine(p[5].X,p[5].Y,p[5].Z,p[6].X,p[6].Y,p[6].Z,col)
+    R3D.RenderLine(p[6].X,p[6].Y,p[6].Z,p[7].X,p[7].Y,p[7].Z,col)
+    R3D.RenderLine(p[7].X,p[7].Y,p[7].Z,p[8].X,p[8].Y,p[8].Z,col)
+    R3D.RenderLine(p[8].X,p[8].Y,p[8].Z,p[5].X,p[5].Y,p[5].Z,col)
+
+    R3D.RenderLine(p[1].X,p[1].Y,p[1].Z,p[5].X,p[5].Y,p[5].Z,col)
+    R3D.RenderLine(p[2].X,p[2].Y,p[2].Z,p[6].X,p[6].Y,p[6].Z,col)
+    R3D.RenderLine(p[3].X,p[3].Y,p[3].Z,p[7].X,p[7].Y,p[7].Z,col)
+    R3D.RenderLine(p[4].X,p[4].Y,p[4].Z,p[8].X,p[8].Y,p[8].Z,col)
+    
+    local col = R3D.RGB(50,130,130)
+--------------------
+	if self.Frozen then col = R3D.RGB(255,0,0) end
+--------------------
+    for i=1,4 do
+        local v = p[i]
+        R3D.RenderBox(v.X-0.07,v.Y-0.07,v.Z-0.07,v.X+0.07,v.Y+0.07,v.Z+0.07,col)
+    end
+
+    local col = R3D.RGB(50,200,200)
+--------------------
+	if self.Frozen then col = R3D.RGB(255,0,0) end
+--------------------
+    for i=5,8 do
+        local v = p[i]
+        R3D.RenderBox(v.X-0.07,v.Y-0.07,v.Z-0.07,v.X+0.07,v.Y+0.07,v.Z+0.07,col)
+    end
+
+	R3D.RenderBox(self.Pos.X-0.15,self.Pos.Y-0.15,self.Pos.Z-0.15,self.Pos.X+0.15,self.Pos.Y+0.15,self.Pos.Z+0.15,Color:New(br,bg,bb):Compose())
+---------------------------------------------------------------------------------------------------------
+	if Editor.SelObj == self then 	-- ÷вет выделенного бокса (ќбщий цвет дл€ всех боксов)
+		local r,g,b = 230,230,230
+
+		if self.ABoxColor then 
+			r,g,b = self.ABoxColor.R,self.ABoxColor.G,self.ABoxColor.B
+		end
+--------------------
+		if self.Frozen then r,g,b = 255,240,180 end
+--------------------
+		R3D.RenderBox(self.Pos.X-0.2,self.Pos.Y-0.2,self.Pos.Z-0.2,self.Pos.X+0.2,self.Pos.Y+0.2,self.Pos.Z+0.2,Color:New(br,bg,bb):Compose())
+-----------------------------------------------
+		local rot = Quaternion:New()
+		if self.Oriented then
+			rot:RotateByAngleAxis(self.OrientedAngle,0,1,0)
+		end
+		R3D.RenderTranslucentBox(-w,-h,-d,w,h,d,r,g,b,self.Pos.X,self.Pos.Y,self.Pos.Z,rot.W,rot.X,rot.Y,rot.Z)
+	end
+
+	if self.Frozen then	-- whithout selection
+		local rot = Quaternion:New()
+		if self.Oriented then
+			rot:RotateByAngleAxis(self.OrientedAngle,0,1,0)
+		end
+		if self.Frozen then r,g,b = 255,240,180 end
+		R3D.RenderTranslucentBox(-w,-h,-d,w,h,d,r,g,b,self.Pos.X,self.Pos.Y,self.Pos.Z,rot.W,rot.X,rot.Y,rot.Z)
+	end
+-----------------------------------------------------------------------------------	-- »м€ бокса
+      local distCam = R3D.DistToCamera(self.Pos.X,self.Pos.Y,self.Pos.Z)
+      local sx,sy,sz = R3D.VectorToScreen(self.Pos.X,self.Pos.Y,self.Pos.Z)
+      if sz<=0.985 and distCam < 3.2 then 
+          HUD.PrintXY(sx+3, sy+3, self._Name, "BREME_16", 240, 240, 240, 18)
+      end
+-----------------------------------------------------------------------------------
+    self:ShowToLaunch()
+end
+--============================================================================
+function CBox:EditTick(delta)
+    if self._IsAE then
+        if not Editor.EditAcousticEnvs then return end
+    else
+        if not Editor.EditAreas then return end
+    end
+    -- edit
+    if Editor.SelObj == self then
+--------------------------
+
+        if INP.Key(Keys.X) == 1 then
+		Lev:LookAt(Editor.SelObj)
+		PlaySound2D("misc/Editor/Editor_lookatObj")
+        end
+--------------------------
+        	if INP.Key(Keys.G) == 1 then
+			self.Pos = OppositeToCamera()
+			if Editor.SelObj.Apply then Editor.SelObj:Apply() end
+			CONSOLE.AddMessage("Item -- "..Editor.SelObj._Name.." Moving Successful")
+			PlaySound2D("misc/Editor/Editor_moveObj")
+       		 end
+--------------------------
+		if INP.Key(Keys.C) == 2 and INP.Key(Keys.LeftCtrl) == 2 then
+    				INP.Reset() 
+    				Editor.SelObj = Editor:CloneObject(Editor.SelObj,true)
+
+				CONSOLE.AddMessage("Box -- "..self._Name.." Clone in Same Place Successful to "..Editor.SelObj._Name)
+				PlaySound2D("misc/Editor/Editor_CloneObj")
+
+		elseif INP.Key(Keys.C) == 2 then
+    				INP.Reset()
+    				Editor.SelObj = Editor:CloneObject(Editor.SelObj,false)
+
+				CONSOLE.AddMessage("Box -- "..self._Name.." Clone Successful to "..Editor.SelObj._Name)
+				PlaySound2D("misc/Editor/Editor_CloneObj")
+		end
+--------------------------
+        if INP.Key(Keys.R) == 1 then
+			local ipath = "../Data/Levels/"..Lev._Name.."/"..self._Class.."/"..Editor.SelObj._Name.."."..self._Class
+				if not Editor.SelObj == isFile(ipath) then 
+					CONSOLE.AddMessage("Item -- "..Editor.SelObj._Name.." -- Not Saved")
+					PlaySound2D("misc/Editor/Editor_ErrorObj")
+				else
+					CONSOLE.AddMessage("Box -- "..Editor.SelObj._Name.." -- Successful Reset")
+					GObjects:ResetObject(Editor.SelObj)
+					PlaySound2D("misc/Editor/Editor_resetObj")
+				end
+        end
+--------------------------
+        	if INP.Key(Keys.S) == 1 then
+			GObjects:SaveToCurrentLevel(Editor.SelObj)
+				CONSOLE.AddMessage("Box -- "..Editor.SelObj._Name.." -- Saved on level -- "..Lev._Name)
+				PlaySound2D("misc/Editor/Editor_saveObj")
+		end
+--------------------------
+        if (INP.Key(Keys.LeftCtrl) == 1 and INP.Key(Keys.MouseButtonLeft)==2) or 
+           (INP.Key(Keys.LeftCtrl) == 2 and INP.Key(Keys.MouseButtonLeft)==1) then
+            self._LastPos = Clone(self.Pos)
+            Editor.LMX,Editor.LMY = MX,MY
+        end
+        if INP.Key(Keys.MouseButtonLeft) == 3 or INP.Key(Keys.LeftCtrl) == 3 then
+            self._LastPos = nil
+        end
+        if INP.Key(Keys.LeftCtrl) == 2 and INP.Key(Keys.MouseButtonLeft)==2 then
+            if self._LastPos then
+                local ox = self.Pos.X - self._LastPos.X
+                local oy = self.Pos.Y - self._LastPos.Y
+                local oz = self.Pos.Z - self._LastPos.Z
+                
+                if  MX ~= OMX or MY ~= OMY then                
+                    self.Size.Width  = self.Size.Width  + ox * 2
+                    self.Size.Height = self.Size.Height + oy * 2
+                    self.Size.Depth  = self.Size.Depth  + oz * 2
+                end
+           
+                if self.Size.Width  < 0.1 then self.Size.Width  = 0.1 end
+                if self.Size.Height < 0.1 then self.Size.Height = 0.1 end
+                if self.Size.Depth  < 0.1 then self.Size.Depth  = 0.1 end
+                
+                self.Pos = Clone(self._LastPos)
+                MX,MY = Editor.LMX,Editor.LMY
+                MOUSE.SetPos(MX,MY) 
+            end
+        end
+    else
+        -- picking point 
+        if MOUSE.LB() == 1 then        
+            local sx,sy,sz = R3D.VectorToScreen(self.Pos:Get())
+            if Dist2D(MX,MY,sx,sy) <  15  then
+                Editor.ObjEdited = true                
+                if Editor.SelObj ~= self then Editor:SelectObject(self) end
+            end
+        end
+    end
+end

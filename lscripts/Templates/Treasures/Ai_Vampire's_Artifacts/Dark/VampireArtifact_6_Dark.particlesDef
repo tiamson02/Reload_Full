@@ -1,0 +1,14 @@
+--function CActor:BindFX(name,scale,nil,{ox,oy,oz}, {rx, ry, rz)
+o.s_SubClass.bindFX = {
+            {"Ai_vampire_artifact_dark_FX",0.009,"joint4", {0, 0, 0}, {0,0,0}}, 
+            {"Ai_vampire_artifact_dark_FX",0.009,"joint7", {0, 0, 0}, {0,0,0}},           
+            {"Ai_vampire_artifact_dark_FX",0.009,"joint6", {0, 0, 0}, {0,0,0}}, 
+            {"Ai_vampire_artifact_dark_FX",0.009,"joint1", {0, 0, 0}, {0,0,0}},
+            {"Ai_vampire_artifact_dark_FX",0.009,"joint2", {0, 0, 0}, {0,0,0}},
+            {"Ai_vampire_artifact_dark_FX",0.009,"joint3", {0, 0, 0}, {0,0,0}},            
+            {"Ai_vampire_artifact_dark_FX",0.009,"joint5", {0, 0, 0}, {0,0,0}},            
+            {"Ai_vampire_artifact_dark_FX",0.009,"joint8", {0, 0, 0}, {0,0,0}},            
+
+            {"LightningBig",0.08,"ROOT", {0, 0, 0}, {0,0,0}},
+            {"Ai_Dark_Matter_1_FX",0.15,"ROOT", {0, 0, 0}, {0,0,0}},
+}

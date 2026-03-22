@@ -1,0 +1,10 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "items/jewelry",
+
+	SoundTake = {
+		samples = {"item_orb1_take_mono", "item_orb2_take_mono", "item_orb3_take_mono"},
+		dist1 = 5,
+		dist2 = 8,
+		disablePitch = true,
+	},
+}

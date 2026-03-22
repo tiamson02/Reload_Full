@@ -1,0 +1,5 @@
+o.Mesh = "trans_2sided_branchshape2"
+o.Pack = "Ai_loony_tree.DAT"
+o.Scale = 0.3
+o.Pinned = true
+o.OnInitTemplate = CItem.StdOnInitTemplate

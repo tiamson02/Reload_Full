@@ -1,0 +1,13 @@
+o.Model = "Hell_sphere"
+o.Scale = 1.5
+
+o.ItemAnimSpeed = 0.9
+
+o.BaseObj = "CItem"
+o.DisableLights = false
+o.takeDistance = 1.6
+
+o.PlayStartSound = true
+o.CountLevelAction = true
+
+o.liftVelocity = 5

@@ -1,0 +1,5 @@
+--function CActor:BindFX(name,scale,nil,{ox,oy,oz}, {rx, ry, rz)
+o.s_SubClass.bindFX =	{
+				{"Torch_2_Flame",0.07,nil, {0.0,0.015,0.01}, {0,0,0} },
+				{"Torch_2_Flame",0.07,nil, {0.0,0.015,-0.01}, {0,0,0} },
+			}

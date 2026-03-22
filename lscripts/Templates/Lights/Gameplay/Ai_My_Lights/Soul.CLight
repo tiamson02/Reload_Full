@@ -1,0 +1,4 @@
+o.Color = Color:New(0,255,0,0)
+o.BaseObj = "CrystalShield.CLight"
+o.Range = 3
+o.Intensity = 1

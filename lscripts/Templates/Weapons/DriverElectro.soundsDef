@@ -1,0 +1,123 @@
+o.s_SubClass.SoundsDefinitions = 
+{
+    path = "weapons/DriverElectro",
+    dist1   = 15,
+    dist2   = 50,
+    disablePitch = true,
+-------------------------------------------------------------------------------------
+-- WeaponRespect
+-----------------------
+    esl_prepare_suriken		= {path = "weapons/Ai_WeaponRespect/esl", samples = {"esl_prepare_suriken"}},
+
+    esl_prepare_disc		= {path = "weapons/Ai_WeaponRespect/esl", samples = {"esl_prepare_disc"}},
+
+    esl_disc_stop		= {path = "weapons/Ai_WeaponRespect/esl", samples = {"esl_disc_stop"}},
+
+    esl_disc_cover		= {path = "weapons/Ai_WeaponRespect/esl", samples = {"esl_disc_cover"}},
+
+    esl_disc_cover_cliptap	= {path = "weapons/Ai_WeaponRespect/esl", samples = {"esl_disc_cover_cliptap"}},
+
+    esl_disc_ready		= {path = "weapons/Ai_WeaponRespect/esl", samples = {"esl_disc_ready"}},
+
+    esl_short_close		= {path = "weapons/Ai_WeaponRespect/esl", samples = {"esl_short_close"}},
+
+    esl_disc_surikens_ready	= {path = "weapons/Ai_WeaponRespect/esl", samples = {"esl_disc_surikens_ready"}},
+
+    esl_BoltRelease		= {path = "weapons/Ai_WeaponRespect/esl", samples = {"esl_BoltRelease"}},
+
+    esl_Deploy			= {path = "weapons/Ai_WeaponRespect/esl", samples = {"esl_Deploy"}},
+
+    esl_holster			= {path = "weapons/Ai_WeaponRespect/esl", samples = {"esl_holster"}},
+
+    esl_tilt_rld		= {path = "weapons/Ai_WeaponRespect/esl", samples = {"esl_tilt_rld"}},
+
+    esl_flyingDisc		= {path = "weapons/Ai_WeaponRespect/esl", samples = {"esl_flyingDisc"}},
+
+    esl_flyingDisc_metal	= {path = "weapons/Ai_WeaponRespect/esl", samples = {"esl_flyingDisc_metal"}},
+
+    esl_ra_shurikens_change	= {path = "weapons/Ai_WeaponRespect/esl", samples = {"esl_ra_shurikens_change"}},
+
+    esl_ra_shurikens_back	= {path = "weapons/Ai_WeaponRespect/esl", samples = {"esl_ra_shurikens_back"}},
+
+----------------------
+
+    weapon_generic_back		= {path = "weapons/Ai_WeaponRespect", samples = {"weapon_generic_back"}},
+
+    weapon_generic_deploy	= {path = "weapons/Ai_WeaponRespect", samples = {"weapon_generic_deploy"}},
+
+----------------------------------------------------------------------------------
+-- Fire
+-----------------------
+    shuriken_shot = 
+    {
+        samples = {"driver-shoot"},
+    },
+    shuriken_explosion = 
+    {
+        samples = {"shuricane-explosion"},
+        dist1   = 15,
+        dist2   = 50,
+    },
+
+    low_ammo = 
+    {
+    path = "weapons/Ai_LowAmmo",
+        samples = {"drgun_low_ammo"}
+    },
+--------------------------------------------------------------------------------
+-- Alt Fire
+-----------------------
+    electro_start = 
+    {
+        samples = {"electro-shoot-start"},
+    },
+    electro_stop = 
+    { 
+        samples = {"electro-shoot-stop"},
+    },
+    electro_loop = 
+    {
+        samples = {"electro-shoot-loop"},
+    },
+    electro_lock = 
+    {
+        samples = {"electro-lock-loop"},
+    },
+    electro_monsters_fry =
+    {
+        samples = {"electro-fry-loop"},
+    },
+    electro_geometry_fry =
+    {
+        samples = {"electro-geofry-loop"},
+    },
+    electro_spark = 
+    {
+        samples = {"electro-shoot-spark1","electro-shoot-spark2","electro-shoot-spark3"},
+    },
+-----------------------------------------------------------------------
+-- Combo
+---------------
+    electrodisk_explosion = 
+    {
+        path = "weapons/grenadelauncher",
+        samples = {"weapon_grenade_explosion"},
+        dist1   = 15,
+        dist2   = 50,
+    },
+    electrodisk_shot = 
+    {
+        samples = {"electrodisk-shoot"},
+    },
+    electrodisk_explode_loop = 
+    {
+        samples = {"electrodisk-explode_loop"},
+    },
+---------------------------------------------
+-- Others
+--------------------
+    out_of_ammo = 
+    {
+        samples = {"driver-empty"},
+    },
+}

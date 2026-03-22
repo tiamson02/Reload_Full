@@ -1,0 +1,396 @@
+o.Model = "lizardman"
+o.Scale = 1.2
+o.Health = 300
+o.CreatePO = true
+
+o.WalkSpeed = 1
+o.RunSpeed = 3
+o.CrawlSpeed = 2
+
+o.RotateSpeed = 15
+o.enableGibWhenHPBelow = -60
+o.throwHeart = false
+o.DamageToPlayHit = 160
+o.MeleeAlwaysHit = true
+o.UseNormalMap = true
+o.Animation = "idle"
+o.CreateCrawlEnemy = true
+o.CanBeWired = true
+o._dontPinStake = true
+o.NoReincarnation = true
+
+o.s_Physics = {
+    BodyType = BodyTypes.Fatter,
+    Mass     = 150,
+}
+
+o.s_SubClass = {
+    AfterPossesion = "Lizardman",
+    rotateHead = 3.1415 * 0.1,			-- zakres
+    rotateHeadBone = "k_head",
+    rotateHeadMaxSpeed = 0.2,
+    SoundDir = "Lizardman",
+	
+	Drops =
+    {        
+        
+        {
+            item             = "Orb_Health",
+            fromJoint        =  "k_brzuch",
+            chanse           = 60,
+			number = {1, 3},
+        },  
+ 
+    },
+	
+	Animations = {
+        
+        shot = {1.0, false, {},nil},
+        shot2 = {1.0, false, {},nil},
+        
+          melee1    = {2.0, false, {
+           			     {0.0,'PlaySound',"melee_attack1"},
+           			     {0.0,'PlaySound',"atakvoice"},
+                         {0.5,'damage'},
+	 			     },nil},
+          melee2    = {2.0, false, {
+           			     {0.0,'PlaySound',"melee_attack2"},
+           			     {0.0,'PlaySound',"atakvoice"},
+                         {0.5,'damage'},
+	 			     },nil},
+
+
+          melee3    = {2.0, false, {
+           			     {0.0,'PlaySound',"melee_attack3"},
+           			     {0.0,'PlaySound',"atakvoice"},
+                         {0.5,'damage'},
+	 			     },nil},
+        
+          melee4    = {2.0, false, {
+           			     {0.0,'PlaySound',"melee_attack1"},
+           			     {0.0,'PlaySound',"atakvoice"},
+                         {0.5,'damage'},
+	 			     },nil},
+          melee5    = {2.0, false, {
+           			     {0.0,'PlaySound',"melee_attack2"},
+           			     {0.0,'PlaySound',"atakvoice"},
+                         {0.5,'damage'},
+	 			     },nil},
+
+
+          melee6    = {2.0, false, {
+           			     {0.0,'PlaySound',"melee_attack3"},
+           			     {0.0,'PlaySound',"atakvoice"},
+                         {0.5,'damage'},
+	 			     },nil},
+
+        idle = {1.0, false, {},nil,true},
+     
+        hit_1 = {1.0, MC.ETransX + MC.ETransZ, {{0.1,'PlaySound',"hit"},},nil,true},
+
+	hit_2 = {1.0, MC.ETransX + MC.ETransZ, {
+						{0.1,'PlaySound',"hit"},
+							},nil,true},
+
+        hit_3 = {1.2, MC.ETransX + MC.ETransZ, {
+						{0.1,'PlaySound',"hit"},
+							},nil,true},
+
+	hit_4 = {1.0, MC.ETransX + MC.ETransZ, {
+						{0.1,'PlaySound',"hit"},
+							},nil,true},
+
+	hit_5 = {1.0, MC.ETransX + MC.ETransZ, {
+						{0.1,'PlaySound',"hit"},
+							},nil,true},
+
+        hit_6 = {1, MC.ETransX + MC.ETransZ, {
+						{0.1,'PlaySound',"hit"},
+							},nil,true},
+
+        walk = {1.0, MC.ETransX + MC.ETransZ, {
+                {0.5,"PlaySound","step1"}, 
+                {0.0,"PlaySound","step2"},
+		},nil,true},
+
+      run = {1.0, MC.ETransX + MC.ETransZ, {
+                {0.5,"PlaySound","step1"}, 
+                {0.0,"PlaySound","step2"},
+		},nil,true},
+
+      run1 = {1.0, MC.ETransX + MC.ETransZ, {
+                {0.5,"PlaySound","step1"}, 
+                {0.0,"PlaySound","step2"},
+		},nil,true},
+
+
+      crawl = {1.0, MC.ETransX + MC.ETransZ, {
+--                {0.5,"PlaySound","step1"}, 
+                {0.0,"PlaySound","step2"},
+		}},
+
+      crawl_fast = {1.0, MC.ETransX + MC.ETransZ, {
+--                {0.0,"PlaySound","step1_step2"}, 
+		}},
+
+      crawl_fast1 = {1.0, MC.ETransX + MC.ETransZ, {
+--                {0.0,"PlaySound","step1_step2"}, 
+		}},
+
+
+
+        crawl_attack1 = { 1.0, MC.ETransX + MC.ETransZ, {
+ 			{0.5,'damage'},
+          		{0.0,'PlaySound',"crawl_attack1"},
+         		{0.0,'PlaySound',"atakvoice"},			
+			}},
+
+
+        crawl_attack2 = { 0.75, MC.ETransX + MC.ETransZ, {
+ 			{0.5,'damage'},
+          		{0.0,'PlaySound',"crawl_attack2"},
+         		{0.0,'PlaySound',"atakvoice"},			
+			}},
+
+        crawl_attack3 = { 0.75, MC.ETransX + MC.ETransZ, {
+ 			{0.24,'damage'},
+          		{0.0,'PlaySound',"crawl_attack3"},
+         		{0.0,'PlaySound',"atakvoice"},			
+			}},
+
+
+        crawl_hit = {1.0, MC.ETransX + MC.ETransZ, {{0.1,'PlaySound',"hit"},}},
+
+		},
+
+	RagdollCollisions = {
+		MinStren = 4.2,
+		MinTime = 0.6,
+		Bones = {
+				{"k_szyja", "bodyfalls", true},		-- joint, {sound}, blood
+				{"gun","weaponlost",false},
+			}
+	},
+    notBleedingJoints = {
+		gun = {},
+    },
+
+--	Falling = {"hit1"},
+	Hits = {"hit_1","hit_2","hit_3","hit_4","hit_5","hit_6"},
+    CrawlHits = {"crawl_hit1"},
+
+	ragdollJoint = "root",
+	Ambients = {"idle"},
+	crawl = {"crawl_fast", "crawl_fast1"},    
+    walk = {"walk"},
+    run = {"run","run1"},
+    RunModeAnims  = {
+        run1 = true,
+    },
+	NearAttacks = {"melee1","melee2","melee3","melee4","melee5","melee6",},
+    CrawlAttacks = {"crawl_attack1", "crawl_attack2", "crawl_attack3"},
+	--BreakableJoints = {},
+	DeathJoints = {
+	    'k_head','k_zebra',
+	    'k_szyja',
+		'n_p_kolano',
+		'n_l_kolano',
+	},
+
+    gibFX = "BodyBloodgib",
+	GibEmitters = {
+				{"k_head","FX_gib_blood",-1},
+				{"r_l_lokiec","FX_gib_blood",-1},
+				{"r_p_lokiec","FX_gib_blood",1},
+				{"n_p_kolano","FX_gib_blood",1},
+				{"n_l_kolano","FX_gib_blood",-1},
+				{"k_szyja","FX_gib_blood",-1},
+    },
+	gibShader = "palskinned_bloody",
+    	
+	GibExplosionStrength = 14000,
+	GibExplosionRange = 4.0,
+	GibExplosionDeltaY = -1.0,
+	
+    RagdollCollisionsGib = {
+        MinStren = 6.0,
+        MinTime = 0.8,
+        Bones = {
+				{"n_p_kolano", "gibSplash", true},
+				{"r_p_lokiec", "gibSplash", true},
+				{"k_head", "gibSplash", true},
+				{"k_szyja", "gibSplash", true},
+			},
+    },
+-------------------------------------
+    	NoDamageToBodyPartsAttacks = {
+        { BodyParts.AllParts , { AttackTypes.FlameThrower, AttackTypes.Fire, AttackTypes.PlasmaFire,
+				AttackTypes.Physics, AttackTypes.Demon, 
+				AttackTypes.Heads, AttackTypes.BulletTimeCombo, } },   
+    },
+-------------------------------------
+    BodyParts = {
+        --Cap      = { "k_cap", },
+        Head     = { "k_head", "k_szyja" },
+        Torso    = { "k_zebra", },
+        
+        LeftArm  = { "r_l_lokiec", "r_l_bark" },
+        RightArm = { "r_p_lokiec", "r_p_bark" },
+        
+        LeftLeg  = { "n_l_kolano", "n_l_biodro" },
+        RightLeg = { "n_p_kolano","n_p_biodro" },                
+    },
+    
+    GibBodyPartsAI = 
+    {
+        -- body part = { accumulate damage, AI_Template, switchMeshes, meshes_to_show, meshes_to_hide }  
+
+        { BodyParts.Head , o.Health/3, nil, false, 
+                                {"Miecho","k_head"}, 
+                                {"gibExplosion2left", 0.4, "k_head" }, 
+                                {"headShape", "liz_caphelmetShape" --[["trans_2sided_wire5", "trans_2sided_wire6", "trans_2sided_wire7", "trans_2sided_wire9" --]]},
+                                {
+									{"Damage:p"}
+								},
+				},
+      
+        { BodyParts.LeftArm , o.Health/2.8, nil, false, 
+                                {"Lizardman_left_hand","r_l_lokiec"}, 
+                                {"gibExplosion2left", 0.4, "r_l_lokiec" }, 
+                                {"hand_leftShape", --[["trans_2sided_wire5", "trans_2sided_wire6", "trans_2sided_wire7", "trans_2sided_wire9" --]]} 
+        },
+        
+        { BodyParts.RightArm, o.Health/2.8, nil, false, 
+                                {"Lizardman_left_hand","r_p_lokiec"}, 
+                                {"gibExplosion2right", 0.4, "r_p_lokiec" }, 
+                                {"hand_rightShape", --[["trans_2sided_wire5", "trans_2sided_wire6", "trans_2sided_wire7", "trans_2sided_wire8" --]]} 
+        },
+                    
+        { BodyParts.LeftLeg , o.Health/2.8, nil, false, 
+                                {"Lizardman_left_leg","n_l_kolano"}, 
+                                {"gibExplosion2down", 0.4, "n_l_kolano" }, 
+                                {"leg_leftShape", --[["trans_2sided_wire5", "trans_2sided_wire6", --]]},
+        },
+        
+        { BodyParts.RightLeg, o.Health/2.8, nil, false, 
+                                {"Lizardman_left_leg","n_p_kolano"}, 
+                                {"gibExplosion2down", 0.4, "n_p_kolano" }, 
+                                {"leg_rightShape", --[["trans_2sided_wire5", "trans_2sided_wire6", --]]},
+        },
+    },
+}
+
+o.DeathTimer = 150
+
+o.AiParams = {}
+o.AiParams.aiGoals = {"idle","attack","hear","runToPlayerVamp","followPlayer"}
+o.AiParams.aiGoalsCrawl = {"crawl","crawlAttack"}
+--o.AiParams.aiGoalsWhenBurn = {"idle","attack", "hunt", }
+o.AiParams.viewDistance = 250			-- zasieg widzenia
+o.AiParams.viewAngle = 150				-- kat widzenia
+o.AiParams.viewDistance360 = 200		-- zasieg widzenia z katem widzenia 360 stopni
+    
+o.AiParams.hearing = 1.0				-- zasieg sluchu
+o.AiParams.perception = 1.0				-- szansa uslyszenia halasu
+o.AiParams.walkStep = 7.0
+
+o.AiParams.GuardStill = false			-- true, nie bedzie sie poruszal w trybie guard
+o.AiParams.guardAngle = {0,10}			-- (min, max) kat o jaki sie nie bedzie sie poruszal w "idle"
+o.AiParams.guardAngleRandom = true
+o.AiParams.guardChangePosition = {30,60}-- (min, max) dlugosc pauzy pomiedzy obrotami
+o.AiParams.guardRange = -1				-- max. zasieg patrolu
+o.AiParams.useOnlyWaypointsWhenGuard = false	-- wykorzystuje tylko WayPointy przy chodzeniu w trybie guard
+o.AiParams.stopAfterWalking = 0.5			-- szansa zatrzymania po przejsciu do kolejnego punktu
+o.AiParams.stopAfterWalkingTime = {30,90}	-- (min, max) czas zatrzymania
+
+--o.AiParams.walkArea = ""
+o.AiParams.walkAreaRandom = false
+o.AiParams.WalkAreaWhenAttack = false
+o.AiParams.FinishMovementBeforeAttack = false	-- atakuje dopiero gdy dojdzie do wczesniej zaplanowanego punktu
+
+o.AiParams.changePosAfterFire = 0.84		-- szansa, ze zmieni pozycje po strzale
+o.AiParams.delayBetweenAttacks = 10
+o.AiParams.delayBetweenFarAttacks = 100 -- ataki far podczas dobiegania
+
+
+o.AiParams.moveDisplacement = 5.0
+
+o.AiParams.chanceOfEscapeAfterFire = 0.0	-- szansa, ze moster ucieknie po strzale
+o.AiParams.escapeTime = 120			-- typowy czas ucieczki
+
+o.AiParams.updateSpeed = 0.1
+o.AiParams.alwaysSee = true
+o.AiParams.huntPlayer = true
+    
+o.AiParams.soundAmbientDelay = 4
+
+
+-- DALEKI ATAK - NIEUZYWANY W TEJ POSTACI
+o.AiParams.weapon = {
+		bulletsPerShot = 1,
+		maxDist = 30,
+		minDist = 5.0,
+		spreadAngle = 1.0,
+		damagePerBullet = 15,
+		PO_HitForce = 150,
+		maxYaw = 45,				-- maksymalna odchylka broni lewo/prawo w stos. do kata patrzenia
+		maxPitch = 45,				-- maksymalna odchylka broni gora/dol
+		fireParticle = "shot",	
+		fireParticleSize = 0.2,
+	}
+o.AiParams.weaponBindPos = "gun"					-- skad wylatuja pociski (i Particle)
+o.AiParams.weaponBindPosShift = Vector:New(0,0,1)
+
+
+o.minimumTimeBetweenHitAnimation = 12
+o.shadow = 128
+o.AiParams.FarAttacks = {"shot","shot2"}
+o.burnPFX = "ssburn"
+o.burnPFXSize = 0.15
+
+----------------------- rzuczanie kamolami -------------------------
+o.AiParams.ThrowableItem = "Zombie_throw.CItem"
+o.AiParams.throwAnim = "zombie_podnosi_i_rzuca"
+o.AiParams.throwAmmo = 99999
+o.AiParams.throwRangeMin = 6
+o.AiParams.throwRangeMax = 30
+o.AiParams.minDelayBetweenThrow = 8
+o.AiParams.escapeAfterThrowTime = 40		-- 0 - no escape
+--o.AiParams.throwAngle = 10            3
+o.AiParams.throwVelocity = 30
+o.AiParams.throwDistMinus = 0.0			-- <0 celuje za gracza, 0> przed gracza
+o.AiParams.throwItemBindTo = "dlo_lewa_root"
+o.AiParams.throwMaxAngleYawDiff = 30.0
+o.AiParams.throwMaxAnglePitchDiff = 45.0
+o.AiParams.RotateToPlayerWhenThrowing = true
+
+
+o.AiParams.hideMesh = nil
+
+-- bliski atak --
+o.AiParams.attackRange = 2.8
+o.AiParams.weaponDamage = 20
+o.AiParams.attackRangeAngle = 55
+
+-- crawl attack
+o.AiParams.crawlAttackRange = 2.0
+o.AiParams.crawlAttackDelay = 7
+
+
+o.AiParams.findPathSpeed = 0.08      -- domyslnie jest 0.14 (czyli 30 razy na sek. z szansa 0.14 jest wyliczna sciezka do playera)
+
+--------- bieg na gracza i atak -----
+o.AiParams.runToPlayerRun = true
+o.AiParams.runDistance = 5
+o.AiParams.actionDistance = 4
+o.AiParams.collisionAnim = { "melee1", "melee2", "melee3", }
+------------------------------------------
+
+------- WSTAWANIE Z RAGDOLLA -------
+o.AiParams.GetUpFromRagdoll = true
+o.AiParams.GetUpAnim_back = {"liefront2stand"} -- mozna dawac wiecej animek wtedy sa losowane
+o.AiParams.GetUpAnim_front = {"lieback2stand"}
+-----------------------------------
+o.AiParams.LieToCrawlAnim_back = {"lieback2crawl"}
+-----------------------------------
+o.AiParams.DontShoot = true

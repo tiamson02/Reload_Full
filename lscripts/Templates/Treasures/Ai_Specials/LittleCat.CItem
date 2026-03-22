@@ -1,0 +1,10 @@
+o.Mesh = "sm_en_treasureegypt_cat_1" 	-- sm_en_treasureegypt_cat_2
+o.Pack = "Ai_Egypt_Cat.dat"
+o.Scale = 0.07
+o.rotationAngle = Vector:New(1,2,3)
+o.UseDistance = 2
+o.takeDistance = 1.8
+o.BaseObj = "CItem"
+o.DetailMap.DefaultDetailTex = false
+o.Pinned = true
+o.DisableLights = true

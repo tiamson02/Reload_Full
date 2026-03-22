@@ -1,0 +1,4 @@
+o.Scale = 0.5
+o.BaseObj = "swieczkka.CParticleFX"
+o.Effect = "svetlusky"
+o.Pos = Vector:New(455.459,-81.4116,101.894)

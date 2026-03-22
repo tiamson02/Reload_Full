@@ -1,0 +1,9 @@
+o.BaseObj = "Lizardman.CActor"
+o.Health = 550
+o.RunSpeed = 4
+o.AiParams.weaponDamage = 40
+
+o.s_SubClass.xchgTextures = {
+		{"Lizardman_corp", "Lizardman_corp2"},
+		{"Lizardman_head", "Lizardman_head2"},
+	}

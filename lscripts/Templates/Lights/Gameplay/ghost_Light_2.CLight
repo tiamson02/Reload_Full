@@ -1,0 +1,5 @@
+ghost_Light_2["Color"] = Color:New(100,205,255,0)
+ghost_Light_2["Range"] = 3
+ghost_Light_2["Type"] = 2
+ghost_Light_2["IsDynamic"] = true
+ghost_Light_2["Intensity"] = 1

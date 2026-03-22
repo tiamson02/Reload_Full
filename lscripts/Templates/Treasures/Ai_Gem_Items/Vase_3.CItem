@@ -1,0 +1,22 @@
+o.Mesh = "vase_3_Shape"
+o.Pack = "vase_3.dat"
+o.DestroyPack = "vase_3_broken.dat"
+o.Pinned = false
+o.Scale = 0.1
+o.Health = 50
+o.Immortal = false
+
+o.DefaultMaterial = "Glass"
+
+o.Destroy.ExplosionStrength = 5
+o.Destroy.ExplosionDamage = 0
+o.Destroy.ExplosionRadius = 0
+o.Destroy.AverageDelay = 0
+o.Destroy.AverageVariation = 10
+o.Destroy.Strength = 80
+o.Destroy.Effect = "explo_vase"
+o.Destroy.EffectScale = 0.4
+
+
+o.Destroy.ThrowItem = {"VampireGem_Health.CItem"}
+o.Destroy.ThrowItemCount = 4

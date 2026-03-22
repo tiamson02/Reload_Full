@@ -1,0 +1,24 @@
+o.Mesh = "noga_lewa"
+o.Pack = "Vampire_leg.dat"
+o.Health = 250 				--WYTRZYMALOSC NA STRZAL
+o.Scale = 0.08 				--WIELKOSC
+o.TestDeathZone = true
+o.Pinned = false
+o.Restitution = 0.25 -- sprezystosc
+o.Friction = 0.5 -- tarcie
+o.LinearDamping = 2.0  -- tlumienie liniowe
+o.AngularDamping = 1.0
+
+o.Destroy.AverageDelay = 25
+o.Destroy.AverageVariation = 15
+o.Destroy.Strength = 5 		--ZAKRES WYWALENIA SZCZATEK
+o.Destroy.MinSpeedOnCollision = 13
+o.Destroy.Effect = "gibExplosion"
+o.Destroy.EffectScale = 0.4
+o.Destroy.LifetimeAfterExplosion = 5  	--SZCZATKI PO WYBUCHU
+
+o.SoundHitByBulletMiniGunOnly = true
+
+o.Destroy.ExplosionStrength = 10 	--SILA WYBUCHU GEOMETRII
+o.Destroy.ExplosionDamage = 0	--SILA WYBUCHU NA POSTACIE
+o.Destroy.ExplosionRadius = 7 		--ODLEGLOSC RAZENIA POSTACI

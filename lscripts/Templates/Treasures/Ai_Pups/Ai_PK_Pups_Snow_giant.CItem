@@ -1,0 +1,22 @@
+o.BaseObj = "Ai_PK_Pups_devilmonk_Cross.CItem"
+o.Mesh = "Ai_PK_Pups_Snow_giant"
+o.Pack = "Ai_PK_Pups_Snow_giant.dat"
+
+o.Scale = 0.015
+o.Value = 130
+
+o.s_SubClass.bindFX = {
+        {"flarka_kielich", 0.25, nil, {-0.12, 0.31, 0.06}, {0, 0, 0}},
+        {"FLARA_HOSTIE", 1.3, nil, {0,0,0}, {0.2, 0, 0.2}},
+	{"ai_egyrt_treaschure_FX", 0.5, nil, {0, 0, 0}, {0, 0, 0}},
+}
+--============================================================================
+function o:OnTake(player)	
+    	self.Client_OnTake(player.ClientID,player._Entity,self._Entity,"Ai_PK_Pups_Snow_giant")
+	player:PickupFX("gold")
+
+	Player.BelialHand:StartFuck("SnowGiant")
+
+	Game:GetProfile().Check_when_Player_Find_Snow_Giant_Pups = true
+end
+--============================================================================

@@ -1,0 +1,13 @@
+o.Corona.FadeInTime = 0.2
+o.Corona.TraceMargin = 0.8
+o.Corona.OffDistance = 150
+o.Corona.FadeOutTime = 0.2
+o.Corona.MaxDistance = 8
+o.Corona.Enabled = true
+o.Corona.MinSize = 0.9
+o.Texture = "flarka_centered"
+o.Alpha = 0.5
+o.BaseObj = "CBillboard"
+o.Color = Color:New(228, 167, 92, 0)
+o.Size = 5
+o.Pos = Vector:New(-8.03866,0.494974,-56.7281)

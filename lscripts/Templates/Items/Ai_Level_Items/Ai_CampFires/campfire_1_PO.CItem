@@ -1,0 +1,11 @@
+o.Mesh = "campfire_1Shape"
+o.Pack = "campfire_1.dat"
+o.DestroyPack = "campfire_1.dat"
+o.Scale = 0.35
+o.Pinned = true
+o.Immortal = true
+o.OnInitTemplate = CItem.StdOnInitTemplate
+
+function o:OnCreateEntity()
+	self:PO_Create(BodyTypes.FromMesh,nil,ECollisionGroups.Fixed)
+end

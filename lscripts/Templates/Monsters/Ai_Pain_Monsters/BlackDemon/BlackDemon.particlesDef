@@ -1,0 +1,6 @@
+o.s_SubClass.ParticlesDefinitions = {
+    hands = {
+        pfx = "zeppelin_flamedown",
+        scale = 0.7,
+    }
+}

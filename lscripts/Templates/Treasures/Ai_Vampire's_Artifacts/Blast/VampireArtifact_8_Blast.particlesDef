@@ -1,0 +1,11 @@
+--function CActor:BindFX(name,scale,nil,{ox,oy,oz}, {rx, ry, rz)
+o.s_SubClass.bindFX = {
+            {"VampireArtifact_5_flare",0.4,"ROOT", {0, 0, 0}, {0,0,0}},
+
+            {"Ai_StopBulletFX",0.06,"joint3", {0, 0, 0}, {0,0,0}},
+            {"VampireArtifact_5_trail",0.3,"joint1", {0, 0, 0}, {0,0,0}},
+            {"Ai_StopBulletFX",0.07,"joint2", {0, 0, 0}, {0,0,0}},
+            {"VampireArtifact_5_trail",0.3,"joint4", {0, 0, 0}, {0,0,0}},
+
+            {"Ai_Hellbound_Dust_FX_loop",0.03,"ROOT", {0, 0, 0}, {0,0,0}},
+}

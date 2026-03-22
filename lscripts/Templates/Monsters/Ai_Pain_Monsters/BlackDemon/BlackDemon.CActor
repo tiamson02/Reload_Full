@@ -1,0 +1,327 @@
+o.Model = "BlackDemon"
+o.Scale = 4.0
+o.Health = 1000
+o.CreatePO = true
+o.WalkSpeed = 1.55
+o.RotateSpeed = 8		-- degrees per 1/30 sec
+-----------------------------------------------------------
+o.throwHeart = "red"
+
+o.Animation = "idle1"
+o.NeverRun = true
+o.disableNoAnimDetection = true
+o.enableGibWhenHPBelow = -125
+o.disableFreeze = true
+-------
+o.NoSlowed = true
+o.NoReincarnation = true
+-------
+o.ToughOne = true
+o.ScreamDamage = 40
+
+o.DeadAnimChance = 25
+
+o.s_Physics = {
+    BodyType = BodyTypes.Fatter,
+    Mass     = 500,
+    InertiaTensorMultiplier = 0.05,
+}
+
+o.s_SubClass = {
+	rotateHead = 0.4,		-- dodac inny limit na Y (x = 0.7, y = 0.1)
+	rotateHeadBone = "k_head",
+	rotateHeadMaxSpeed = 0.2,
+	SoundDir = "blackdemon",
+    Animations = {
+      death1     = {1.5, false, {
+					{0.3,'PlaySound',"atak"},
+      					{1.3,'PlaySound',"$/actor/falls/fall8"},
+      					{1.3,'PlaySound',"$/actor/zombie_soldier/zombs_bodyfalls1"},
+      					{5.0,'PlaySound',"$/actor/falls/fall3"},
+      					{5.2,'PlaySound',"$/actor/deaths/chain_drop1"},
+      					{5.4,'PlaySound',"$/actor/deaths/chain_drop2"},
+      					{5.5,'PlaySound',"$/actor/falls/fall7"},
+      					}},
+      death2     = {1.4, false, {
+      					{0.3,'PlaySound',"atak"},
+      					{1.9,'PlaySound',"$/actor/falls/fall7"},
+      					{2.2,'PlaySound',"$/actor/falls/fall6"},
+      					{2.3,'PlaySound',"$/actor/deaths/chain_drop1"},
+      					{2.6,'PlaySound',"$/actor/deaths/chain_drop3"},
+      					{2.4,'PlaySound',"$/actor/falls/fall4"},
+      }},
+
+		idle1 = {1.0, true},
+
+        walk = {0.8, true,{
+					{0.65,'PlaySound',"step1"},
+                            		{0.65,'FootFX','n_p_stop1'},
+					{0.07,'PlaySound',"step2"},
+                            		{0.07,'FootFX','n_l_stop1'},
+                            		--{0.35,'Explode','r_l_dlo_root'},
+                            		--{0.9,'Explode','r_p_dlo_root'},
+                            		{0.35,'Explode','root'},
+                            		{0.9,'Explode','root'},
+						}},
+
+        atak1 = {1.3, true,{
+					{0.3,'PlaySound',"atak"},
+					{0.4,'PlaySound',"swish"},
+					{0.5,"damage"},
+					}},
+        atak2 = {1.0, true,{
+					{0.3,'PlaySound',"atak"},
+					{0.5,'PlaySound',"swish2"},
+					{0.6,"damage"},
+					}},
+
+        rotL90 = {1.6, MC.ETransX + MC.ETransZ + MC.ERot, {
+					{0.75,'PlaySound',"step2"},
+					{0.75,'FootFX','n_l_stop1'},
+					{1.5,'PlaySound',"step1"},
+					{1.5,'FootFX','n_p_stop1'},
+                        		}},
+
+        rotP90 = {1.6, MC.ETransX + MC.ETransZ + MC.ERot, {
+					{0.5,'PlaySound',"step1"},
+					{0.5,'FootFX','n_p_stop1'},
+					{1.2,'PlaySound',"step2"},
+					{1.2,'FootFX','n_l_stop1'},
+                        		}},
+
+		angry = {1.0, false, {
+					{0.0,'PlaySound',"angry"},
+					}},
+
+		idle2 = {1.0, false, {
+					{0.0,'PlaySound',"angry"},
+					}},
+
+		spell = {1.0, false, {
+					{0.0,'PlaySound',"atak"},
+					{0.8,'ThrowImmid',nil,true},
+					}},
+
+		attackground_1hand = {0.8, false, {
+							{0.0,'DisablehitAttack',true},
+							{0.0,'PlaySound',"atak"},
+							{0.0,'PlaySound',"onAttackOnce"},
+							{0.3,'PlaySound',"swingattack"},
+		    					{0.7,'ShockAttack',},
+                    					{0.7,'PlaySound',"shockAttack"},
+                    					{0.7,'PlaySound',"crash"},
+                   					{0.8,'DisablehitAttack',nil},
+						}},
+
+		attackground_2hands = {1.0, false, {
+					{0.0,'DisablehitAttack',true},
+					{0.0,'PlaySound',"atak"},
+					{0.0,'PlaySound',"onAttackOnce"},
+					{0.3,'PlaySound',"swingattack"},
+		    			{0.85,'ShockAttack',},
+                    			{0.85,'PlaySound',"shockAttack"},
+                    			{0.85,'PlaySound',"crash"},
+                   			{0.85,'DisablehitAttack',nil},
+					}},
+
+
+		flamewall = {1.0, false, {
+							{0.0,'DisablehitAttack',true},
+							{0.0,'PlaySound',"atak"},
+							{0.0,'PlaySound',"onAttackOnce"},
+        						{0.2,'BurnHands'},
+                    					{0.2,'LightFX',"firewalllight", "k_head",0}, -- time, effect, lightname, fadein, stay, fadeout, joint, offset
+							{0.3,'PlaySound',"firestart"},
+							{0.2,'PlaySound',"swingattack"},
+							{0.8,'PlaySound',"swingattack"},
+		    					{1.0,'Firewall'},
+							{1.0,'PlaySound',"firewallstart"},
+                    					{1.0,'PlaySound',"shockAttack"},
+                   					{1.1,'DisablehitAttack',nil},
+						}},
+
+		hit1 = {1.0, false, {
+					{0.0,'PlaySound',"angry"},
+					}},
+    },
+
+    ragdollJoint = "root",
+    Hits = {"angry","idle2","hit1"},
+    Ambients = {"idle1","idle2"},
+    NearAttacks = {"atak1", "atak2"},
+
+    DeathJoints = {
+		'K_ogo','k_head',
+        'r_l_arm','r_p_arm','r_p_dlo_root','r_l_dlo_root',
+        'n_p_kol','n_l_kol','n_p_stop','n_l_stop',
+        'r_p_lok','r_l_lok','k_chest',
+    },
+
+    notBleedingJoints = {
+	},
+
+---------------------------
+	ArmorReactJoints = {
+        'k_head','r_l_arm','r_p_arm',
+        'n_p_kol','n_l_kol','K_ogo','n_l_bio','n_p_bio',
+        'r_p_lok','r_l_lok','n_p_stop','n_l_stop',
+    },
+	ArmorReact_sound = "$/impacts/armor_react/bullet-armorreact-metal_",
+	ArmorReact_num = 9,
+	ArmorReactBleeding = true,
+---------------------------
+
+    BreakableJoints = {},
+    CollidableRagdoll = false,
+
+    RagdollCollisions = {
+	MinStren = 5.0,
+	MinTime = 0.6,
+	Bones = {
+				{"K_ogo", "bodyfalls", true},		-- joint, {sounds}, blood
+				{"k_head", "bodyfalls", true},
+			}
+    },
+   	rotate90L = "rotL90",
+	rotate90R = "rotP90",
+
+
+	GibExplosionStrength = 35000,
+	GibExplosionRange = 2.5,
+	GibExplosionDeltaY = -1.0,
+	gibFX = "gibExplosion",
+	GibEmitters = {
+				{"r_l_arm","FX_gib_blood_big",-1},		-- "FX_gib_blood"
+				{"r_p_arm","FX_gib_blood",1},
+				{"n_l_bio","FX_gib_blood_big",-1},
+				{"n_p_bio","FX_gib_blood",1},
+				{"k_head","FX_gib_blood_big",-1},
+				{"k_chest","FX_gib_blood_big",1},
+				{"root","FX_gib_blood_big",-1},
+	},
+	gibShader = "palskinned_bloody",
+    
+	RagdollCollisionsGib = {
+        	MinStren = 6.0,
+	        MinTime = 0.8,
+	        Bones = {
+				{"r_l_arm", "gibSplash", true},
+				{"r_p_arm", "gibSplash", true},
+				{"n_l_bio", "gibSplash", true},
+				{"n_p_bio", "gibSplash", true},
+				{"k_head", "gibSplash", true},
+				{"k_chest", "gibSplash", true},
+				{"root", "gibSplash", true},
+			},
+	    },
+
+--------------------
+    	NoDamageToBodyPartsAttacks = {
+        { BodyParts.Head , { AttackTypes.FlameThrower, AttackTypes.Fire, AttackTypes.PlasmaFire,
+				AttackTypes.Physics, AttackTypes.Demon, 
+				AttackTypes.Heads, AttackTypes.BulletTimeCombo, },
+		},
+	},
+--------------------
+----------------------------------------
+        GibBodyPartsAI = 
+    {
+        -- body part = { accumulate damage, AI_Template, switchMeshes, meshes_to_show, meshes_to_hide }        
+          { BodyParts.Head, o.Health/3, nil, false, 
+                                {"Miecho","k_head",true}, 
+                                {"gibExplosion2down", 1, "k_head" }, 
+                                {"polySurfaceShape543"},
+                                {{"Damage:p"}},
+        		},
+----------------------------------------
+    },
+        BodyParts = {
+        Head = {"k_head", "k_chest" },
+        Torso = {"k_zebra", "k_ogo", "k_ramiona" },
+        LeftArm  = { "r_l_lokiec", "r_l_bark" },
+        RightArm = { "r_p_lokiec", "r_p_bark" },
+},
+-------------------------------------
+}
+
+o.DeathTimer = 140
+
+o.AiParams = {}
+
+o.AiParams.handJoints = {"r_p_dlo_p1","r_l_dlo_p1"}
+
+o.AiParams.aiGoals = {"idle","attack", "hunt","throw"}
+    
+o.AiParams.viewDistance = 80
+o.AiParams.viewDistance360 = 10
+o.AiParams.viewAngle = 170
+
+o.AiParams.weaponDamage = 25
+o.AiParams.attackRange = 3.0
+o.AiParams.attackRangeAngle = 90
+o.AiParams.delayBetweenAttacks = -1
+
+o.AiParams.perception = 1.0
+o.AiParams.walkStep = 10.0
+o.AiParams.hearing = 1.0
+
+o.AiParams.GuardStill = true
+o.AiParams.guardAngle = {0,0}
+o.AiParams.guardAngleRandom = true			-- wtedy guardAngle nie jest uwzgledniany
+o.AiParams.guardChangePosition = {}
+o.AiParams.guardRange = -1
+o.AiParams.stopAfterWalking = 0.0
+o.AiParams.stopAfterWalkingTime = {30,90}
+
+
+o.AiParams.chanceOfEscapeAfterFire = 0.03
+o.AiParams.escapeTime = 120
+o.AiParams.moveDisplacement = 3.5
+o.AiParams.updateSpeed = 0.3
+
+o.AiParams.walkAreaRandom = false
+o.AiParams.alwaysSee = true
+
+o.shadow = 128
+o.AiParams.findPathSpeed = 0.08
+o.minimumTimeBetweenHitAnimation = 60
+
+o.AiParams.explosionWhenWalkRange = 0.5
+o.AiParams.explosionWhenWalkStreng = 100
+o.AiParams.explosionWhenWalkDamage = 0
+o.AiParams.soundAmbientDelay = 6.0
+
+
+o.AiParams.ThrowTab =
+{
+    {
+        nil,				-- ThrowableItem
+        "attackground_2hands",		-- throwAnim
+        "r_l_dlo_k2",			-- throwItemBindTo
+        0.0,				-- throwMaxAngleYawDiff
+        0.0,				-- throwMaxAnglePitchDiff
+        Vector:New(0.0,0.0,0.0)		-- throwItemBindToOffset
+    },
+    {
+        "DemonSpell.CItem","spell","r_l_dlo_k2",30.0,45.0,Vector:New(0.0,0.0,-0.3)
+    },
+}
+
+o.AiParams.ThrowableItem = "DemonSpell.CItem"
+o.AiParams.throwItemBindTo = "r_l_dlo_k2"
+o.AiParams.throwItemBindToOffset = Vector:New(0, 0, 0)
+o.AiParams.throwDistMinus = 0.0
+o.AiParams.throwAnim = "spell"
+o.AiParams.throwAmmo = 100
+o.AiParams.throwRangeMin = 8
+o.AiParams.throwRangeMax = 120
+o.AiParams.minDelayBetweenThrow = 4.0
+o.AiParams.escapeAfterThrowTime = 0		-- 0 - no escape
+o.AiParams.throwVelocity = 60			-- скорость полёта огненного шара
+o.AiParams.throwDeltaY = 1.4
+
+o.AiParams.RotateToPlayerWhenThrowing = true
+o.AiParams.ShockWaweRange = 40
+o.AiParams.ThrowableIWalltem = "HellKing_WallPart.CItem"
+o.AiParams.ThrowableIWalltem_number = 3
+o.AiParams.ThrowableIWalltem_Sound = "actor/kingalastor/alastor_firewall-loop"

@@ -1,0 +1,10 @@
+o.BaseObj = "KrustyFireball.CItem"
+
+o.fx = 'orskul_spell'
+o.fxScale = 0.25
+
+o.Explosion = {
+	stren = 400,
+	range = 5,
+	damage = 5,
+}

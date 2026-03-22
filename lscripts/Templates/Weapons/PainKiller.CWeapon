@@ -1,0 +1,164 @@
+o.Scale = 0.4
+o.Pos = Vector:New(0.13, -0.165, -0.11)
+o.Ang = Vector:New(-0.1, -3.1, 0)
+o.WidescreenPos = Vector:New(0.15, -0.165, -0.15)
+o.WidescreenAng = Vector:New(-0.1, -3.1, 0)
+o.RenderAttackPoints = false
+o.DelaySetX = "Z"
+o.DelayYInvert = -1
+o.SecondaryIdle = true
+o.randomIdleNum = 2
+o.BoneDelay = "joint3"
+o.upAngleWhenShot = 0.35
+o.backTimeAfterShot = 0.35
+o.maxHorizontalDisplace = 0.01
+o.UpTimeAfterShot = 0.25
+o.s_SubClass = {
+  PainKnifeDamage = 10,
+  PainKnifeImpulse = 700,
+  PainKnifeRange = 1.8,
+  PainHeadRange = 60,
+  PainHeadSpeed = 30,
+  PainHeadBackSpeed = 60,
+  PainHeadDamage = 99,
+  PainHeadSpinningSpeed = 13,
+  PainHeadSpinningDamage = 150,
+  PainHeadBackImpulse = -1200,
+  PainHeadMonstersBackVelocity = -10,
+  PainRayDamage = 10,
+  PainRayTolerance = 2.5,
+  Animations = {
+    idle = {1},
+    idle1 = {
+      1,
+      0.2,
+      {
+        {
+          0.1,
+          "Snd2D",
+          "weapon_generic_Foley"
+        },
+        {
+          3.1,
+          "Snd2D",
+          "pkw_upsidecloth"
+        },
+        {
+          6.4,
+          "Snd2D",
+          "pkw_holster"
+        }
+      }
+    },
+    idle2 = {
+      1,
+      0.2,
+      {
+        {
+          0.1,
+          "Snd2D",
+          "weapon_generic_Foley"
+        },
+        {
+          5.2,
+          "Snd2D",
+          "pkw_holster"
+        },
+        {
+          8.3,
+          "Snd2D",
+          "weapon_generic_start"
+        },
+        {
+          12,
+          "Snd2D",
+          "weapon_generic_deploy"
+        }
+      }
+    },
+    walk = {1},
+    cofniecie = {1},
+    obrot = {1, 0},
+    pchniecie = {3},
+    rozkrecenie = {2},
+    zwolnienie = {1, 0.2},
+    shot = {0.3, 0},
+    back = {1, 0},
+    respect = {
+      1,
+      0.1,
+      {
+        {
+          0.2,
+          "Snd2D",
+          "pkw_holster"
+        },
+        {
+          0.6,
+          "Snd2D",
+          "pkw_show"
+        },
+        {
+          1.5,
+          "Snd2D",
+          "pkw_upsidecloth"
+        },
+        {
+          3.8,
+          "Snd2D",
+          "pkw_launch_openhead"
+        },
+        {
+          3.8,
+          "Snd2D",
+          "pkw_open_blade_head_01"
+        },
+        {
+          3.9,
+          "Snd2D",
+          "pkw_open_blade_head_02"
+        },
+        {
+          5.4,
+          "Snd2D",
+          "pkw_turning"
+        },
+        {
+          5.6,
+          "Snd2D",
+          "pkw_stop_headmech"
+        },
+        {
+          5.9,
+          "Snd2D",
+          "pkw_blades_stop"
+        },
+        {
+          7.9,
+          "Snd2D",
+          "pkw_closehead"
+        },
+        {
+          8,
+          "Snd2D",
+          "pkw_close_blade_head"
+        },
+        {
+          8,
+          "Snd2D",
+          "pkw_open_blade_head_02"
+        },
+        {
+          9.1,
+          "Snd2D",
+          "pkw_upsidecloth"
+        },
+        {
+          9.8,
+          "Snd2D",
+          "pkw_ready_to_use"
+        }
+      }
+    }
+  }
+}

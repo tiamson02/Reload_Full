@@ -1,0 +1,7 @@
+o.BaseObj = "Helldemon.CActor"
+o.Health = 180
+
+o.s_SubClass.xchgTextures = {
+		{"HellDemon_gib", "HellDemon_red"},
+		{"HellDemon_gib_add", "HellDemon_red_add"},
+	}

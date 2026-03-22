@@ -1,0 +1,6 @@
+	o.s_SubClass.bindFX =	{
+
+            {"HB_lampka_burn_low",0.3,nil, {0, 0, 0}, {0,0,0}},
+
+            {"shadowlandblood",0.1,nil, {0, 0, 0}, {0,0,0}},
+			}

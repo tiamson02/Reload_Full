@@ -1,0 +1,3 @@
+o.BaseObj = "acid_spray.CSound"
+o.Sound ="Atmosphere/Steam/loop_machineroom"
+

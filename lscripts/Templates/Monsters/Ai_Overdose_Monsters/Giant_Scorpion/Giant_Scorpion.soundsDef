@@ -1,0 +1,64 @@
+o.s_SubClass.SoundsDefinitions = {
+	hit = {
+		samples = {"scor_hit1","scor_hit2","scor_hit3",},
+		dist1 = 30,
+		dist2 = 80,
+	},
+	scor_swish = {
+		samples = {"scor_swish"},
+		dist1 = 10,
+		dist2 = 60,
+	},
+	step = {
+		samples = {"scor_krok1","scor_krok2",},
+		dist1 = 6,
+		dist2 = 30,
+	},
+	shoot = {
+		samples = {"scor_shoot1","scor_shoot2",},
+		dist1 = 40,
+		dist2 = 120,
+	},
+	shootvoice = {
+		samples = {"scor_shoot_voice1","scor_shoot_voice2","scor_shoot_voice3","scor_shoot_voice4",},
+		playChance = 0.33,
+		dist1 = 30,
+		dist2 = 100,
+	},
+	atakvoice = {
+		samples = {"scor_hit1","scor_hit2","scor_hit3",},
+		dist1 = 30,
+		dist2 = 100,
+	},
+	onAttackOnce = {
+		samples = {"scor_halt2","scor_halt1","scor_halt3","scor_halt4",},
+		dist1 = 30,
+		dist2 = 80,
+	},
+	bodyfalls = {
+		samples = {"scor_bodyfalls",},
+		dist1 = 30,
+		dist2 = 80,
+	},
+	weaponlost = {
+		samples = {"scor_weapon-lost",},
+		dist1 = 30,
+		dist2 = 80,
+	},
+	
+	death = {
+		samples = {"scor_death1","scor_death2","scor_death3",},
+      dist1 = 30,
+		dist2 = 100,
+	},
+    
+	onAttack = {
+		samples = {"scor_shoot_voice3","scor_shoot_voice4",},
+        dist1 = 30,
+		dist2 = 80,
+	},
+    
+    damage = {
+		samples = {"scor_armhit",},
+	},
+}

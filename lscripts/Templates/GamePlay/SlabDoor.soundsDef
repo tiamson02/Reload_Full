@@ -1,0 +1,57 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "doors/Necrovision_Doors",
+	BarOpen = {
+		samples = {"bar_loop_1","bar_loop_2"},
+		dist1 = 39,
+		dist2 = 60,
+	},
+
+	SilosOpenClose = {
+		path = "items/elevators",
+		samples = {"elevator4-middle-loop"},
+		dist1 = 39,
+		dist2 = 60,
+	},
+
+	BarCloseHit = {
+		samples = {"bar_hit_2"},
+		dist1 = 39,
+		dist2 = 60,
+	},
+
+	Doom_door_opened = {
+		samples = {"Doom_door_opened"},
+		dist1 = 39,
+		dist2 = 60,
+	},
+
+	Doom_door_stopMotion = {
+		samples = {"Doom_door_stopMotion"},
+		dist1 = 39,
+		dist2 = 60,
+	},
+
+	MetalOpen = {
+		samples = {"metal_door_3","metal_door_4","metal_door_5",},
+		dist1 = 32,
+		dist2 = 50,
+	},
+
+	MetalCloseHit = {
+		samples = {"metal_door_hit_1","metal_door_hit_3","metal_door_hit_4", },
+		dist1 = 32,
+		dist2 = 50,
+	},
+
+	WoodOpen = {
+		samples = {"wood_door_1","wood_door_5","wood_door_9",},
+		dist1 = 32,
+		dist2 = 50,
+	},
+
+	WoodCloseHit = {
+		samples = {"wood_door_hit_2","wood_door_hit_3","wood_door_hit_8", },
+		dist1 = 32,
+		dist2 = 50,
+	},
+}

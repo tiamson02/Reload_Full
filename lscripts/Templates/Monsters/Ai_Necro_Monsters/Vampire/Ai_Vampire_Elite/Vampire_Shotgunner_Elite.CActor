@@ -1,0 +1,31 @@
+o.BaseObj = "Vampire_Shotgunner.CActor"
+o.Health = 300
+--------------------------------------------------
+o._StartSkin = "Vampire_atlas_add"
+o.Skin_Vampire = "Vampire_Elite_Skin"
+--------------------------------------------------
+o.s_SubClass.xchgTextures = {
+		{"Vampire_atlas", "Vampire_atlas_elite"},
+	}
+--==========================================================================================================
+function Vampire_Shotgunner_Elite:OnCreateEntity()
+
+    MDL.SetMeshVisibility(self._Entity, "glowaShape", true)		-- голова вампира
+    MDL.SetMeshVisibility(self._Entity, "klataShape", true)		-- Грудь
+    MDL.SetMeshVisibility(self._Entity, "brzuchShape", true)		-- Нижняя часть тела (пояс)
+    MDL.SetMeshVisibility(self._Entity, "reka_lewa", true)		-- Левая рука
+    MDL.SetMeshVisibility(self._Entity, "reka_prawa", true)		-- Правая рука
+    MDL.SetMeshVisibility(self._Entity, "noga_lewa", true)		-- Левая нога
+    MDL.SetMeshVisibility(self._Entity, "reka_prawa", true)		-- Правая нога
+
+    MDL.SetMeshVisibility(self._Entity, "ladownica2Shape", true)	-- подсумок слева
+    MDL.SetMeshVisibility(self._Entity, "pleacakShape", true)		-- Сумка на спине
+    MDL.SetMeshVisibility(self._Entity, "MeshShape", true)		-- Держит в руке пистолет
+    MDL.SetMeshVisibility(self._Entity, "szableShape", false)		-- Клинок на левой руке
+    MDL.SetMeshVisibility(self._Entity, "szable1Shape", true)		-- Клинок на правой руке
+    MDL.SetMeshVisibility(self._Entity, "granatnikShape", true)		-- Держит в руке лезвие вампиров (ракетница)
+
+    self._AIBrain._lastThrowTime = FRand(14, 16)
+	self._time=INP.GetTime()
+  
+end

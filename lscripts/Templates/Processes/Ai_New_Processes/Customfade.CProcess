@@ -1,0 +1,32 @@
+--============================================================================
+-- Customfade Task	-- Тонкая настройка
+--============================================================================
+o.BaseName = "Customfade.CProcess"
+o.Time = 0.0001
+--============================================================================
+function Customfade:New(in_out,R,G,B,tm,blend)
+    if in_out then R3D.ClearScreen() end
+    local p = Clone(self)
+    p.In = in_out
+    p.Time = tm
+    p._timeout = 0
+    p.Blend = blend	-- настроить альфа наложение
+    p.Rcolor = R	-- настроить Красный цвет
+    p.Gcolor = G	-- настроить Зелёный цвет
+    p.Bcolor = B	-- настроить Синий цвет
+    return p
+end
+--============================================================================
+function Customfade:PostRender(delta)
+    self._timeout = self._timeout + delta
+    if self._timeout >= self.Time then 
+        self._timeout = self.Time
+        GObjects:ToKill(self)
+    end    
+    local alpha = self._timeout / self.Time
+    if self.In then alpha = 1 - alpha end
+    local w,h = R3D.ScreenSize()
+    --Game:Print(alpha)
+    HUD.DrawQuadRGBA(0,0,0,w,h,self.Rcolor,self.Gcolor,self.Bcolor,alpha*self.Blend)
+end
+--============================================================================

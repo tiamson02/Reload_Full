@@ -1,0 +1,68 @@
+o.s_SubClass.SoundsDefinitions = {
+  damage = {
+		samples = {'brain_hand_hit'},
+		dist1 = 16,
+		dist2 = 60,
+    },
+	step1 = {
+		samples = {'brain_krok1','brain_krok2'},
+		dist1 = 6,
+		dist2 = 20,
+	},
+	step2 = {
+		samples = {'brain_krok2','brain_krok3'},
+		dist1 = 6,
+		dist2 = 20,
+	},
+	hitsound = {
+		samples = {'brain_hit1','brain_hit2','brain_hit3'},
+		dist1 = 6,
+		dist2 = 60,
+	},
+	idle = {
+		samples = {'brain_idle1','brain_idle2','brain_idle3','brain_idle4','brain_idle5'},
+		playChance = 0.10,
+		dist1 = 6,
+		dist2 = 30,
+	},
+	brainsfx = {
+		samples = {'brain_sfx1','brain_sfx2','brain_sfx3','brain_sfx4','brain_sfx5'},
+		dist1 = 3,
+		dist2 = 20,
+	},
+  swish1 = {
+		samples = {"brain_swish1"},
+		dist1 = 16,
+		dist2 = 60,
+	},
+  swish2 = {
+		samples = {"brain_swish2"},
+		dist1 = 16,
+		dist2 = 60,
+	},
+
+	atak_long = {
+		samples = {'brain_at1','brain_at2','brain_at3'},
+		dist1 = 12,
+		dist2 = 40,
+	},
+	atak_short = {
+		samples = {'brain_ats1','brain_ats2','brain_ats3'},
+		dist1 = 12,
+		dist2 = 40,
+	},
+    
+	death = {
+		samples = {"brain_death1","brain_death2"},
+		dist1 = 20,
+		dist2 = 60,
+	},
+
+  bodyfalls = {
+		samples = {"brain_bodyfalls"},
+		dist1 = 16,
+		dist2 = 60,
+	},
+
+}
+

@@ -1,0 +1,10 @@
+o.Volume = 100
+o.Interval = 0
+o.RandomShift = 0
+o.Falloff =
+{
+  Start = 1,
+  End = 18
+}
+o.Sound ="Atmosphere/Steam/acid_spray"
+

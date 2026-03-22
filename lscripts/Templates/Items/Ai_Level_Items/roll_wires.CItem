@@ -1,0 +1,6 @@
+o.Pack = "roll_wires.dat"
+o.Mesh = "roll_wires_Shape"
+o.Scale = 0.3
+o.Mass = 1000
+o.Pinned = true
+o.Immortal = true

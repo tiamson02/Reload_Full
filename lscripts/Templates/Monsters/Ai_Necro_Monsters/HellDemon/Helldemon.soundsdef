@@ -1,0 +1,174 @@
+o.s_SubClass.SoundsDefinitions = {
+	hit = {
+		samples = {"helldemon_hit1","helldemon_hit2","helldemon_hit3"},
+		dist1 = 30,
+		dist2 = 70,
+	},
+	step = {
+		samples = {"helldemon_walk1","helldemon_walk2",},
+		dist1 = 4,
+		dist2 = 30,
+	},
+	shoot = {
+		samples = {"helldemon_attack1","helldemon_attack2","helldemon_attack3","helldemon_attack4","helldemon_attack5"},
+		dist1 = 12,
+		dist2 = 48,
+		playChance = 0.5,
+	},
+	melee_attack1 = {
+	samples = {'helldemon_attack1','helldemon_attack2','helldemon_attack3',"helldemon_attack4","helldemon_attack5"},
+		dist1 = 4,
+		dist2 = 30,
+		playChance = 0.5,
+
+	--	dist1 = 16,
+	--	dist2 = 60,
+	},
+
+
+	melee_attack2 = {
+	samples = {'helldemon_attack1','helldemon_attack2','helldemon_attack3',"helldemon_attack4","helldemon_attack5"},
+		dist1 = 4,
+		dist2 = 30,
+		playChance = 0.5,
+	},
+
+	melee_attack3 = {
+	samples = {'helldemon_attack1','helldemon_attack2','helldemon_attack3',"helldemon_attack4","helldemon_attack5"},
+		dist1 = 4,
+		dist2 = 30,
+		playChance = 0.5,
+	},
+
+	zombie_hunger1 = {
+		samples = {'helldemon_charge1','helldemon_charge2'},
+		dist1 = 4,
+		dist2 = 30,
+		playChance = 0.5,
+	},
+
+	zombie_hunger2 = {
+		samples = {'helldemon_charge1','helldemon_charge2'},
+		dist1 = 4,
+		dist2 = 30,
+		playChance = 0.5,
+	},
+	zombie_hunger3 = {
+		samples = {'helldemon_charge1','helldemon_charge2'},
+		dist1 = 4,
+		dist2 = 30,
+		playChance = 0.5,
+	},
+
+	zombie_hunger4 = {
+		samples = {'helldemon_charge1','helldemon_charge2'},
+		dist1 = 4,
+		dist2 = 30,
+		playChance = 0.5,
+	},
+	podnoszenie = {
+		samples = {'helldemon_charge1','helldemon_charge2'},
+		dist1 = 4,
+		dist2 = 30,
+		playChance = 0.5,
+	},
+
+	atakvoice = {
+		samples = {"helldemon_attack1","helldemon_attack2","helldemon_attack3","helldemon_attack4","helldemon_attack5"},
+		dist1 = 12,
+		dist2 = 48,
+		playChance = 0.5,
+	},
+	onAttackOnce = {
+		samples = {"helldemon_hit1","helldemon_hit2","helldemon_hit3",},
+		dist1 = 30,
+		dist2 = 70,
+		playChance = 0.5,
+	},
+	bodyfalls = {
+		samples = {"helldemon_death1","helldemon_death2",},
+		dist1 = 16,
+		dist2 = 60,
+		playChance = 0.5,
+	},
+
+	crawl_2_stand = {
+		samples = {"helldemon_get_from_plecy"},
+		dist1 = 16,
+		dist2 = 60,
+	},
+
+	stand_2_crawl = {
+		samples = {"helldemon_get_from_brzuch"},
+		dist1 = 16,
+		dist2 = 60,
+	},
+	
+	death = {
+		samples = {"helldemon_death1","helldemon_death2",},
+        dist1 = 16,
+		dist2 = 60,
+	},
+    
+   	onAttack = {
+		samples = {"helldemon_attack1","helldemon_attack2","helldemon_attack3","helldemon_attack4","helldemon_attack5"},
+	    dist1 = 16,
+		dist2 = 60,
+		playChance = 0.5,
+	},
+
+    damage = {
+		samples = {"necroszkopzombie_bayonet-hit"},
+	},
+    
+    rzuca_kamieniem = {
+		samples = {'helldemon_charge1','helldemon_charge2'},
+		dist1 = 30,
+		dist2 = 70,
+	},
+    
+       run = {
+		samples = {'helldemon_run'},
+		dist1 = 30,
+		dist2 = 70,
+	},
+    
+    	walk = {
+		samples = {'helldemon_walk1','helldemon_walk2'},
+		dist1 = 30,
+		dist2 = 70,
+	},
+    
+    rzuca_kolcem = {
+		samples = {'helldemon_charge1','helldemon_charge2'},
+		dist1 = 30,
+		dist2 = 70,
+		playChance = 0.5,
+	},
+    
+    attack = {
+		samples = {'helldemon_attack1','helldemon_attack2','helldemon_attack3',"helldemon_attack4","helldemon_attack5"},
+		dist1 = 30,
+		dist2 = 70,
+		playChance = 0.5,
+	},
+    
+    charge1 = {
+		samples = {'helldemon_charge1','helldemon_charge2',},
+		dist1 = 30,
+		dist2 = 70,
+		playChance = 0.5,
+	},
+    
+    birth = {
+		samples = {'helldemon_birth1','helldemon_birth2'},
+		dist1 = 30,
+		dist2 = 70,
+	},
+
+    birth_oral = {
+		samples = {'helldemon_see1','helldemon_see2','helldemon_see3',},
+		dist1 = 30,
+		dist2 = 70,
+	},
+}

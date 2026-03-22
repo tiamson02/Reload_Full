@@ -1,0 +1,5 @@
+o.s_SubClass.LightTemplates = {
+		-- "template",  r,g,b, range, intensity, fIn, fStay, fOut
+		["shot"] = {"Shot",  185, 130, 130, 10, 3,0,0.05,0.1},
+		["fireheadlight"] = {"fire_Light",  nil, nil, nil, nil, nil,0.1,0.2,0.3},
+}

@@ -1,0 +1,4 @@
+o.s_SubClass.LightDefinitions = {
+	-- "template, "joint", {x,y,z}, r,g,b, range, intensity
+    {"Gem_Gold.CLight", nil,{0,0,0}, nil, nil, nil, 2, 1},
+}

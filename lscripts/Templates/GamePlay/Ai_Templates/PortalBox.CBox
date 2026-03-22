@@ -1,0 +1,60 @@
+o.Frozen = false
+o.DeleteAfterTouch = false
+o._IsAmbushForPlayer = true
+------------
+o.ABoxColor = Color:New(220,220,230,0)
+o.ABoxLineColor = Color:New(100,50,230,0)
+------------
+o.EnablePortals = true
+o.EnableAntiPortals = true
+o.Portals = {}
+o.AntiPortals = {}
+
+o.s_Editor["Portals.[new]"] = { "ComboBox", "Templates['Slab.CItem'].FillPortals" }
+o.s_Editor["AntiPortals.[new]"] = { "ComboBox", "Templates['Slab.CItem'].FillAntiPortals" }
+--=========================================================
+function o:OnLaunch()
+    if not self.Frozen then return end    
+    self.Frozen = false
+end
+--=========================================================
+-- zoptymalizowac
+function o:Tick()
+    if not self.Frozen then 
+        if self:IsInside(PX,PY+1,PZ) then         
+            if not self._isinside then
+                self._isinside = true
+
+				self:EnablePortal(self.EnablePortals)
+				self:EnableAntiPortal(self.EnableAntiPortals)
+
+                self:LaunchObjects()
+                if self.DeleteAfterTouch then
+                    GObjects:ToKill(self)
+                end
+            end
+        else
+            self._isinside = nil
+        end
+    end
+end
+--=========================================================
+function o:EnablePortal(enable)
+    for i,v in self.Portals do
+		if enable then
+			WORLD.EnablePortal(v,true)
+		else
+			WORLD.EnablePortal(v,false)		
+		end
+    end
+end
+--=========================================================
+function o:EnableAntiPortal(enable)
+    for i,v in self.AntiPortals do
+		if enable then
+			WORLD.EnableAntiPortal(v,true)
+		else
+			WORLD.EnableAntiPortal(v,false)		
+		end
+    end
+end

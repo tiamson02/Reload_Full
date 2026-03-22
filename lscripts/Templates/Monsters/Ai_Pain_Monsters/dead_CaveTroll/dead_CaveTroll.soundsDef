@@ -1,0 +1,11 @@
+o.s_SubClass.SoundsDefinitions = {
+	bodyfalls = {
+		samples = {"$/actor/falls/fall1","$/actor/falls/fall2","$/actor/falls/fall3","$/actor/falls/fall4","$/actor/falls/fall5","$/actor/falls/fall6","$/actor/falls/fall7","$/actor/falls/fall8","$/actor/falls/fall9"},
+		dist1 = 20,
+		dist2 = 50,
+	},
+	damageByRagdoll = {
+		samples = {"$/actor/falls/fall1","$/actor/falls/fall2","$/actor/falls/fall3","$/actor/falls/fall4","$/actor/falls/fall5","$/actor/falls/fall6","$/actor/falls/fall7","$/actor/falls/fall8","$/actor/falls/fall9"},
+	},
+
+}

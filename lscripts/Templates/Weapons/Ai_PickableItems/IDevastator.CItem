@@ -1,0 +1,27 @@
+o.Model = "DRG_item"
+o.Scale = 0.35
+o.DisabledInVoosh = true
+o.SlotIndex = 9
+--------------------------
+o.StaticModel = false		-- Отключить анимацию
+o.DisableIcon = false		-- Отключить иконку
+--------------------------
+o.RespawnTime = Cfg.WeaponRespawnTime
+o.Pinned = true
+o.takeDistance = 1.8
+o.Ammo = 
+{
+    ExplosiveShell = 20,
+    Railgun = 2,
+}
+o.s_SubClass.SoundsDefinitions = 
+{
+    path  = "weapons/Devastator",
+    disablePitch = true,
+    pickup = 
+    {
+        samples = {"take-Devastator1","take-Devastator2","take-Devastator3"},
+        dist1 = 15,
+        dist2 = 50,
+    },
+}

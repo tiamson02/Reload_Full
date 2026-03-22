@@ -1,0 +1,13 @@
+o.BaseObj = "Nun_Adrian.CActor"
+o.Health = 80
+o.NeverMove = true
+o.AiParams.alwaysSee = true
+o.DeadAnimChance = 0
+o.NoReincarnation = true
+
+o.AiParams.delayBetweenAttacks = 1
+o.AiParams.throwVelocity = 80			-- скорость полёта огненного шара
+o.AiParams.throwRangeMin = 1
+o.AiParams.throwRangeMax = 240
+o.AiParams.minDelayBetweenThrow = 0.01
+o.AiParams.ThrowableItem = "NunFireBall.CItem"

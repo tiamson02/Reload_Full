@@ -1,0 +1,5 @@
+	o.s_SubClass.bindFX =	{
+            {"flarka_kielich_b",0.6,nil, {0, 0, 0}, {0,0,0}},
+
+            {"jumppad_idle",0.25,nil, {0, 0, 0}, {0,0,0}},
+			}

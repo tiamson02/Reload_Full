@@ -1,0 +1,3 @@
+o.Model = "Ai_ROE_Sign_Teleport"
+o.Scale = 0.2
+o.BaseObj = "CItem"

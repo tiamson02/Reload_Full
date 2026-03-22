@@ -1,0 +1,60 @@
+o.s_SubClass.SoundsDefinitions = {
+
+	step1 = {
+		samples = {"cop_step1","cop_step2"},
+		dist1 = 6,
+		dist2 = 30,
+	},
+	step2 = {
+		samples = {"cop_step3","cop_step4"},
+		dist1 = 6,
+		dist2 = 30,
+	},
+
+	cop_swish1 = {
+		samples = {"cop_swish1"},
+		dist1 = 6,
+		dist2 = 30,
+	},
+	cop_swish2 = {
+		samples = {"cop_swish2"},
+		dist1 = 6,
+		dist2 = 30,
+	},
+	cop_swish3 = {
+		samples = {"cop_swish3"},
+		dist1 = 6,
+		dist2 = 30,
+	},
+
+	cop_attack_voice = {
+		samples = {"cop_atvoice1","cop_atvoice2","cop_atvoice3","cop_atvoice4","cop_atvoice5","cop_atvoice6","cop_atvoice7","cop_atvoice8","cop_atvoice9"},
+		dist1 = 8,
+		dist2 = 30,
+		playChance = 0.5,
+	},
+
+hit = {
+		samples = {'cop_hit1','cop_hit2','cop_hit3','cop_hit4','cop_hit5'},
+		dist1 = 30,
+		dist2 = 70,
+	},
+
+	damage = {
+		samples = {'cop_stick_hit'},
+		dist1 = 30,
+		dist2 = 70,
+	},
+    death = {
+		samples = {'cop_death1','cop_death2'},
+   		dist1 = 30,
+		dist2 = 70,
+	},
+		bodyfalls = {
+		samples = {'cop_bodyfalls_temp',},
+		dist1 = 16,
+		dist2 = 60,
+	},
+
+
+}

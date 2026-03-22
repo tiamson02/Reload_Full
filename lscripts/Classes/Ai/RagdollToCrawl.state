@@ -1,0 +1,151 @@
+
+AiStates.RagdollToCrawl = {
+	name = "RagdollToCrawl",
+}
+--========================================================
+function AiStates.RagdollToCrawl:OnInit(brain)
+	local actor = brain._Objactor
+	local aiParams = actor.AiParams
+	aiParams.GetUpFromRagdoll = false
+end
+--========================================================
+function AiStates.RagdollToCrawl:OnUpdate(brain)
+	local actor = brain._Objactor
+    local aiParams = actor.AiParams
+
+	if actor._ABdo then           
+        if actor._ABdo == 10 then	
+                actor._disableHits = true
+                -- opoznienie wstawania        
+                if actor._getupdelay then
+                    actor._getupdelay = actor._getupdelay - 1
+                    if actor._getupdelay < 0 then
+                        actor._getupdelay = nil
+                    else
+                        return
+                    end
+                end
+
+                actor._enabledRD = false
+                                
+				local rjnt = MDL.GetJointIndex(actor._Entity,"root")
+                local q = Quaternion:New(MDL.GetRagdollJointRotation(actor._Entity, MDL.GetJointIndex(actor._Entity,"root")))
+
+                
+                    local v_dir = Vector:New( q:InverseTransformVector(0,0,1) )
+                    local v_up = Vector:New( q:InverseTransformVector(0,1,0) )
+                    
+                    v_up.Y = 0
+                    v_up:Normalize()
+                                       
+                    if v_dir.Y > 0 then 
+                        -- wstawnie z plecow 
+                        -- najpierw animka obracania na brzuch, pozniej sie c¿o³ga
+                        v_up:MulByFloat(-1)    
+                        
+                        --actor.getupAnimName = aiParams.LieToCrawlAnim_back[math.random(1,table.getn(aiParams.LieToCrawlAnim_back))] 
+                        local a = math.atan2(v_up.X, v_up.Z)
+                        actor.angle = a
+                        actor._angleDest = a                    
+                    else
+                        -- wstawnie z brzucha               
+                        -- nie odgrywany animki odrazu przechodzi w tryb czo³gania sie
+
+                        local a = math.atan2(v_up.X, v_up.Z)
+                        actor.angle = a
+                        actor._angleDest = a                    
+    
+                    end
+
+                actor._isRotating = false
+                actor.a_test = actor.angle
+                                                
+                actor.Pos = Vector:New(actor:GetJointPos("root"))		-- czy rooot?
+				actor.Pos:Sub(actor._vv2.X,actor._vv2.Y,actor._vv2.Z)
+                
+                -- troche do góry zeby nie zapadam sie pod zmienie
+                actor.Pos.Y = actor.Pos.Y + 0.2
+                                    
+                MDL.SetRagdollCollisionGroup(actor._Entity, ECollisionGroups.Ragdoll)
+				actor:EnableRagdoll(false,false)
+                
+                ENTITY.PO_Remove(actor._Entity)
+                actor:PO_Create()                                
+                            
+                ENTITY.SetPosition(actor._Entity,actor.Pos.X,actor.Pos.Y,actor.Pos.Z)
+				ENTITY.SetOrientation(actor._Entity,actor.angle)                
+                --ENTITY.SetVelocity(actor._Entity,0,0,0)                
+
+				
+				actor.disableNoAnimDetection = false
+				actor._DontCheckFloors = false
+            
+                actor:Stop()            
+                if actor.getupAnimName and actor:ForceAnim(actor.getupAnimName,false) then
+--                    Game:Print("SET ANIM: "..actor.Animation)
+                end
+            
+				actor._ABdo = 20
+
+        elseif actor._ABdo == 20 then              
+
+            if not actor._isAnimating or actor.Animation ~= actor.getupAnimName then
+                actor:SetIdle()
+                brain._getUpToCrawlStarted = nil                
+            end
+	end
+    end
+end
+--========================================================
+function AiStates.RagdollToCrawl:OnRelease(brain)
+    local actor = brain._Objactor
+    local aiParams = actor.AiParams
+    
+    actor._DontCheckFloors = false
+   -- actor.disableFreeze = false
+    actor._disableHits = true
+    brain._lastThrowTime = FRand(-8,8)
+    brain._goals = {}
+    
+    if aiParams.aiGoalsCrawl then
+        for i,v in aiParams.aiGoalsCrawl  do
+            brain:AddState(v)
+        end
+    else
+        Game:Print("ERROR: CROWL BUT NO aiGoalsCrawl")
+    end    
+end
+--========================================================
+function AiStates.RagdollToCrawl:Evaluate(brain)
+    local actor = brain._Objactor
+   
+    if brain._getUpToCrawlStarted then
+		return 0.99
+	end
+
+    if brain._getToCrawl and not actor._gibbed and actor._enabledRD and actor.Health > 0 then
+
+        --local vx,vy,vz = ENTITY.GetVelocity(actor._Entity)
+        local jnt = MDL.GetJointIndex(actor._Entity,"root")
+
+        if jnt >= 0 then
+            local vx,vy,vz,vl,ax,ay,az,al = MDL.GetVelocitiesFromJoint(actor._Entity, jnt )
+
+            if vl <= 0.4 then    
+
+                actor.disableFreeze = true
+                brain._getUpToCrawlStarted = true
+                actor._ABdo = 10
+                
+                actor._getupdelay = 10                
+                brain._getToCrawl = nil
+                return 0.99
+            end
+        else
+            Game:Print("FATAL ERROR: no root, while grtUpFromRagdoll")
+        end
+        
+    end
+	return 0.0
+end
+--========================================================

@@ -1,0 +1,8 @@
+o.Model = "player_lampT"
+o.Health = 30 --WYTRZYMALOSC NA STRZAL
+o.Scale = 1 --WIELKOSC
+o.TestDeathZone = true
+o.Pinned = false
+o.SoundHitByBulletMiniGunOnly = true
+
+

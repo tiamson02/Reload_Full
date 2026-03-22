@@ -1,0 +1,106 @@
+o.s_SubClass.SoundsDefinitions = {
+
+
+	hit1_voice = {
+		samples = {'vampirebeast_hit1_voice'},
+		dist1 = 30,
+		dist2 = 70,
+		disablePitch = true,
+	},        
+	hit2_voice = {
+		samples = {'vampirebeast_hit2_voice'},
+		dist1 = 30,
+		dist2 = 70,
+		disablePitch = true,
+	},        
+
+   
+	attack1 = {
+		samples = {'vampirebeast_attack1_1','vampirebeast_attack1_2'},
+		dist1 = 30,
+		dist2 = 70,
+	},     
+	attack2 = {
+		samples = {'vampirebeast_attack2_1'},
+		dist1 = 30,
+		dist2 = 70,
+	},     
+
+	attack3 = {
+		samples = {'vampirebeast_attack3_1','vampirebeast_attack3_2'},
+		dist1 = 30,
+		dist2 = 70,
+	}, 
+
+	attack_voice1 = {
+		samples = {'vampirebeast_attack_voice1','vampirebeast_attack_voice2','vampirebeast_attack_voice3','vampirebeast_attack_voice4'},
+		dist1 = 30,
+		dist2 = 70,
+		disablePitch = true,
+	},        
+
+	attack_voice2 = {
+		samples = {'vampirebeast_attack_voice1','vampirebeast_attack_voice2','vampirebeast_attack_voice3','vampirebeast_attack_voice4'},
+
+		dist1 = 30,
+		dist2 = 70,
+		disablePitch = true,
+
+
+	},        
+
+	attack_voice3 = {
+		samples = {'vampirebeast_attack_voice1','vampirebeast_attack_voice2','vampirebeast_attack_voice3','vampirebeast_attack_voice4'},
+
+		dist1 = 30,
+		dist2 = 70,
+		disablePitch = true,	
+},        
+
+
+
+      	idle = {
+		samples = {'vampirebeast_idle'},
+		dist1 = 12,
+		dist2 = 48,
+	},    
+	death_voice = {
+		samples = {'vampirebeast_death_voice1'},
+	},        
+
+	breath_voice = {
+		samples = {'vampirebeast_breath_voice01','vampirebeast_breath_voice02'},
+		dist1 = 12,
+		dist2 = 48,
+		disablePitch = true,
+	},        
+
+	wallbreaker = {
+		samples = {'vampirebeast_wallbreaker'},
+		dist1 = 30,
+		dist2 = 70,
+	},     
+	wallbreaker_voice = {
+		samples = {'vampirebeast_wallbreaker_voice','vampirebeast_wallbreaker_voice1','vampirebeast_wallbreaker_voice2'},
+		dist1 = 30,
+		dist2 = 70,
+		disablePitch = true,
+	},        
+
+	notice = {
+		samples = {'vampirebeast_notice_voice'},
+		dist1 = 30,
+		dist2 = 70,
+		disablePitch = true,
+	},      
+
+	voice = {
+		samples = {'vampirebeast_attack_voice1','vampirebeast_attack_voice2','vampirebeast_attack_voice3',},
+		dist1 = 30,
+		dist2 = 70,
+		disablePitch = true,
+	},      
+
+
+
+}

@@ -1,0 +1,361 @@
+o.Scale = 0.9
+o.Pos = Vector:New(0.22, -0.35, -0.6)
+o.Ang = Vector:New(0.12, 0.05, 0)
+o.WidescreenPos = Vector:New(0.25, -0.3, -0.63)
+o.WidescreenAng = Vector:New(0.22, 0.05, 0)
+o.SecondaryIdle = true
+o.BoneDelay = "joint1"
+o.DelayStrenght = 450
+o.DelaySetX = "Y"
+o.DelaySetY = "Z"
+o.DelayXInvert = -1
+o.upAngleWhenShot = 0.12
+o.backTimeAfterShot = 0.3
+o.maxHorizontalDisplace = 0.1
+o.UpTimeAfterShot = 0.12
+o._ShotInterval = 0
+o.s_SubClass = {
+  ShotCamMove = 0.15,
+  ShotCamRotate = 0.1,
+  FireTimeout = 32,
+  AltFireTimeout = 2,
+  ComboTimeout = 46,
+  SpreadFireTimeout = 63,
+  RocketDamage = 140,
+  RocketSpeed = 50,
+  RocketExplosionStrength = 3400,
+  RocketExplosionRange = 7,
+  MinigunDamage = 16,
+  MinigunRange = 120,
+  MinBurst = 3,
+  TrapMineCost = 1,
+  TrapMineDamage = 3,
+  TrapMineSpeed = 50,
+  TrapMineExplodeAfterTime = 3.5,
+  TrapMineExplosionDamage = 700,
+  TrapMineExplosionStrength = 5500,
+  TrapMineExplosionRange = 5.5,
+  EnemyThrowBack = 1500,
+  EnemyThrowUp = 0,
+  Animations = {
+    Comboshot = {
+      3,
+      0.2,
+      {
+        {
+          0.5,
+          "Snd2D",
+          "TrapMine_Reload"
+        }
+      }
+    },
+    RL = {
+      1,
+      0,
+      {
+        {
+          0.6,
+          "Snd2D",
+          "crl_reloadRL"
+        }
+      }
+    },
+    RL_last_fire = {1, 0},
+    idle = {1.1, 0.2},
+    idle1 = {
+      1,
+      0,
+      {
+        {
+          0.15,
+          "Snd2D",
+          "weapon_generic_Foley"
+        },
+        {
+          4.5,
+          "Snd2D",
+          "weapon_generic_Draw"
+        },
+        {
+          7.4,
+          "Snd2D",
+          "weapon_generic_deploy"
+        }
+      }
+    },
+    load_2_rockets = {
+      0.8,
+      0.1,
+      {
+        {
+          0,
+          "Snd2D",
+          "CRL_spread_rotate"
+        },
+        {
+          0.2,
+          "Snd2D",
+          "CRL_spread_add_rocket"
+        },
+        {
+          0.4,
+          "Snd2D",
+          "crl_reloadRL"
+        }
+      }
+    },
+    load_3_rockets = {
+      0.7,
+      0.1,
+      {
+        {
+          0,
+          "Snd2D",
+          "crl_reloadBarrel"
+        },
+        {
+          0.1,
+          "Snd2D",
+          "CRL_spread_add_rocket"
+        },
+        {
+          0.2,
+          "Snd2D",
+          "CRL_spread_rotate"
+        },
+        {
+          0.4,
+          "Snd2D",
+          "crl_reloadRL"
+        }
+      }
+    },
+    SpreadFire = {
+      1,
+      0,
+      {
+        {
+          0.9,
+          "Snd2D",
+          "crl_start_rotor_barrel"
+        },
+        {
+          1,
+          "Snd2D",
+          "CRL_spread_add_rocket"
+        },
+        {
+          1.1,
+          "Snd2D",
+          "CRL_spread_rotate"
+        },
+        {
+          1.3,
+          "Snd2D",
+          "crl_reloadRL"
+        }
+      }
+    },
+    ReloadAmmo_1 = {
+      1,
+      0.2,
+      {
+        {
+          0.05,
+          "Snd2D",
+          "crl_foley_end"
+        },
+        {
+          0.8,
+          "Snd2D",
+          "crl_reloadBarrel"
+        },
+        {
+          0.65,
+          "Snd2D",
+          "crl_foley_ammo_start"
+        },
+        {
+          0.9,
+          "DropRLShell"
+        },
+        {
+          1.2,
+          "Snd2D",
+          "crl_start_rotor_barrel"
+        },
+        {
+          1.2,
+          "Snd2D",
+          "crl_foley_ammo_end"
+        },
+        {
+          0.6,
+          "Snd2D",
+          "rft_bolt_release"
+        }
+      }
+    },
+    ReloadAmmo_2 = {
+      1,
+      0.2,
+      {
+        {
+          0.05,
+          "Snd2D",
+          "crl_foley_end"
+        },
+        {
+          0.8,
+          "Snd2D",
+          "crl_reloadBarrel"
+        },
+        {
+          0.65,
+          "Snd2D",
+          "crl_foley_ammo_start"
+        },
+        {
+          0.9,
+          "DropRLShell"
+        },
+        {
+          1.5,
+          "Snd2D",
+          "crl_start_rotor_barrel"
+        },
+        {
+          0.6,
+          "Snd2D",
+          "rft_bolt_release"
+        }
+      }
+    },
+    walk = {1.05, 0.2},
+    startshot = {1, 0},
+    endshot = {3.7, 0},
+    cshot = {4, 0},
+    respect = {
+      1,
+      0.1,
+      {
+        {
+          0.1,
+          "Snd2D",
+          "crl_foley_end"
+        },
+        {
+          0.5,
+          "Snd2D",
+          "crl_start_gun"
+        },
+        {
+          1.75,
+          "Snd2D",
+          "crl_start_rotor_barrel"
+        },
+        {
+          2,
+          "Snd2D",
+          "crl_GL_reload_shell"
+        },
+        {
+          2.45,
+          "Snd2D",
+          "crl_rotor_start"
+        },
+        {
+          2.6,
+          "Snd2D",
+          "crl_rotor_loop"
+        },
+        {
+          5,
+          "Snd2D",
+          "crl_rotor_stop"
+        },
+        {
+          5.9,
+          "Snd2D",
+          "crl_foley_end"
+        },
+        {
+          6.8,
+          "Snd2D",
+          "crl_foley_ammo_start"
+        },
+        {
+          7,
+          "Snd2D",
+          "crl_burst_shells"
+        },
+        {
+          7.3,
+          "Snd2D",
+          "crl_foley_ammo_end"
+        },
+        {
+          8.05,
+          "Snd2D",
+          "crl_insert_trigger"
+        }
+      }
+    },
+    respectUpgrade = {
+      0.9,
+      0.1,
+      {
+        {
+          0.5,
+          "Snd2D",
+          "crl_start_gun"
+        },
+        {
+          1.8,
+          "Snd2D",
+          "crl_trm_load_bullet_in"
+        },
+        {
+          2.25,
+          "Snd2D",
+          "crl_trm_load_bullet_in"
+        },
+        {
+          2.65,
+          "Snd2D",
+          "crl_trm_load_bullet_in"
+        },
+        {
+          3.05,
+          "Snd2D",
+          "crl_trm_load_bullet_in"
+        },
+        {
+          3.4,
+          "Snd2D",
+          "crl_trm_close"
+        },
+        {
+          3.45,
+          "Snd2D",
+          "crl_rotor_start"
+        },
+        {
+          3.7,
+          "Snd2D",
+          "crl_rotor_stop"
+        },
+        {
+          4.3,
+          "Snd2D",
+          "crl_burst_shells"
+        },
+        {
+          4.6,
+          "Snd2D",
+          "crl_foley_ammo_end"
+        }
+      }
+    }
+  }
+}

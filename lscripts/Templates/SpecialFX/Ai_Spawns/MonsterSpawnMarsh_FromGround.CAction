@@ -1,0 +1,14 @@
+-- from ground
+o.Sequence = {
+    {"Object:'FX_SpawnMarsh.CActor',6,px,py-2,pz,p.angle"},
+    {"L:p._disableHits = true"},
+    {'AI:p,false'},
+    {"PSnd:'specials/respawns/march',20,30"},
+    {'EnablePO:p,false'},
+    {'FAnim:p,"enter",false,0,1.4'},
+    {'EnableDraw:p,true'},
+    {"WaitForAnim:p"},
+    {'AI:p,true'},
+    {"L:p._disableHits = nil"},
+    {'EnablePO:p,true'},
+}

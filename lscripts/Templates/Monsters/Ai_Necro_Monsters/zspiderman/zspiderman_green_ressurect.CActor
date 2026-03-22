@@ -1,0 +1,24 @@
+o.BaseObj = "zspiderman.CActor"
+o.Health = 250
+o.NotCountable = true
+o.throwHeart = false
+
+o.s_SubClass.xchgTextures = {
+		{"zspiderman", "zspiderman2"},
+	}
+
+o.AiParams.viewDistance = 999
+o.BigFx = "coyotemorph"
+o.BigFxScale = 3
+o.JointFx = "coyote_smoke"
+o.JointFxScale = 1
+
+
+function o:OnPrecache()
+	Cache:PrecacheActor("LC_Werewolf.CActor")
+	Cache:PrecacheParticleFX("coyote_smoke")
+	Cache:PrecacheParticleFX("coyotemorph")
+end
+
+function o:CustomOnGib()
+end

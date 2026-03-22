@@ -1,0 +1,23 @@
+GasLamp.Mesh = "pSphereShape1"
+GasLamp.Pack = "kamyk.dat"
+
+GasLamp.Scale = 0.02
+GasLamp.Restitution = 0.08 -- sprezystosc
+GasLamp.LinearDamping = 0.2  -- tlumienie liniowe
+GasLamp.slowDown = 0.4
+GasLamp.TimeToLive = 30 * 5
+GasLamp.Mass = 70
+GasLamp.HPDrainDistance = 1
+GasLamp.HPDrain = 2
+GasLamp.burninFX = "molotow2"
+GasLamp.FXwhileFlying = "lamp_hitground"
+
+GasLamp.FXonHit= "molotow2"
+
+GasLamp.Decal = "molotov"
+GasLamp.whileFlyingSize = 0.16
+o.TestDeathZone = true
+
+o.s_SubClass.Light = {
+	template = "lampka_Light.CLight",
+}

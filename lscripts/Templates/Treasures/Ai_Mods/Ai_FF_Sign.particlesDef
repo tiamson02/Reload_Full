@@ -1,0 +1,5 @@
+	o.s_SubClass.bindFX =	{
+				{"orphanagetorch", 0.3, nil, {0,0,0}, {0,0,0} },
+				{"LClvl7fire", 0.7, nil, {0,-0.3,0}, {0,0,0} },
+				{"FireTree02_OnlyEmbers", 0.5, nil, {0,0,0}, {0,0,0} },
+			}

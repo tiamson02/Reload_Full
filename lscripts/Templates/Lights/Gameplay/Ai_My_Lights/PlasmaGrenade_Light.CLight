@@ -1,0 +1,3 @@
+o.Intensity = 5
+o.Color = Color:New(50,70,205,0)
+o.BaseObj = "Quad_Light.CLight"

@@ -1,0 +1,5 @@
+o.Mesh = "atest_2sided_noclip_paporotnok"
+o.Pack = "Ai_Paporotnik.dat"
+o.Scale = 0.15
+o.Pinned = true
+o.OnInitTemplate = CItem.StdOnInitTemplate

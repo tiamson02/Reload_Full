@@ -1,0 +1,805 @@
+SlabDoorRot.MoveDistFromBounding = true
+SlabDoorRot.MoveDist = 30
+SlabDoorRot.Mesh = "pCubeShape11"
+SlabDoorRot.Pack = "plyta.dat"
+SlabDoorRot.Mass = 200
+SlabDoorRot.Invisible = false
+SlabDoorRot.NeverOpen = false
+SlabDoorRot.BaseObj = "CItem"
+SlabDoorRot.Closed = false
+SlabDoorRot.Pinned = true
+SlabDoorRot._showCnt = false
+SlabDoorRot.IsAntiPortal = false
+SlabDoorRot.Portals = {}
+SlabDoorRot.AntiPortals = {}
+SlabDoorRot.Scale = 0.3
+SlabDoorRot.OpenInside = true
+SlabDoorRot.OpenAngle = 90
+SlabDoorRot.OpenSpeed = 6
+SlabDoorRot.LeftDoor = false
+SlabDoorRot.HideAfterClose = false
+SlabDoorRot.PivotShift = 0
+SlabDoorRot.PivotShiftWidth = 1
+SlabDoorRot.ImmuneToOpenAllSlabsAction = false
+SlabDoorRot.shadow = 0
+
+SlabDoorRot.Health = 0
+SlabDoorRot.Immortal = true
+SlabDoorRot.AppearanceRot = "Slab"
+SlabDoorRot.MoveType = "Vertical"
+
+SlabDoorRot.Actions.OnOpen = {}
+SlabDoorRot.Actions.OnClose = {}
+
+SlabDoorRot.Actions.OnOpenEnd = {}
+SlabDoorRot.Actions.OnCloseEnd = {}
+
+SlabDoorRot.s_SubClass.types = {
+
+  Slab = {
+        mesh = "slab_mud_Shape1",
+        pack = "slab_mud_1.dat",
+    },    
+     
+    Gate_crate = {
+        mesh = "gate_crate_shape",
+        pack = "doors_8.dat",
+        
+        open_sound = { true, "WoodOpen" },
+        open_sound_hit = { false, "WoodCloseHit" },        
+        
+        close_sound = { true, "WoodOpen" },
+        close_sound_hit = {false, "WoodCloseHit"},        
+    },
+    
+        gate_fence = {
+        mesh = "gate_fence_Shape",
+        pack = "gate_fence.dat",
+        
+        open_sound = { true, "WoodOpen" },
+        open_sound_hit = { false, "WoodCloseHit" },        
+        
+        close_sound = { true, "WoodOpen" },
+        close_sound_hit = {false, "WoodCloseHit"},        
+    },
+    
+        gate_spiked = {
+        mesh = "gate_spiked_Shape",
+        pack = "gate_spiked.dat",
+        
+        open_sound = { true, "WoodOpen" },
+        open_sound_hit = { false, "WoodCloseHit" },        
+        
+        close_sound = { true, "WoodOpen" },
+        close_sound_hit = {false, "WoodCloseHit"},        
+        collisions = BodyTypes.FromMeshNonConvex,        
+    },
+    
+    door_1_wooden = {
+        mesh = "door_1_Shape",
+        pack = "Doors_1.dat",
+        
+        open_sound = { true, "WoodOpen" },
+        open_sound_hit = { false, "WoodCloseHit" },        
+        
+        close_sound = { true, "WoodOpen" },
+        close_sound_hit = {false, "WoodCloseHit"},                
+    },
+    
+            door_2_steel_wooden = {
+        mesh = "door_2_Shape",
+        pack = "doors_2.dat",
+        
+        open_sound = { true, "WoodOpen" },
+        open_sound_hit = { false, "WoodCloseHit" },        
+        
+        close_sound = { true, "WoodOpen" },
+        close_sound_hit = {false, "WoodCloseHit"},                        
+    },
+    
+            door_3_steel = {
+        mesh = "doors_3_Shape",
+        pack = "Doors_3.dat",
+        
+        open_sound = { true, "MetalOpen" },
+        open_sound_hit = { false, "MetalCloseHit" },        
+        
+        close_sound = { true, "MetalOpen" },
+        close_sound_hit = {false, "MetalCloseHit"},                
+    },
+    
+                    door_3_steel_resized = {
+        mesh = "doors_3_resized_Shape",
+        pack = "doors_3_resized.dat",
+        
+        open_sound = { true, "BarOpen" },
+        open_sound_hit = { false, "BarCloseHit" },        
+        
+        close_sound = { true, "BarOpen" },
+        close_sound_hit = {false, "BarCloseHit"},        
+    },
+    
+            door_4_round = {
+        mesh = "doors_4_Shape",
+        pack = "doors_4.dat",
+
+        open_sound = { true, "WoodOpen" },
+        open_sound_hit = { false, "WoodCloseHit" },        
+        
+        close_sound = { true, "WoodOpen" },
+        close_sound_hit = {false, "WoodCloseHit"},                        
+    },
+    
+            door_5_steel_round = {
+        mesh = "doors_5_Shape",
+        pack = "doors_5.dat",
+        
+        open_sound = { true, "MetalOpen" },
+        open_sound_hit = { false, "MetalCloseHit" },        
+        
+        close_sound = { true, "MetalOpen" },
+        close_sound_hit = {false, "MetalCloseHit"},                        
+    },
+    
+            door_6_wooden_round = {
+        mesh = "door_6_Shape",
+        pack = "doors_6.dat",
+        
+        open_sound = { true, "WoodOpen" },
+        open_sound_hit = { false, "WoodCloseHit" },        
+        
+        close_sound = { true, "WoodOpen" },
+        close_sound_hit = {false, "WoodCloseHit"},                        
+    },
+    
+                doors_9_steel_crate = {
+        mesh = "doors_9_Shape",
+        pack = "doors_9.dat",
+                collisions = BodyTypes.FromMeshNonConvex,
+
+	open_sound = { true, "MetalOpen" },
+        open_sound_hit = { false, "MetalCloseHit" },        
+        close_sound = { true, "MetalOpen" },
+        close_sound_hit = {false, "MetalCloseHit"},
+    },
+    
+                                doors_9_steel_crate_v02 = {
+        mesh = "doors_9_steel_crate_v02_Shape",
+        pack = "doors_9_steel_crate_v02.dat",
+        
+        open_sound = { true, "BarOpen" },
+        open_sound_hit = { false, "BarCloseHit" },        
+        
+        close_sound = { true, "BarOpen" },
+        close_sound_hit = {false, "BarCloseHit"},  
+                collisions = BodyTypes.FromMeshNonConvex,        
+    },  
+    
+                               doors_9_steel_crate_v03 = {
+        mesh = "doors_9_steel_crate_v03_Shape",
+        pack = "doors_9_steel_crate_v03.dat",
+        
+        open_sound = { true, "BarOpen" },
+        open_sound_hit = { false, "BarCloseHit" },        
+        
+        close_sound = { true, "BarOpen" },
+        close_sound_hit = {false, "BarCloseHit"},    
+                collisions = BodyTypes.FromMeshNonConvex,        
+    },  
+    
+
+    doors_9_steel_crate_v04 = {
+        mesh = "doors_9_steel_crate_v04_Shape",
+        pack = "doors_9_steel_crate_v04.dat",
+        
+        open_sound = { true, "BarOpen" },
+        open_sound_hit = { false, "BarCloseHit" },        
+        
+        close_sound = { true, "BarOpen" },
+        close_sound_hit = {false, "BarCloseHit"},  
+                collisions = BodyTypes.FromMeshNonConvex,        
+    },  
+    
+        doors_9_steel_crate_v05 = {
+        mesh = "doors_9_steel_crate_v05_Shape",
+        pack = "doors_9_steel_crate_v05.dat",
+        
+        open_sound = { true, "BarOpen" },
+        open_sound_hit = { false, "BarCloseHit" },        
+        
+        close_sound = { true, "BarOpen" },
+        close_sound_hit = {false, "BarCloseHit"},  
+                collisions = BodyTypes.FromMeshNonConvex,        
+    },  
+    
+                doors_10_double_left = {
+        mesh = "door_10_left_Shape",
+        pack = "doors_10_left.dat",
+        
+        open_sound = { true, "WoodOpen" },
+        open_sound_hit = { false, "WoodCloseHit" },        
+        
+        close_sound = { true, "WoodOpen" },
+        close_sound_hit = {false, "WoodCloseHit"},                        
+    },
+    
+            doors_10_double_right = {
+        mesh = "door_10_right_Shape",
+        pack = "doors_10_right.dat",
+        
+        open_sound = { true, "WoodOpen" },
+        open_sound_hit = { false, "WoodCloseHit" },        
+        
+        close_sound = { true, "WoodOpen" },
+        close_sound_hit = {false, "WoodCloseHit"},                        
+    },
+      
+            doors_11_big_steel_crate = {
+        mesh = "doors_11_Shape",
+        pack = "doors_11.dat",
+        collisions = BodyTypes.FromMeshNonConvex,
+
+        
+        open_sound = { true, "MetalOpen" },
+        open_sound_hit = { false, "MetalCloseHit" },        
+        
+        close_sound = { true, "MetalOpen" },
+        close_sound_hit = {false, "MetalCloseHit"},                                
+    },   
+    
+            doors_12_crate = {
+        mesh = "doors_12_Shape",
+        pack = "doors_12.dat",
+        
+        open_sound = { true, "MetalOpen" },
+        open_sound_hit = { false, "MetalCloseHit" },        
+        
+        close_sound = { true, "MetalOpen" },
+        close_sound_hit = {false, "MetalCloseHit"},                                
+    },
+    
+           doors_13_bars_floor = {
+        mesh = "doors_13_Shape",
+        pack = "doors_13.dat",
+        
+        open_sound = { true, "MetalOpen" },
+        open_sound_hit = { false, "MetalCloseHit" },        
+        
+        close_sound = { true, "MetalOpen" },
+        close_sound_hit = {false, "MetalCloseHit"},                                
+    },
+    
+           doors_14 = {
+        mesh = "doors_14_Shape",
+        pack = "doors_14.dat",
+        
+        open_sound = { true, "MetalOpen" },
+        open_sound_hit = { false, "MetalCloseHit" },        
+        
+        close_sound = { true, "MetalOpen" },
+        close_sound_hit = {false, "MetalCloseHit"},                                
+    },    
+    
+                   doors_15_bunker = {
+        mesh = "doors_15_Shape",
+        pack = "doors_15.dat",
+        
+        open_sound = { true, "MetalOpen" },
+        open_sound_hit = { false, "MetalCloseHit" },        
+        
+        close_sound = { true, "MetalOpen" },
+        close_sound_hit = {false, "MetalCloseHit"},                                
+    },   
+                       doors_16_cage = {
+        mesh = "doors_16_Shape",
+        pack = "doors_16.dat",
+	collisions = BodyTypes.FromMeshNonConvex,
+        
+        open_sound = { true, "MetalOpen" },
+        open_sound_hit = { false, "MetalCloseHit" },        
+        
+        close_sound = { true, "MetalOpen" },
+        close_sound_hit = {false, "MetalCloseHit"},                        
+    },   
+    
+                           doors_17_gate_2_left = {
+        mesh = "gate_2_left_Shape",
+        pack = "gate_2_left.dat",
+        
+        open_sound = { true, "MetalOpen" },
+        open_sound_hit = { false, "MetalCloseHit" },        
+        
+        close_sound = { true, "MetalOpen" },
+        close_sound_hit = {false, "MetalCloseHit"},                        
+    },   
+    
+                               doors_17_gate_2_right = {
+        mesh = "gate_2_right_Shape",
+        pack = "gate_2_right.dat",
+        
+        open_sound = { true, "MetalOpen" },
+        open_sound_hit = { false, "MetalCloseHit" },        
+        
+        close_sound = { true, "MetalOpen" },
+        close_sound_hit = {false, "MetalCloseHit"},                        
+    },   
+        doors_19_steel_ornament = {
+        mesh = "doors_19_steel_ornament_Shape",
+        pack = "doors_19_steel_ornament.dat",
+        
+        open_sound = { true, "BarOpen" },
+        open_sound_hit = { false, "BarCloseHit" },        
+        
+        close_sound = { true, "BarOpen" },
+        close_sound_hit = {false, "BarCloseHit"},        
+    },   
+            doors_20_hatch_v1 = {
+        mesh = "doors_20_hatch_v1_Shape",
+        pack = "doors_20_hatch_v1.dat",
+        
+        open_sound = { true, "BarOpen" },
+        open_sound_hit = { false, "BarCloseHit" },        
+        
+        close_sound = { true, "BarOpen" },
+        close_sound_hit = {false, "BarCloseHit"},        
+    },   
+            doors_21_hatch_v2 = {
+        mesh = "doors_21_hatch_v2_Shape",
+        pack = "doors_21_hatch_v2.dat",
+        
+        open_sound = { true, "BarOpen" },
+        open_sound_hit = { false, "BarCloseHit" },        
+        
+        close_sound = { true, "BarOpen" },
+        close_sound_hit = {false, "BarCloseHit"},        
+    },   
+
+                doors_22_doorlab = {
+        mesh = "doors_22_Shape",
+        pack = "doors_22.dat",
+        
+        open_sound = { true, "BarOpen" },
+        open_sound_hit = { false, "BarCloseHit" },        
+        
+        close_sound = { true, "BarOpen" },
+        close_sound_hit = {false, "BarCloseHit"},        
+    },   
+    
+            barb_wire_gate = {
+        mesh = "barb_wire_gateShape",
+        pack = "barb_wire_gate.dat",
+        
+        open_sound = { true, "BarOpen" },
+        open_sound_hit = { false, "BarCloseHit" },        
+        
+        close_sound = { true, "BarOpen" },
+        close_sound_hit = {false, "BarCloseHit"},        
+    },    
+    
+                    doors_26_onewinggate = {
+        mesh = "doors_26_onewinggate_Shape",
+        pack = "doors_26_onewinggate.dat",
+        
+        open_sound = { true, "BarOpen" },
+        open_sound_hit = { false, "BarCloseHit" },        
+        
+        close_sound = { true, "BarOpen" },
+        close_sound_hit = {false, "BarCloseHit"},        
+    },  
+    
+                        doors_27_steel_gate = {
+        mesh = "doors_27_steel_gate_Shape",
+        pack = "doors_27_steel_gate.dat",
+        
+        open_sound = { true, "BarOpen" },
+        open_sound_hit = { false, "BarCloseHit" },        
+        
+        close_sound = { true, "BarOpen" },
+        close_sound_hit = {false, "BarCloseHit"},        
+    },  
+		doors_27_steel_gate_v02 = {
+        mesh = "doors_27_steel_gate_v02_Shape",
+        pack = "doors_27_steel_gate_v02.dat",
+        collisions = BodyTypes.FromMeshNonConvex,
+        
+        open_sound = { true, "BarOpen" },
+        open_sound_hit = { false, "BarCloseHit" },        
+        
+        close_sound = { true, "BarOpen" },
+        close_sound_hit = {false, "BarCloseHit"},        
+    },  
+    
+                                doors_30 = {
+        mesh = "doors_30_Shape",
+        pack = "doors_30.dat",
+        collisions = BodyTypes.FromMeshNonConvex,
+        
+        open_sound = { true, "BarOpen" },
+        open_sound_hit = { false, "BarCloseHit" },        
+        
+        close_sound = { true, "BarOpen" },
+        close_sound_hit = {false, "BarCloseHit"},        
+    },  
+    
+                                    doors_31_left = {
+        mesh = "doors_31_left_Shape",
+        pack = "doors_31_left.dat",
+        collisions = BodyTypes.FromMeshNonConvex,
+        
+        open_sound = { true, "BarOpen" },
+        open_sound_hit = { false, "BarCloseHit" },        
+        
+        close_sound = { true, "BarOpen" },
+        close_sound_hit = {false, "BarCloseHit"},        
+    },  
+    
+                                        doors_31_right = {
+        mesh = "doors_31_right_Shape",
+        pack = "doors_31_right.dat",
+        collisions = BodyTypes.FromMeshNonConvex,
+        
+        open_sound = { true, "BarOpen" },
+        open_sound_hit = { false, "BarCloseHit" },        
+        
+        close_sound = { true, "BarOpen" },
+        close_sound_hit = {false, "BarCloseHit"},        
+    },  
+    
+                                            doors_32 = {
+        mesh = "doors_32_Shape",
+        pack = "doors_32.dat",
+        collisions = BodyTypes.FromMeshNonConvex,
+        
+        open_sound = { true, "WoodOpen" },
+        open_sound_hit = { false, "WoodCloseHit" },        
+        
+        close_sound = { true, "WoodOpen" },
+        close_sound_hit = {false, "WoodCloseHit"},          
+    },
+
+                                            doors_33_left = {
+        mesh = "doors_33_left_Shape",
+        pack = "doors_33_left.dat",
+        collisions = BodyTypes.FromMeshNonConvex,
+        
+        open_sound = { true, "MetalOpen" },
+        open_sound_hit = { false, "MetalCloseHit" },        
+        
+        close_sound = { true, "MetalOpen" },
+        close_sound_hit = {false, "MetalCloseHit"},        
+    },
+
+                                            doors_33_right = {
+        mesh = "doors_33_right_Shape",
+        pack = "doors_33_right.dat",
+        collisions = BodyTypes.FromMeshNonConvex,
+        
+        open_sound = { true, "MetalOpen" },
+        open_sound_hit = { false, "MetalCloseHit" },        
+        
+        close_sound = { true, "MetalOpen" },
+        close_sound_hit = {false, "MetalCloseHit"},        
+    },
+}
+--============================================================================================
+function SlabDoorRot:OnPrecache()
+
+end
+--============================================================================================
+function SlabDoorRot:EditOnChangePosition()
+    self.StartPos = Clone(self.Pos)
+end
+--============================================================================================
+function SlabDoorRot:PreApply()
+    self.Mesh = self.s_SubClass.types[self.AppearanceRot].mesh
+    self.Pack = self.s_SubClass.types[self.AppearanceRot].pack
+end
+--============================================================================================
+function SlabDoorRot:OnUpdate()
+    if not self._IsOpened and self._OpenAfterDeadBodies and Game.BodyCountTotal >= self._OpenAfterDeadBodies then
+        self.cnt = self.cnt - 1
+        if self.cnt<0 then
+            self:Open()
+            if self._showCnt then
+                self._showCnt = nil
+                --Hud._slabCnt = nil
+                PlaySound2D(self.SoundWhenCleared)
+            end
+            if self._endLevelAfterOpen then
+                GObjects:Add(TempObjName(),CloneTemplate("EndLevel.CProcess"))
+            end
+        end
+	else
+        self.cnt = 45
+    end
+end
+--============================================================================================
+function SlabDoorRot:OnCreateEntity()
+    local body = BodyTypes.FromMesh
+    
+    if self.s_SubClass.types[self.AppearanceRot].collisions then
+        body = self.s_SubClass.types[self.AppearanceRot].collisions
+    end
+    
+    self:PO_Create(body,nil, ECollisionGroups.Fixed)
+
+    ENTITY.PO_SetMovedByExplosions(self._Entity,false)
+
+    if self._AntiPortalName then 
+        WORLD.DeleteAntiPortal(self._AntiPortalName) 
+        self._AntiPortalName = nil
+    end
+    
+    if self.IsAntiPortal then    
+        self._AntiPortalName = WORLD.CreateEnabledAntiPortalFromClosedConvexMesh(self._Entity)
+    end
+    self:EditOnChangePosition()
+    
+    -- autoconversion to new format
+    if self.Portal and self.Portal ~= "" then 
+        table.insert(self.Portals,self.Portal) 
+    end
+    self._RespawnPos = Clone(self.Pos)
+    self.Portal = nil
+    
+    if self.Invisible then
+        ENTITY.EnableDraw(self._Entity, false)
+    end
+end
+--============================================================================================
+function SlabDoorRot:OnRelease()
+    if self._AntiPortalName then 
+        WORLD.DeleteAntiPortal(self._AntiPortalName) 
+        self._AntiPortalName = nil
+    end
+end
+--============================================================================================
+function SlabDoorRot:EnableAntiPortal(enable)
+    for i,o in self.AntiPortals do
+        WORLD.EnableAntiPortal(o,enable)
+    end
+    if not self._AntiPortalName then return end
+    WORLD.EnableAntiPortal(self._AntiPortalName,enable)
+end
+--============================================================================================
+function SlabDoorRot:Close(cnt, showCnt, endLevel)
+    self._OpenAfterDeadBodies =  Game.BodyCountTotal + cnt
+    self._endLevelAfterOpen = endLevel
+	self._showCnt = showCnt
+    
+    if not self._IsOpened then return end        
+    if self._proc then GObjects:ToKill(self._proc)  end
+    
+    self:LaunchAction(self.Actions.OnClose)
+
+    local w,h,d = ENTITY.GetDimensions(self._Entity)
+        
+    local angle = self.OpenAngle * math.pi/180
+    --if self.OpenInside then angle = -angle end        
+    
+        local spd = -self.OpenSpeed
+
+        if not self.OpenInside then
+            spd = -spd
+            angle = -angle
+        end
+    self:SetSound("close_sound")    
+    self._proc = GObjects:Add(TempObjName(),PDoorMoveRot:New(self,angle, spd, self.HideAfterClose,true ))            
+
+    self._IsOpened = nil
+end
+--============================================================================================
+function SlabDoorRot:Open(now)
+    if self.NeverOpen then return end    
+    if not now then
+        for i,o in self.Portals do
+            WORLD.EnablePortal(o,true)
+        end
+    end
+    self:EnableAntiPortal(false)
+    --Game:Print("open")
+    if self._IsOpened then return end
+    if self._proc then GObjects:ToKill(self._proc)  end
+    
+    self:LaunchAction(self.Actions.OnOpen)
+    local angle = self.OpenAngle * math.pi/180
+    
+    if not now then     
+        if self.OpenInside then angle = -angle end
+        local spd = self.OpenSpeed
+
+        if not self.OpenInside then
+            spd = -spd
+        end
+        self:SetSound("open_sound")
+        self._proc = GObjects:Add( TempObjName(),PDoorMoveRot:New(self,angle,spd,false) )       
+    else        
+        
+        if not self.OpenInside then angle = -angle end
+        
+        self:Rotate(angle)
+--        ENTITY.EnableDraw(self._Entity, false)
+--        ENTITY.PO_Enable(self._Entity, false)
+    end
+    
+    self._IsOpened = true
+    self._OpenAfterDeadBodies = nil
+end
+--============================================================================================
+function SlabDoorRot:SetSound(action)
+        local sndDef = self.s_SubClass.types[self.AppearanceRot][action]
+    
+        if sndDef then
+            if sndDef then
+                -- loop
+                local sndId = sndDef[2]
+                if sndDef[1] then
+                    local snd,vol,r1,r2,dPitch = self:GetSndInfo( sndId )
+                    if snd then
+                        self._snd = self:BindSound(snd,r1,r2,true)    
+                    end
+                else
+                    
+                    self:Snd3D( sndId )        
+                end
+            
+            end    
+        end
+end
+--============================================================================================
+function SlabDoorRot:OnPlay(firstTime)
+    if firstTime then
+        if not self.Closed then 
+            self:Open(true)             
+        else 
+            for i,p in self.Portals do
+                WORLD.EnablePortal(p,false)
+            end
+        end
+    end
+end
+--============================================================================================
+function SlabDoorRot:Rotate(angle)
+    local w,h,d = ENTITY.GetDimensions(self._Entity)
+
+    -- po osi x wektor d³ugosci w
+    local vx = Vector:New( self.Rot:TransformVector(1,0,0) )
+    local vd = Vector:New( self.Rot:TransformVector(0,0,1) )
+    
+    vx:Normalize()
+    vx:MulByFloat(w/2 * self.PivotShiftWidth)
+    
+    vd:Normalize()
+    vd:MulByFloat( (d * self.PivotShift) /2 )    
+    vx:Add(vd)
+
+    -- pozycja z lokalnym u wsp
+    local pRot = Vector:New(  vx.X , 0,  vx.Z   )
+
+    if self.LeftDoor then
+        pRot:MulByFloat(-1)
+    end
+    
+    local xr = pRot.X * math.cos(angle) - pRot.Z * math.sin(angle)
+    local zr = pRot.X * math.sin(angle) + pRot.Z * math.cos(angle)
+    
+    self.Pos.X = self.Pos.X + (pRot.X - xr)
+    self.Pos.Z = self.Pos.Z + (pRot.Z - zr)
+    
+    self.Rot:RotateByAngleAxis(angle,0,1,0)    
+    self.Rot:ToEntity(self._Entity)        
+    ENTITY.SetPosition(self._Entity,self.Pos.X,self.Pos.Y,self.Pos.Z)
+end
+
+function SlabDoorRot:RestoreFromSave()
+    if self.IsAntiPortal then    
+        if self._RespawnPos then self._RespawnPos:ToEntity(self._Entity) end
+        self._AntiPortalName = WORLD.CreateEnabledAntiPortalFromClosedConvexMesh(self._Entity)
+        self.Pos:ToEntity(self._Entity)
+    end
+end
+--============================================================================
+-- SCROLLING
+--============================================================================
+PDoorMoveRot = {    
+    Obj = nil,
+    Speed = 0.1,
+    Hide = false,
+}
+Inherit(PDoorMoveRot,CProcess)
+--============================================================================
+function PDoorMoveRot:New(obj,angle,speed,hide,close)
+    local p = Clone(PDoorMoveRot)
+    p.BaseObj = "PDoorMoveRot"
+    p.Obj = obj
+    p.Angle = angle        
+    
+--    if not obj.OpenInside then
+  --      speed = -speed
+--    end
+    p.Speed = speed
+    p.Hide = hide
+    p.Close = close
+    local axx,ayy,azz = obj.Rot:TransformVector(0,0,-1)
+    
+    p._StartAngle = math.atan2(axx,azz)
+    p._StartAngle = math.mod(p._StartAngle + 2*math.pi,2*math.pi)
+    self._lastAngleDist = nil
+    return p
+end
+--============================================================================
+function PDoorMoveRot:Tick(delta)
+    delta = delta / INP.GetTimeMultiplier()
+    if self._ToKill then return end    
+    
+    if not self.Obj.Invisible then
+        ENTITY.EnableDraw(self.Obj._Entity, true)
+    end
+    ENTITY.PO_Enable(self.Obj._Entity, true)
+    
+    local axx,ayy,azz = self.Obj.Rot:TransformVector(0,0,-1)
+    
+    local ay = math.atan2(axx,azz)
+    ay = math.mod(ay + 2*math.pi,2*math.pi)
+        
+    local aDistReal = AngDist(ay,self._StartAngle + self.Angle)
+    
+    if not self._lastAngleDist then
+        self._lastAngleDist = aDistReal
+    end
+    
+    local aDist = math.abs( aDistReal )
+    
+    local a = 1 - aDist / math.abs(self.Angle)
+    if a < 0.1 then a = 0.1 end
+    
+    local angleY = delta * self.Speed * a
+    
+--    Game:Print("self._lastAngleDist = "..self._lastAngleDist)
+--    Game:Print("aDistReal = "..aDistReal)
+        
+    if self._lastAngleDist * aDistReal < 0 then
+        angleY =  -aDistReal
+
+        if not self.Obj.Invisible then
+            ENTITY.EnableDraw(self.Obj._Entity, not self.Hide)
+        end
+        
+        ENTITY.PO_Enable(self.Obj._Entity, not self.Hide)
+        
+        if not self.Hide then
+            self.Obj:EnableAntiPortal(true)
+            for i,p in self.Obj.Portals do
+                WORLD.EnablePortal(p,false)
+            end
+        end
+        
+        GObjects:ToKill(self)
+        
+        self.Obj._proc = nil
+        
+--        Game._EarthQuakeProc:Add(self.Obj.Pos.X,self.Obj.Pos.Y,self.Obj.Pos.Z, 30, 10, 0.2, 0.2, false)
+       
+        if self.Obj._snd then
+            ENTITY.Release(self.Obj._snd)
+            self.Obj._snd = nil
+        end
+
+       if self.Close then
+            self.Obj:LaunchAction( self.Obj.Actions.OnCloseEnd ) 
+            self.Obj:SetSound("close_sound_hit")
+       else
+            self.Obj:LaunchAction(self.Obj.Actions.OnOpenEnd)
+            self.Obj:SetSound("open_sound_hit")        
+       end       
+        
+    end
+    
+    self.Obj:Rotate(angleY)
+--    self.Obj.Rot:RotateByAngleAxis(angleY,0,1,0)
+--    self.Obj.Rot:ToEntity(self.Obj._Entity)
+    
+    ENTITY.PO_Activate(self.Obj._Entity,true)   
+    self._lastAngleDist = aDistReal;
+end
+--============================================================================

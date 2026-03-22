@@ -1,0 +1,10 @@
+o.Mesh = "cruncher_base_Shape"
+o.Pack = "cruncher_base.dat"
+o.DetailMap.DefaultDetailTex = false
+o.DefaultMaterial = "defaultNTU2sided"
+o.Scale = 1.8 --WIELKOSC
+o.TestDeathZone = false
+o.Pinned = true
+o.Invisible = false
+o.NoGrenadeCollision = false
+o.SoundHitByBulletMiniGunOnly = true

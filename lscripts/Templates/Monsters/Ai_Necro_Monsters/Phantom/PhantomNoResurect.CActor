@@ -1,0 +1,5 @@
+o.BaseObj = "Phantom.CActor"
+o.Immortal = false
+o.AiParams.aiGoals = {"throw","DemonIdle",}
+o.Health=300
+o.ImmuneToChain = true

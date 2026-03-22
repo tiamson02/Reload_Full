@@ -1,0 +1,12 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "impacts/",
+	SoundHitByBullet = {
+		samples = {"meat-splash1","meat-splash2","meat-splash3","meat-splash4","meat-splash5",},
+	},
+	SoundImpact = {
+		samples = {"meat-splash1","meat-splash2","meat-splash3","meat-splash4","meat-splash5",},
+	},
+	DestroySound = {
+		samples = {"gib_big","gib_big2","gib_big3",},
+	},
+}

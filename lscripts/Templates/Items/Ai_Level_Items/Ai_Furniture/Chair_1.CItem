@@ -1,0 +1,28 @@
+o.Mesh = "Chair_1Shape"
+o.Pack = "Chair_1.dat"
+o.DestroyPack = "Chair_1_broken.dat"
+o.Health = 32 --WYTRZYMALOSC NA STRZAL
+o.Scale = 0.4 --WIELKOSC
+o.TestDeathZone = true
+
+o.Destroy.NoShock = true
+o.Destroy.ExplosionStrength = 5 --SILA WYBUCHU GEOMETRII
+
+o.Destroy.ExplosionDamage = 0 --SILA WYBUCHU NA POSTACIE
+o.Destroy.ExplosionRadius = 1 --ODLEGLOSC RAZENIA POSTACI
+
+o.Destroy.AverageDelay = 1
+o.Destroy.AverageVariation = nil
+
+o.Destroy.Strength = 3 --ZAKRES WYWALENIA SZCZATEK
+
+
+o.Destroy.MinSpeedOnCollision = 13
+
+
+o.Destroy.LifetimeAfterExplosion = 20  --SZCZATKI PO WYBUCHU
+
+o.SoundHitByBulletMiniGunOnly = true
+
+o.Destroy.Effect = "explo_drewno"
+o.Destroy.EffectScale = 0.7

@@ -1,0 +1,7 @@
+o.s_SubClass.SoundsDefinitions = {
+	SkullAttack = {
+		samples = {'SkullAttack1','SkullAttack2','SkullAttack3'},
+		dist1 = 8,
+		dist2 = 30,
+	},
+}

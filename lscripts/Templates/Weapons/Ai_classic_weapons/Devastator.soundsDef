@@ -1,0 +1,98 @@
+o.s_SubClass.SoundsDefinitions = 
+{
+    path = "weapons/Devastator",
+    dist1   = 15,
+    dist2   = 50,
+    disablePitch = true,
+-------------------------------------------------------------------------------------
+-- WeaponRespect
+-----------------------
+    drg_Stretch01	= {path = "weapons/Ai_WeaponRespect/drg", samples = {"drg_Stretch01"}},
+
+    drg_Stretch02	= {path = "weapons/Ai_WeaponRespect/drg", samples = {"drg_Stretch02"}},
+
+    drg_Stretch03	= {path = "weapons/Ai_WeaponRespect/drg", samples = {"drg_Stretch03"}},
+
+    drg_idle_roll	= {path = "weapons/Ai_WeaponRespect/drg", samples = {"drg_idle_roll"}},
+
+    Deploy_3		= {path = "weapons/Ai_WeaponRespect/drg", samples = {"Deploy_3"}},
+
+    drg_rail_start_add	= {path = "weapons/Ai_WeaponRespect/drg", samples = {"drg_rail_start_add"}},
+
+    drg_rail_start	= {path = "weapons/Ai_WeaponRespect/drg", samples = {"drg_rail_reload_clip_in_add"}},
+
+    drg_rail_back	= {path = "weapons/Ai_WeaponRespect/crl", samples = {"crl_foley_ammo_end"}},
+
+
+    Railgun_ready_rail		= {path = "weapons/Devastator/Railgun", samples = {"Railgun_ready_rail_1","Railgun_ready_rail_2","Railgun_ready_rail_3"}},
+
+    Railgun_reload_railbarrel	= {path = "weapons/Devastator/Railgun", samples = {"Railgun_reload_railbarrel_1","Railgun_reload_railbarrel_2","Railgun_reload_railbarrel_3"}},
+
+----------------------
+
+    weapon_generic_Foley	= {path = "weapons/Ai_WeaponRespect", samples = {"weapon_generic_Foley"}},
+
+    weapon_generic_deploy	= {path = "weapons/Ai_WeaponRespect", samples = {"weapon_generic_deploy"}},
+
+    weapon_generic_back		= {path = "weapons/Ai_WeaponRespect", samples = {"weapon_generic_back"}},
+
+----------------------------------------------------------------------------------
+-- Fire
+------------------------------
+    shot = 
+    {
+        samples = {"weapon_devastator_shot"},
+    },
+
+    reload_p1 = 
+    {
+        samples = {"weapon_devastator_reload_part1"},
+    },
+
+    reload_p2 = 
+    {
+        samples = {"weapon_devastator_reload_part2"},
+    },
+--------------------------------------------------------------
+-- Alt Fire
+----------------
+    Railgun_ultra_shot = 
+    {
+    path = "weapons/Devastator/Railgun",
+       -- samples = {"weapon_railgun_shot_ultra"},
+        samples = {"weapon_railgun_shot_ultra_nomix_mono"},
+    }, 
+
+    Railgun_ultra_reload = 
+    {
+    path = "weapons/Devastator/Railgun",
+        samples = {"weapon_railgun_reload_ultra"},
+    }, 
+--------------------------------------
+    rail_trail = 
+    {
+    path = "weapons/Devastator/Railgun",
+        samples = {"weapon_railgun_trail_1","weapon_railgun_trail_2","weapon_railgun_trail_3","weapon_railgun_trail_4","weapon_railgun_trail_5","weapon_railgun_trail_6"},
+    },
+--------------------------------------
+-- Others
+-------------------------------
+    out_of_ammo = 
+    {
+        samples = {"weapon_devastator_empty"},
+    },
+
+    low_ammo = 
+    {
+    path = "weapons/Ai_LowAmmo",
+        samples = {"dryfire_6"}
+    },
+
+    hit_water = 
+    {
+        path = "impacts",
+        samples = {"bullet-water1","bullet-water2","bullet-water3","bullet-water4","bullet-water5"},
+        dist1   = 20,
+        dist2   = 50,
+    },
+}

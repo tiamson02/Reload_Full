@@ -1,0 +1,48 @@
+o.s_SubClass.SoundsDefinitions = {
+	step1 = {
+		samples = {'bdemon_krokl',},
+		dist1 = 10,
+		dist2 = 30,
+	},
+	step2 = {
+		samples = {'bdemon_krokp',},
+		dist1 = 10,
+		dist2 = 30,
+	},
+
+	prepare = {
+		samples = {'evil_preparetothrow', 'evil_preparetothrow2'},
+		dist1 = 6,
+		dist2 = 15,
+	},
+
+	startFB = {
+		samples = {'$/Atmosphere/SW2_content/collect_rage'},
+		dist1 = 10,
+		dist2 = 30,
+	},
+
+	onAttackOnce = {
+		samples = {'evil_preparetothrow', 'evil_preparetothrow2',},
+		dist1 = 30,
+		dist2 = 80,
+	},
+
+	bodyfalls = {
+		samples = {"$/actor/zombie_soldier/zombs_bodyfalls1","$/actor/zombie_soldier/zombs_bodyfalls2"},
+		dist1 = 20,
+		dist2 = 80,
+	},
+
+	death = {
+		samples = {"evil_death1","evil_death2"},
+		dist1 = 12,
+		dist2 = 42,
+	},
+
+	hit = {
+		samples = {'evil_hit1','evil_hit2','evil_hit3',},
+		dist1 = 30,
+		dist2 = 70,
+	},
+}

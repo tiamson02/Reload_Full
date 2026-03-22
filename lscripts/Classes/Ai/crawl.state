@@ -1,0 +1,42 @@
+AiStates.crawl=
+{
+    name="crawl",
+}
+
+function AiStates.crawl:OnInit(brain)
+    local actor = brain._Objactor
+	local x,y,z = brain._enemyLastSeenPoint.X,brain._enemyLastSeenPoint.Y,brain._enemyLastSeenPoint.Z
+    actor:RotateToVector(x,y,z)
+
+    actor._crawlMode = true
+
+    actor:Stop()
+    local anim = actor.s_SubClass.crawl[math.random(1, table.getn(actor.s_SubClass.crawl))]
+    
+    actor:WalkTo(brain._enemyLastSeenPoint.X, brain._enemyLastSeenPoint.Y, brain._enemyLastSeenPoint.Z,true, nil, anim)    
+end
+
+function AiStates.crawl:OnUpdate(brain)
+    local actor = brain._Objactor
+
+	if (not actor._isWalking and math.random(100) < 50 ) or ( brain._distToNearestEnemy < 140 and math.random(100) < 30 ) then 
+		local anim = actor.s_SubClass.crawl[math.random(1, table.getn(actor.s_SubClass.crawl))]
+		local x,y,z = brain._enemyLastSeenPoint.X,brain._enemyLastSeenPoint.Y,brain._enemyLastSeenPoint.Z
+		
+		actor:RotateToVector(x,y,z)
+		actor:WalkTo(x,y,z,true, nil, anim)
+	end
+end
+
+function AiStates.crawl:Evaluate(brain)
+    local actor = brain._Objactor
+    local x,y,z = Player._groundx,Player._groundy,Player._groundz
+    
+    
+    if brain._seeEnemy then
+        return 0.55
+    else
+        return 0.0
+    end
+    return 0.0
+end

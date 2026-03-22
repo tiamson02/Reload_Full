@@ -1,0 +1,18 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "items/",
+
+	SoundTake = {
+		samples = {"item-jewelry-rings1","item-jewelry-rings2"},
+		dist1 = 5,
+		dist2 = 8,
+		disablePitch = true,
+	},
+
+	collisiondetect = { 
+		path = "items/jewelry", 
+		samples = {"gem-drop-1","gem-drop-2"}, 
+			disablePitch = true, 
+			dist1 = 16, 
+			dist2 = 40, 
+	}, 
+}

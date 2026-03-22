@@ -1,0 +1,7 @@
+o.Corona.MinSize = 5
+o.Corona.Enabled = true
+o.Texture = "kula_mala_glow"
+o.Alpha = 0.1
+o.BaseObj = "CBillboard"
+o.Size = 7
+o.Pos = Vector:New(15.106,6.6965,151.436)

@@ -1,0 +1,16 @@
+o.Model = "VampireArtifact_1"
+o.BaseObj = "CItem"
+o.Scale = 0.5
+o.CubeMap.Tex = "special/bloodcube"
+o.isHolyItem = true 
+o.DisableLights = false
+o.BonusItemValue = 10
+o.Value = 10
+o.takeDistance = 1.6
+o._DetectHolyitem = 0.7
+o.force = {20,160,20}
+o.rotate = {10,80,10}
+o.angularDamping = 0.5
+o.Friction = 2.5
+o.Frozen = false
+o.NoRotate = false

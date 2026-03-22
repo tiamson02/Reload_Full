@@ -1,0 +1,29 @@
+o.Mesh = "tree_3Shape"
+o.Pack = "Tree_3.dat"
+o.Scale = 0.7
+o.Mass = 10000
+o.Health = 10000
+o.Pinned = true
+o.Immortal = true
+o.OnInitTemplate = CItem.StdOnInitTemplate
+o.DetailMap.DefaultDetailTex = false
+o.DefaultMaterial = "defaultNTUatest2sided"
+o.Create_PO = true
+o.OnInitTemplate = CItem.StdOnInitTemplate
+--=========================================
+function o:OnCreateEntity()
+	if self.Create_PO then
+		self:PO_Create(BodyTypes.FromMeshNonConvex,nil, ECollisionGroups.Fixed)
+			else
+		self:PO_Create(BodyTypes.FromMesh, nil, ECollisionGroups.Noncolliding)
+	end
+		if self.Pinned then
+		self.Create_PO = self.Create_PO
+	else
+		self:PO_Create(BodyTypes.FromMesh)
+	end
+end
+--=========================================================================
+function o:RestoreFromSave() 
+	MESH.SetDefaultMaterial(self._Entity,"defaultNTUatest2sided")
+end

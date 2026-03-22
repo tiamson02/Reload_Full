@@ -1,0 +1,9 @@
+o.Mesh = "bags_3_Shape"
+o.Pack = "bags_3.dat"
+
+o.Scale = 0.3 --WIELKOSC
+o.TestDeathZone = true
+o.Pinned = true
+
+
+o.SoundHitByBulletMiniGunOnly = true

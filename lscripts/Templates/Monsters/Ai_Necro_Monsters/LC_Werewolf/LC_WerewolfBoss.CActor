@@ -1,0 +1,6 @@
+o.BaseObj = "LC_Werewolf.CActor"
+o.Health = 700
+
+o.s_SubClass.xchgTextures = {
+		{"LC_Werewolf copy", "LC_Werewolf_Boss"},
+	}

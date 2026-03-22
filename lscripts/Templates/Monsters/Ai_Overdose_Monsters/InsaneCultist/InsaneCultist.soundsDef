@@ -1,0 +1,97 @@
+o.s_SubClass.SoundsDefinitions = {
+	step1 = {
+		samples = {'cultist_step1','cultist_step2'},
+		dist1 = 7,
+		dist2 = 26,
+	},
+	step2 = {
+		samples = {'cultist_step3','cultist_step4'},
+		dist1 = 7,
+		dist2 = 26,
+	},
+
+	death  = {
+		samples = {"cultist_death1","cultist_death2","cultist_death3",},
+		dist1 = 16,
+		dist2 = 60,
+	},
+
+	atak = {
+		samples = {'cultist_atak1','cultist_atak2','cultist_atak3','cultist_atak4'},
+		dist1 = 8,
+		dist2 = 30,
+	},
+  hit = {
+		samples = {'cultist_hit1','cultist_hit2','cultist_hit3','cultist_hit4'},
+		dist1 = 16,
+		dist2 = 60,
+	},
+
+  swish = {
+		samples = {'cultist_swish'},
+		dist1 = 16,
+		dist2 = 50,
+	},
+
+  swish2 = {
+		samples = {'cultist_swish2'},
+		dist1 = 16,
+		dist2 = 50,
+	},
+
+	bodyfalls = {
+		samples = {"cultist_bodyfalls",},
+		dist1 = 16,
+		dist2 = 50,
+	},
+
+	damage = {
+		samples = {"cultist_damage",},
+	},
+
+    onAttackOnce = {
+        samples = {"cultist_atak1","cultist_atak2"},
+   		dist1 = 16,
+		dist2 = 60,
+    },
+
+
+    walkVoice = {
+        samples = {"cultist_idle1","cultist_idle2","cultist_idle3","cultist_idle4"},
+		playChance = 0.2,
+   		dist1 = 30,
+		dist2 = 70,
+    },
+
+}
+o.s_SubClass.SoundsDefinitionsBindings = {
+        idle = {
+            {0.65,'PlaySound',"walkVoice"},
+        },
+		walk   = {
+            {0.0,'PlaySound',"walkVoice"},
+            {0.65,'PlaySound',"step1"},
+			{1.6,'PlaySound',"step2"},
+		},
+		run   = {
+            {0.0,'PlaySound',"walkVoice"},
+            {0.65,'PlaySound',"step1"},
+			{0.07,'PlaySound',"step2"},
+		},
+        hit1 = {
+        	{0.0,'PlaySoundHit',"hit"},
+        },
+        hit2 = {
+        	{0.0,'PlaySoundHit',"hit"},
+        },
+
+        attack1 = {
+            {0.0,'PlaySound',"atak"},
+            {0.5,'PlaySound',"swish"},
+        },
+        attack2 = {
+            {0.0,'PlaySound',"atak"},
+            {0.5,'PlaySound',"swish2"},
+        },
+
+}

@@ -1,0 +1,22 @@
+o.Model = "particle_spawner_multi"
+o.Scale = 10
+o.Pinned = true
+o.Immortal = true
+
+
+
+o.s_SubClass.bindFX = {
+
+ {"LightningBig", 1.0, "joint2"},
+   {"LightningBig", 1.0, "joint4"},
+    {"LightningBig", 1.0, "joint5"},
+     {"LightningBig", 1.0, "joint6"},
+       {"LightningBig", 1.0, "joint8"},
+         {"LightningBig", 1.0, "joint10"},
+          {"LightningBig", 1.0, "joint11"},
+            {"LightningBig", 1.0, "joint13"},
+              {"LightningBig", 1.0, "joint15"},
+		{"LightningBig", 1.0, "joint17"},
+                                 
+
+}

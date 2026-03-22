@@ -1,0 +1,84 @@
+--============================================================================
+PFadeInOutLightBTD.FadeInTime  = 0
+o.FadeMidTime = 0
+o.FadeOutTime = 0
+o.CurTime = 0
+o.Intensity = 0
+
+o.BaseName = "PFadeInOutLightBTD.CProcess"
+--============================================================================
+function PFadeInOutLightBTD:New(entity,intensity,fin,fmid,fout,lightHasUpdate )
+    local dl = Clone(self)
+
+    dl._Entity2 = entity
+
+    dl.Intensity = intensity
+    dl.FadeInTime = fin
+    dl.FadeMidTime = fin + fmid
+    dl.FadeOutTime = fin + fmid + fout
+    dl.updatable = lightHasUpdate
+
+    if lightHasUpdate then
+	    local obj = EntityToObject[entity]
+	    obj.UpdateEnabled = false
+	    dl.lightObj = obj
+    end
+    return dl
+end
+--============================================================================
+function PFadeInOutLightBTD:Tick(delta)
+    if self._ToKill then return end
+    
+    self.CurTime = self.CurTime +  delta
+    
+    local intensity = 0
+    local update = true
+
+    if self.CurTime <= self.FadeInTime then
+        intensity = self.CurTime/self.FadeInTime * self.Intensity
+    elseif self.CurTime <= self.FadeMidTime then
+	    
+	 if not self._firstTime1 then
+	    if self.updatable and self.lightObj then
+		    self.lightObj.UpdateEnabled = true
+	    end
+  	    self._firstTime1 = true 
+	 end
+	 
+	 if not self.updatable then
+        	intensity = self.Intensity
+	 else
+		update = false		 
+ 	 end
+	 
+    elseif self.CurTime <= self.FadeOutTime then
+
+	 if not self._firstTime2 then
+	    if self.updatable and self.lightObj then
+		    self.lightObj.UpdateEnabled = false
+	    end
+  	    self._firstTime2 = true 
+	 end
+	    
+        local fout = self.FadeOutTime - self.FadeMidTime
+        intensity = (1 - (self.CurTime - self.FadeMidTime) / fout) * self.Intensity
+    end
+    
+    --Game:Print(intensity)
+    if update then   
+	    LIGHT.SetIntensity( self._Entity2, intensity )    
+    end
+    
+    if self.CurTime > self.FadeOutTime then 
+        if self.updatable then
+		local obj = EntityToObject[self._Entity2]
+		GObjects:ToKill(obj)
+	else
+	       	ENTITY.Release(self._Entity2)
+	end
+
+	GObjects:ToKill(self,false)
+
+    end
+end
+--============================================================================

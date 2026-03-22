@@ -1,0 +1,18 @@
+o.Mesh = "sik_Shape"
+o.Pack = "sik.dat"
+o.Scale = 0.00001
+o.DisableVisOptimalization = true
+o.Range = 10
+
+o.Speed = 90
+o.HitAction = 
+{
+	{"L:p.NoBTD_whenActordeath = true"},
+	{"Damage:p, 60, AttackTypes.BulletTimeCombo"},
+	{"PFX:'Hellbound_brutal_2',0.7,px,py,pz"},
+	{"RenderBeizerArea:25,1.5"},
+    	{"PSnd:{'actor/executioner/exe-electricity-hit'},10,30"},
+	{"EarthQuake:0.25,0.1,0.25,0.25"},
+	{"TLight:'PhantomFireball_Lvl02_PhantomBossFinal_Light',px,py+1,pz, 0.2, 0.3, 0.4, true, nil, nil, nil, 15, 2"},
+	{"L:p.NoBTD_whenActordeath = nil"},
+}

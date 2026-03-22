@@ -1,0 +1,6 @@
+o.BaseObj = "Chest.CItem"
+
+o.Mesh = "sm_en_Chest_01_01"
+o.Pack = "Ai_cath_chest.dat"
+o.DestroyPack = "Ai_cath_chest_destroy.dat"
+o.Scale = 0.1

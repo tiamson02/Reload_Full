@@ -1,0 +1,18 @@
+-- For all Monsters
+o.Sequence = {
+    {'SetImmortal:p,true'},
+    {'AI:p,false'},
+    {"Snd2D:{'Atmosphere/Magic/alteration/mag_alteration_charge_050','Atmosphere/Magic/alteration/mag_alteration_release'}"},
+    {"TLight:'SpawnLight',px,py,pz, 0.3, 1.7, 0.2, true"},
+    {"PFX:'zombie_spawn',0.9,px,py,pz"},
+    {"NewObj:'TestArea.CBox',nil,px,py,pz"},    
+    {'EnableDraw:p,true,true'},
+    {"PSnd:{'specials/respawns/respawn_m1','specials/respawns/respawn_m2'},10,30"},
+    {"Wait:0.5"},
+    {'SetImmortal:p,false'},
+    {"Jump:p,3"},
+    {"Wait:0.5"},
+    {"PlaySpawnSound:p,10,35"},
+    {"FinishJump:p"},
+    {'AI:p,true'},
+}

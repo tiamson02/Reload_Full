@@ -1,0 +1,32 @@
+o.BaseObj = "PlayerLight.CLight"
+o.StartFalloff = 0
+o.Range = 7
+o.Intensity = 1.1
+o.Color = Color:New(224,186,131,0)
+o.Offset = Vector:New(0.3,1.6,0) 
+o.Type = 2
+o.Int1 = 0.9
+o.Int2 = 1
+o.Rng1 = 14
+o.Rng2 = 9
+--========================================
+function TmplLight:Tick2(delta)
+	if self._off then
+		return
+	end
+
+    self._time  = self._time - delta
+    
+    if self._time < self._offTime then
+        if self._time < 0 then
+            self._time = FRand(0.01,0.05)
+	    local a = FRand(0,1)
+		self.Range     = a*self.Rng1 + (1-a)*self.Rng2
+		self.Intensity = a*self.Int1 + (1-a)*self.Int2
+        end        
+    end    
+    
+    LIGHT.SetFalloff(self._Entity,self.StartFalloff,self.Range,self.ConeAngle)        
+    LIGHT.Setup(self._Entity,self.Type,self.Color:Compose(),0,0,0,self.Intensity)  
+end
+--========================================

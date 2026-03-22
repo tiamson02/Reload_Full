@@ -1,0 +1,9 @@
+o.Mesh = "atest_setka2"
+o.Pack = "Ai_Setka_02.dat"
+o.Scale = 0.4
+o.Pinned = true
+o.OnInitTemplate = CItem.StdOnInitTemplate
+
+function o:OnCreateEntity()
+	self:PO_Create(BodyTypes.FromMeshNonConvex,nil, ECollisionGroups.Fixed)
+end

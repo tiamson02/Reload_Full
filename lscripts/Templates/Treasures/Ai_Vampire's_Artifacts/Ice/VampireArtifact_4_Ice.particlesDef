@@ -1,0 +1,11 @@
+--function CActor:BindFX(name,scale,nil,{ox,oy,oz}, {rx, ry, rz)
+o.s_SubClass.bindFX = {
+             {"Ai_IcelessLoop_FX",0.3,"ROOT", {0, 0, 0}, {0,0,0}},
+            {"IceIceBaby",0.15,"partikl1", {0, 0, 0}, {0,0,0}}, 
+            {"IceIceBaby",0.15,"partikl2", {0, 0, 0}, {0,0,0}}, 
+            {"IceIceBaby",0.15,"partikl3", {0, 0, 0}, {0,0,0}},
+            {"IceIceBaby",0.15,"partikl4", {0, 0, 0}, {0,0,0}},
+            {"IceIceBaby2",0.15,"joint5", {0, 0, 0}, {0,0,0}},            
+
+            {"ice_cool",0.3,"dupa", {0, 0, 0}, {0,0,0}},
+}

@@ -1,0 +1,9 @@
+o.Mesh = "ammo_box_1_metal_Shape"
+o.Pack = "ammo_box_1_metal.dat"
+
+o.Scale = 0.3
+o.TestDeathZone = true
+o.Pinned = false
+
+
+o.SoundHitByBulletMiniGunOnly = true

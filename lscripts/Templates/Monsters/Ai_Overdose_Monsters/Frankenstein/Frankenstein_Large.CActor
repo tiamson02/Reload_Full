@@ -1,0 +1,11 @@
+o.BaseObj = "Frankenstein.CActor"
+o.Health = 600
+o.Scale = 1.8
+o.NoSlowed = true
+o.AiParams.attackRange = 4
+o.AiParams.weaponDamage = 25
+
+o.AiParams.ThrowableItem = "Green.CItem"
+o.throwHeart = "red"
+o.NoReincarnation = true
+o._disableHits = true	

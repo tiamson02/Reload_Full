@@ -1,0 +1,4 @@
+-- No actions, sounds, FX
+o.Sequence = {
+    {'EnableDraw:p,true'},    
+}

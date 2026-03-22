@@ -1,0 +1,21 @@
+--o.Mesh = "pCylinderShape1"
+o.Mesh = "KolekShapeHD"
+o.Pack = "kolek.dat"
+o.Scale = 0.06
+--o.Restitution = 0.5
+--o.Mass = 0.001
+o.TestDeathZone = true
+o.SoundInWater = "impacts/bulletbig-water"
+
+o.DestroyPack = "kolek_zlom.dat"
+--o.AddedToDestroyedCounter = true
+o.Destroy.Strength = 50
+o.Destroy.AverageDelay = 0
+o.Destroy.AverageVariation = 0
+o.Destroy.VelocityFactor = Vector:New(0,0,0)
+--o.Destroy.Effect = "explode_dust"
+--o.Destroy.EffectScale = 0.1
+o.LifetimeAfterExplosion = 3
+
+o.TimeToLive = 6 * 30
+o.SmallWaterSplash = true

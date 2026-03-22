@@ -1,0 +1,5 @@
+o.Range = 1
+o.Intensity = 3
+o.StartFalloff = 0.857143
+o.Color = Color:New(31,136,252,0)
+o.BaseObj = "Demon02.CLight"

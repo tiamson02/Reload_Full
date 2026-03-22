@@ -1,0 +1,66 @@
+o.s_SubClass.SoundsDefinitions = {
+	step1 = {
+		samples = {'chop_krok1','chop_krok2',},
+		dist1 = 10,
+		dist2 = 30,
+	},
+
+	step2 = {
+		samples = {'chop_krok2','chop_krok3'},
+		dist1 = 10,
+		dist2 = 30,
+	},
+
+	motor_acc3 = {
+	samples = {"motor_acc3"},
+		dist1 = 10,
+		dist2 = 40,
+	},
+
+	motor_acc2 = {
+	samples = {"motor_acc2"},
+		dist1 = 10,
+		dist2 = 40,
+	},
+
+	motor_acc = {
+	samples = {"motor_acc"},
+		dist1 = 10,
+		dist2 = 40,
+	},
+
+	hit = {
+		samples = {"chop_hit1","chop_hit2","chop_hit3",},
+		dist1 = 30,
+		dist2 = 70,
+	},
+	atak_voice = {
+		samples = {"chop_atvoice1","chop_atvoice2","chop_atvoice3"},
+		dist1 = 12,
+		dist2 = 40,
+	},
+
+	idle_sound = {
+		samples = {'chop_idle1','chop_idle2','chop_idle3'},
+		dist1 = 10,
+		dist2 = 50,
+		playChance = 0.1,
+	},
+
+	bodyfalls = {
+	path = "actor/hellbiker",
+		samples = {"hellb-boddyfalls1","hellb-boddyfalls2"},
+		dist1 = 16,
+		dist2 = 60,
+	},
+
+	death = {
+        samples = {"chop_death1","chop_death2","chop_death3"},
+   		dist1 = 16,
+		dist2 = 60,
+	},
+	damage = {
+	        samples = {'chop_plhit'},
+	},
+
+}

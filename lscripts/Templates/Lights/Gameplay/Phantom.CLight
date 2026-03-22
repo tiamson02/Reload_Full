@@ -1,0 +1,4 @@
+o.Direction = Vector:New(0,-0.99999994039536,5.9604644775391e-008)
+o.Color = Color:New(0,160,250,0)
+o.BaseObj = "MoleWizard.CLight"
+o.Pos = Vector:New(-98.824913024902,4.587646484375,48.718402862549)

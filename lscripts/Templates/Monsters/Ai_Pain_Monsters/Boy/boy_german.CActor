@@ -1,0 +1,4 @@
+o.BaseObj = "Boy.CActor"
+o.Model = "boy_german"
+o.enableGibWhenHPBelow = false
+o.disableFreeze = true

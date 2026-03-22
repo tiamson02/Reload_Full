@@ -1,0 +1,84 @@
+o.s_SubClass.SoundsDefinitions = 
+{
+    path = "weapons/shotgun",
+    dist1   = 15,
+    dist2   = 50,
+    disablePitch = true,
+-------------------------------------------------------------------------------------
+-- WeaponRespect
+----------------------
+    asg_show		= {path = "weapons/Ai_WeaponRespect/asg", samples = {"asg_show"}},
+
+    asg_barrels_ready	= {path = "weapons/Ai_WeaponRespect/asg", samples = {"asg_barrels_ready"}},
+
+    asg_cylinders_ready	= {path = "weapons/Ai_WeaponRespect/asg", samples = {"asg_cylinders_ready"}},
+
+    asg_cylinders_off	= {path = "weapons/Ai_WeaponRespect/asg", samples = {"asg_cylinders_off"}},
+
+    asg_cylinders_F	= {path = "weapons/Ai_WeaponRespect/asg", samples = {"asg_cylinders_F"}},
+
+    asg_foley_end	= {path = "weapons/Ai_WeaponRespect/asg", samples = {"asg_foley_end"}},
+
+    asg_magdraw		= {path = "weapons/Ai_WeaponRespect/asg", samples = {"asg_magdraw"}},
+
+    asg_kuler		= {path = "weapons/Ai_WeaponRespect/asg", samples = {"asg_kuler"}},
+
+    asg_freezer_close	= {path = "weapons/Ai_WeaponRespect/asg", samples = {"asg_freezer_close"}},
+
+    asg_freezer_detail	= {path = "weapons/Ai_WeaponRespect/asg", samples = {"asg_freezer_detail"}},
+
+    asg_Foley		= {path = "weapons/Ai_WeaponRespect/asg", samples = {"asg_Foley"}},
+
+    weapon_generic_Draw		= {path = "weapons/Ai_WeaponRespect", samples = {"weapon_generic_Draw"}},
+
+    weapon_generic_start	= {path = "weapons/Ai_WeaponRespect", samples = {"weapon_generic_start"}},
+
+    weapon_generic_handle	= {path = "weapons/Ai_WeaponRespect", samples = {"weapon_generic_handle"}},
+
+    weapon_generic_back		= {path = "weapons/Ai_WeaponRespect", samples = {"weapon_generic_back"}},
+-------------------------------------------------------------------------------------
+-- Fire
+-----------------------
+    shot = {samples = {"weapon_shotgun_shot"}},
+
+    Shotgun_Redux_pump_forward = {path = "weapons/shotgun/Shotgun_Upgrade", samples = {"Shotgun_Redux_pump_forward"}},
+
+    low_ammo = {path = "weapons/Ai_LowAmmo", samples = {"bgun_low_ammo"}},
+---------------------------------------------------------------------------
+-- Alt Fire
+-----------------------------
+    freezer_shot = {samples = {"freezer-shoot"}}, 
+---------------------------------------------------------------------------
+-- Upgrade Fire
+-----------------------------
+    Upgrade_shot = 
+    {
+    path = "weapons/shotgun/Shotgun_Upgrade",
+        samples = {"Upgrade_shot_primary_1","Upgrade_shot_primary_2","Upgrade_shot_primary_3","Upgrade_shot_primary_4"},
+    },
+
+    Redux_Upgrade_shot = 
+    {
+    path = "weapons/shotgun/Shotgun_Upgrade",
+        samples = {"Shotgun_Redux_primary_shot"},
+    },
+
+    Upgrade_shot_add = {path = "weapons/Shotgun/Shotgun_Upgrade", samples = {"Upgrade_shot1","Upgrade_shot2","Upgrade_shot3","Upgrade_shot4"}},
+
+    Upgrade_reload = {path = "weapons/Shotgun/Shotgun_Upgrade", samples = {"Upgrade_reload"},},
+
+    Upgrade_change_start = {path = "weapons/Shotgun/Shotgun_Upgrade", samples = {"Upgrade_change_start"}},
+
+    Upgrade_change_end = {path = "weapons/Shotgun/Shotgun_Upgrade", samples = {"Upgrade_change_end"}},
+------------------------------------------------
+-- Others
+---------------
+    out_of_ammo = {samples = {"weapon_shotgun_empty"}},
+    hit_water = 
+    {
+        path = "impacts",
+        samples = {"bullet-water1","bullet-water2","bullet-water3","bullet-water4","bullet-water5"},
+        dist1   = 20,
+        dist2   = 50,
+    },
+}

@@ -1,0 +1,63 @@
+--============================================================================
+-- Message on screen
+--============================================================================
+o._timeout = 0
+o._text = ""
+o.BaseName = "BulletTimeMessage.CProcess"
+
+o._x = 0
+o._y = 0
+o._width = 0
+--============================================================================
+function BulletTimeMessage:New(timer,text,x,y,size,font,r,g,b,a)
+    local p = Clone(self)
+    p._timeout = timer;
+    p._text = text;
+    p._x = x;
+    p._y = y;
+    
+	if not p._text then
+		p._text = "missing text"
+	end
+    
+    if not font then
+        p._font= "arialbd"
+    else
+        p._font= font    
+    end
+    if not r then
+        p._color = { 230, 161, 97,255}
+    else
+        p._color = { r, g, b , a }
+    end
+    return p
+end
+--============================================================================
+function BulletTimeMessage:Tick(delta)
+	
+	if self._timeout then
+		self._timeout = self._timeout - delta
+        
+        if self._timeout <=0 then 
+			GObjects:ToKill(self) 
+		end
+	end
+end
+--============================================================================
+function BulletTimeMessage:PostRender(delta)
+	if Hud._disable then return end
+	
+    if self._timeout < 0 then
+        return
+    end
+	local w,h = R3D.ScreenSize()    
+    
+    HUD.SetFont(self._font,30)
+    
+    local tw = HUD.GetTextWidth(self._text)
+
+    HUD.PrintXY( (self._x - tw /2 ) * w/1024 ,100+self._y * h/768, self._text, self._font, self._color[1], self._color[2], self._color[3], 30, true)
+end
+--============================================================================
+function BulletTimeMessage:OnToKill()
+end

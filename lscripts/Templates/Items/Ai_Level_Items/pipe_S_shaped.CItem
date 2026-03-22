@@ -1,0 +1,7 @@
+o.Mesh = "pipe_S_shaped_Shape"
+o.Pack = "pipe_S_shaped.dat"
+o.Scale = 0.1
+o.Mass = 10000
+o.Health = 10000
+o.Pinned = true
+o.Immortal = true

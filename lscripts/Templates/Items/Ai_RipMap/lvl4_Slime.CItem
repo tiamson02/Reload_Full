@@ -1,0 +1,9 @@
+o.Mesh = "slime_Shape"
+o.Pack = "Slime.dat"
+o.Scale = 0.3
+o.Mass = 10000
+o.Health = 10000
+o.Pinned = true
+o.Immortal = true
+
+--L:lvl4_Slime_001:MoveUp(0.9,0.1)

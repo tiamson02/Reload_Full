@@ -1,0 +1,12 @@
+o.Mesh = "VamipreCrystal_Shape"
+o.Pack = "VamipreCrystal.dat"
+o.Scale = 0.2
+
+--o.Value = 10
+o.takeDistance = 1.7
+o.angularDamping = 0.5
+o.Friction = 2.5
+o.Frozen = false
+o.DisableLights = false
+o.IsFixedMesh = false
+o.Pinned = true

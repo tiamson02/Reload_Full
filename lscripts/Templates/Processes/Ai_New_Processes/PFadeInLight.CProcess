@@ -1,0 +1,38 @@
+--============================================================================
+PFadeInLight.FadeInTime  = 0
+o.CurTime = 0
+o.Intensity = 0
+
+o.BaseName = "PFadeInLight.CProcess"
+--============================================================================
+function PFadeInLight:New(entity,intensity,fin)
+    local dl = Clone(self)
+
+    dl._Entity2 = entity
+    dl.Intensity = intensity
+    dl.FadeInTime = fin  
+
+    return dl
+end
+--============================================================================
+function PFadeInLight:Tick(delta)
+    if self._ToKill then return end
+    
+    self.CurTime = self.CurTime +  delta
+    
+    local intensity = 0
+
+    if self.CurTime <= self.FadeInTime then
+        intensity = self.CurTime/self.FadeInTime * self.Intensity
+    else 
+        intensity = self.Intensity        
+    end
+	
+    LIGHT.SetIntensity( self._Entity2, intensity )    
+    
+    if self.CurTime > self.FadeInTime then 
+	    GObjects:ToKill(self,false)
+    end
+    
+end
+--============================================================================

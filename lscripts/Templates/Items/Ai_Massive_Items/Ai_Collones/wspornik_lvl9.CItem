@@ -1,0 +1,12 @@
+o.Mesh = "wspornik_lvl9_Shape"
+o.Pack = "wspornik_lvl9.dat"
+o.DestroyPack = "wspornik_lvl9_broken.dat"
+o.Health = 300 --WYTRZYMALOSC NA STRZAL
+o.Scale = 0.3
+o.Mass = 10000
+o.Health = 100000
+o.Pinned = true
+o.Immortal = false
+
+o.Destroy.Effect = "stone_crash"
+o.Destroy.EffectScale = 2

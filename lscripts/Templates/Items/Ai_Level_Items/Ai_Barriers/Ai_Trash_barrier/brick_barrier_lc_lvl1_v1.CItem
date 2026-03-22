@@ -1,0 +1,13 @@
+o.Mesh = "brick_barrier_lc_lvl1_v1_Shape"
+o.Pack = "brick_barrier_lc_lvl1_v1.dat"
+o.DestroyPack = "brick_barrier_lc_lvl1_v1_broken.dat"
+
+o.Destroy.Strength = 200
+o.Scale = 0.3
+o.Mass = 2000
+o.Health = 90
+o.Pinned = true
+o.Immortal = false
+
+o.Destroy.Effect = "bricks_crash"
+o.Destroy.EffectScale = 0.9

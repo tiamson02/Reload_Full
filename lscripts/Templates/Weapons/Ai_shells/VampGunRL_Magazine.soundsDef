@@ -1,0 +1,18 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "items/",
+
+	SoundTake = {
+		samples = {"item-coin-take1","item-coin-take2"},
+		dist1 = 5,
+		dist2 = 8,
+		disablePitch = true,
+	},
+
+	collisiondetect = { 
+		path = "weapons/Ai_Drops", 
+		samples = {"Weapon_Drops_1","Weapon_Drops_2","Weapon_Drops_3","Weapon_Drops_4","Weapon_Drops_5","Weapon_Drops_6","Weapon_Drops_7","Weapon_Drops_8","Weapon_Drops_9","Weapon_Drops_10","Weapon_Drops_11","Weapon_Drops_12","Weapon_Drops_13","Weapon_Drops_14","Weapon_Drops_15","Weapon_Drops_16","Weapon_Drops_17","Weapon_Drops_18","Weapon_Drops_19","Weapon_Drops_20"}, 
+			disablePitch = true,
+			dist1 = 16, 
+			dist2 = 40, 
+	},
+}

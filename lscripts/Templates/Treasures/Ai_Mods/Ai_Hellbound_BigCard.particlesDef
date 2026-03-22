@@ -1,0 +1,4 @@
+	o.s_SubClass.bindFX =	{
+				{"CTF_BlueL", 0.4, "Rjoint1", {0,0,0}, {0,0,0} },
+				{"CTF_BlueL", 0.4, "Rjoint2", {0,0,0}, {0,0,0} },
+			}

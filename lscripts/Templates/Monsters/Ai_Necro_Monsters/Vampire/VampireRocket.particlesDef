@@ -1,0 +1,4 @@
+o.s_SubClass.bindFX =	{
+				{"smuga_ognia",0.6,nil, {0.0,0,0}, {0,0,0} },
+			--	{"orskul_spell",0.4,nil, {0.0,0,0}, {0,0,0} },
+			}

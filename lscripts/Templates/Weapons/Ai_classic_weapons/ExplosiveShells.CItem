@@ -1,0 +1,8 @@
+o.Mesh = [[vamprocket_shape]]
+o.Pack = [[Ai_VampRocket.dat]]
+o.Scale = 0.05
+o.Timeout = 2*30
+o.Restitution = 1
+o.Mass = 0.001
+o.TestDeathZone = true
+o.SoundInWater = "impacts/bulletbig-water"

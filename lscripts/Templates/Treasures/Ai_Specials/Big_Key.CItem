@@ -1,0 +1,18 @@
+o.Mesh = "Key00"		-- Key00, Key01, Key02, Key03, Key04, Key05, Key06
+o.Pack = "Ai_New_Keys.dat"
+
+o.Scale = 0.15
+o.rotationAngle = Vector:New(1,2,3)
+o.UseDistance = 2
+o.takeDistance = 2
+o.BaseObj = "CItem"
+
+o.Pinned = true
+o.DisableLights = false
+
+o.IsRotate = true
+o.RotateSpeed = 0.5
+
+o.BindEffect = "marsh_lamp"
+o.BindEffectScale = 0.6
+o.BindLight = {0,255,0}

@@ -1,0 +1,2 @@
+o.BaseObj = "DevilMonk_Slowdown.CActor"
+o.NeverRun = true

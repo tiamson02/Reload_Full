@@ -1,0 +1,5 @@
+o.Interval = 9
+o.RandomShift = 8
+o.BaseObj = "CSound"
+o.Sound = "atmosphere/animals/birds/ambient_bird_single_02_01;atmosphere/animals/birds/ambient_bird_single_02_02;atmosphere/animals/birds/ambient_bird_single_02_03;atmosphere/animals/birds/ambient_bird_single_04_01;atmosphere/animals/birds/ambient_bird_single_04_02"
+o.Pos = Vector:New(160.56805419922,8.801513671875,-254.34362792969)

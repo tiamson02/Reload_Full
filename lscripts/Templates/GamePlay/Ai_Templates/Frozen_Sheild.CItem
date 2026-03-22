@@ -1,0 +1,46 @@
+o.Model = "particle_spawner_shield"
+o.Scale = 5.0
+o.Pinned = true
+o.Immortal = true
+
+o.Bloom = { 
+    color = { 0.843, 0.905, 1, 0.8 },
+    lumi = 0.5,
+    multiplier = 1.7,
+    dimescale = 0.8,
+ }  
+
+local FX = "Ai_IcelessLoop_FX"
+
+o.s_SubClass.bindFX = {
+	{"Ai_Freeze_blast", 1, "joint_spawner1"},
+	{FX, 1, "joint_spawner2"},
+	{FX, 1, "joint_spawner3"},
+	{FX, 1, "joint_spawner4"},
+	{FX, 1, "joint_spawner5"},
+	{FX, 1, "joint_spawner6"},
+	{FX, 1, "joint_spawner7"},
+	{FX, 1, "joint_spawner8"},
+	{FX, 1, "joint_spawner9"},
+	{FX, 1, "joint_spawner10"},
+	{FX, 1, "joint_spawner11"},
+	{FX, 1, "joint_spawner12"},
+	{FX, 1, "joint_spawner13"},
+	{FX, 1, "joint_spawner14"},
+	{FX, 1, "joint_spawner15"},
+	{FX, 1, "joint_spawner16"},
+	{FX, 1, "joint_spawner17"},
+	{FX, 1, "joint_spawner18"},
+	{FX, 1, "joint_spawner19"},
+	{FX, 1, "joint_spawner20"},
+	{FX, 1, "joint_spawner21"},
+	{FX, 1, "joint_spawner22"},
+	{FX, 1, "joint_spawner23"},
+	{FX, 1, "joint_spawner24"},
+		      }
+o.Mass = 1
+
+
+o.LifeTime  = 3
+o.FreezEvery = 0.5
+o.FreezeDistance = 12

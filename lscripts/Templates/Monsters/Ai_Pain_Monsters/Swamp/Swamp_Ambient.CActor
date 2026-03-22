@@ -1,0 +1,11 @@
+o.BaseObj = "Swamp.CActor"
+o.Immortal = true
+o.NotCountable = true
+o.IsBoss = false
+o.Scale = 10.0
+o.Animation = "idle1"
+o.RotateSpeed = 7
+o.WalkSpeed = 1.3
+o.AIenabled = false
+
+o.IgnoreDeathZone = true

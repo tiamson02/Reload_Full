@@ -1,0 +1,64 @@
+o.BaseObj = "VampireGunner.CActor"
+o.Health = 300
+o.AiParams.aiGoals = {"idle","attack", "FarAttack", "hunt", "hear" }
+--------------------------------------------------
+o._StartSkin = "Vampire_atlas_add"
+o.Skin_Vampire = "Vampire_Elite_Skin"
+--------------------------------------------------
+o.AiParams.ThrowableItem = "Vampire_granat_electro_insane.CItem"
+o.AiParams.throwItemBindTo = "P_nadgarstek"
+o.AiParams.weaponBindPos = o.AiParams.throwItemBindTo
+o.AiParams.throwItemBindToOffset = Vector:New(-0.9,0.2,-0.1)
+o.AiParams.weaponBindPosShift = o.AiParams.throwItemBindToOffset
+o.AiParams.throwVelocity = 75
+o.AiParams.throwMaxAnglePitchDiff = 60
+o.AiParams.throwMaxAngleYawDiff = 40
+o.AiParams.throwDeltaY = 1.5		-- domyslnie jest 1.2
+
+
+o.AiParams.continousAttack = false
+o.AiParams.delayBetweenAttacks = 0 -- ataki close
+o.AiParams.delayBetweenFarAttacks = 40 -- ataki far podczas dobiegania
+
+o.AiParams.weapon = {
+		bulletsPerShot = 0,
+		maxDist = 155,
+		minDist = 4,
+		spreadAngle = 0.0,
+		damagePerBullet = 25,
+		PO_HitForce = 400,
+		maxYaw = 20,				-- maksymalna odchylka broni lewo/prawo w stos. do kata patrzenia
+		maxPitch = 45,				-- maksymalna odchylka broni gora/dol
+		fireParticle = "HBv2fire", --"shot"	
+		fireParticleSize = 0.2,
+	}
+
+o.AiParams.FarAttacks = {"throw_grenade",}
+o.AiParams.animPrepareAttack = nil
+
+o.s_SubClass.xchgTextures = {
+		{"Vampire_atlas", "Vampire_atlas_elite"},
+	}
+
+o.s_SubClass.Drops =
+{
+        {
+            item             = "Orb_Health",
+            fromJoint        =  "ROOT",
+            chanse           = 60,
+			number = {1, 2},
+        }
+}
+
+----------------------------
+function o:GetThrowItemRotationAfterThrow(x,y,z)
+	local q = Quaternion:New()    
+    local v = Vector:New(-x,-y,-z)
+    v:Normalize()
+	q:FromNormalZ(v.X, v.Y, v.Z)	
+	return q
+end
+function o:OnPrecache()
+    Cache:PrecacheParticleFX("HBv2fire")
+	Cache:PrecacheItem("VampireRocket.CItem")
+end

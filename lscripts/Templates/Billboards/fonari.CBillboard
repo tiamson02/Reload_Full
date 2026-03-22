@@ -1,0 +1,8 @@
+o.Corona.OffDistance = 110
+o.Corona.MinSize = 5
+o.Corona.Enabled = true
+o.Texture = "kula_mala_glow"
+o.Color = Color:New(239,189,114,0)
+o.BaseObj = "CBillboard"
+o.Size = 8.4
+o.Pos = Vector:New(-108.699,59.531,-93.2281)

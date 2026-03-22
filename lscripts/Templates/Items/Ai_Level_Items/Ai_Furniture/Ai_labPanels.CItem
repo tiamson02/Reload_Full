@@ -1,0 +1,7 @@
+o.Mesh = "labPanel_1"	-- labPanel_1, labPanel_2, labPanel_3
+o.Pack = "Ai_labPanels.dat"
+o.Scale = 0.17
+o.Mass = 1000
+o.Health = 10
+o.Pinned = true
+o.Immortal = true

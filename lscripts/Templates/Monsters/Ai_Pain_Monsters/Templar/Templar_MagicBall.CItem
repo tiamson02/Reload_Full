@@ -1,0 +1,4 @@
+o.BaseObj = "Vampire_rocket_electro.CItem"
+o.fx = 'explo_golema'
+o.damage = 30
+o.ExploRange = 7

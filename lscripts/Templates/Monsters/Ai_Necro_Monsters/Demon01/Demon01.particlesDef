@@ -1,0 +1,7 @@
+--function CActor:BindFX(name,scale,joint,ox,oy,oz, rotateWithJoint, rx, ry, rz)
+--o.s_SubClass.bindFX = {
+	--{"demon1_attack",0.8,'p_reka',0.0, 0.0, 0.0,true,0,00,90},
+--}
+
+--Demon_trail
+

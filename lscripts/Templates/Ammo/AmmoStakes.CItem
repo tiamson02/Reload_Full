@@ -1,0 +1,56 @@
+o.Mesh = "sk_wp_stakegunammobox_01_01"
+o.Pack = "Ai_HD_ammo_kolek.dat"
+o.Scale = 0.76
+
+o.RespawnTime = 15
+o.AmmoAdd = 8
+o.s_SubClass ={}
+o.takeDistance = 1.8
+o._DetectAmmo = 1
+o.Mass = 10000
+o.Pinned = true
+o.SingleModeRespawn = false
+--============================================================================
+function o:OnInitTemplate()
+    self.CubeMap = nil
+    self.DetailMap = nil
+    self.NormalMap = nil
+    self.Destroy = nil
+    self.Impulse = nil
+    self:ReplaceFunction("_Synchronize","Synchronize")
+    self:ReplaceFunction("Synchronize","nil")
+end
+--============================================================================
+function AmmoStakes:OnCreateEntity()
+    ENTITY.EnableNetworkSynchronization(self._Entity)
+
+	if self.Pinned then
+	else
+		self:PO_Create(BodyTypes.FromMesh)
+	end
+end
+--============================================================================
+function AmmoStakes:OnTake(player)
+	if Game.Difficulty > 2 then
+    		if player.Ammo.Stakes >= CPlayer.s_SubClass.TraumaMaxAmmo.Stakes then return true end
+	else
+    		if player.Ammo.Stakes >= CPlayer.s_SubClass.MaxAmmo.Stakes then return true end
+	end
+
+    self.TakeFX(player._Entity, self.AmmoAdd)
+	Game.PlayerAmmoFound =  Game.PlayerAmmoFound + 1
+end
+--============================================================================
+function AmmoStakes:TakeFX(pe,add)
+    local player = EntityToObject[pe]
+    
+    if player then
+        player.Ammo.Stakes = player.Ammo.Stakes + add * AmmoDifficultyModifier[Game.Difficulty] * Game.AmmoFoundFactor
+        player:CheckMaxAmmo()
+        if player == Player then player:PickupFX() end
+    end
+
+    Templates["AmmoStakes.CItem"]:SndEnt("pickup",pe)
+end
+Network:RegisterMethod("AmmoStakes.TakeFX", NCallOn.ServerAndAllClients, NMode.Reliable, "eu")
+--============================================================================

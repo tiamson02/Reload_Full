@@ -1,0 +1,6 @@
+o.BaseObj = "Ammo_Railgun.CItem"
+
+o.Mesh = "VampShotgun_ammo_bigShape"
+o.Pack = "VampShotgunAmmoBig.dat"
+o.Scale = 0.003
+o.AmmoAdd = 4

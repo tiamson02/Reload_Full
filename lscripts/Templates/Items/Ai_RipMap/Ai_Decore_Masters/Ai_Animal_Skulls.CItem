@@ -1,0 +1,15 @@
+o.Mesh = "Skull_bighorn_sheep"	-- Skull_coyote
+o.Pack = "Ai_Animal_Skulls.dat"
+o.Scale = 0.15
+o.Pinned = true
+o.Create_PO = true
+o.Available_Meshes = { "Skull_bighorn_sheep", "Skull_coyote" }
+o.OnInitTemplate = CItem.StdOnInitTemplate
+
+function o:OnCreateEntity()
+	if self.Create_PO then
+		self:PO_Create(BodyTypes.FromMesh)
+			else
+		self:PO_Create(BodyTypes.FromMesh, nil, ECollisionGroups.Noncolliding)
+	end
+end

@@ -1,0 +1,8 @@
+o.Mesh = "Cloud_trans_noclip_2sided_001"	-- 001-019
+o.Pack = "Ai_clouds.dat"
+o.Scale = 0.15
+o.Pinned = true
+o.Immortal = true
+o.DetailMap.DefaultDetailTex = false
+o.OnInitTemplate = CItem.StdOnInitTemplate
+o.Available_Meshes = { "Cloud_trans_noclip_2sided_001", "Cloud_trans_noclip_2sided_002", "Use meshes at names 001-019" }

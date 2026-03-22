@@ -1,0 +1,10 @@
+o.Mesh = "pipe_lvl9_Shape"
+o.Pack = "pipe_lvl9.dat"
+o.DestroyPack = "pipe_lvl9_broken.dat"
+o.Health = 300 --WYTRZYMALOSC NA STRZAL
+o.Scale = 0.3
+o.Mass = 10000
+o.Health = 100000
+o.Pinned = true
+o.Immortal = false
+o.NotCountable = true

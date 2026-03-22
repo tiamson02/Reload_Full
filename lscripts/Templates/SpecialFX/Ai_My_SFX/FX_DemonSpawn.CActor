@@ -1,0 +1,34 @@
+if EDITOR then
+	EDITOR.AddObjectTemplate("Particles","FX_Spawn","FX_Spawn.CActor");
+end
+
+o.Model = "spawn"
+o.Scale = 4
+o.NotCountable = true
+
+o.s_SubClass = 
+{
+    Animations = {  
+        idle        = {1.0},
+    },
+}
+
+function o:OnPrecache()
+	Cache:PrecacheParticleFX("truckdestroy")
+end
+
+function o:OnCreateEntity()
+    self:BindFX("Demon_spawn",0.12,"e1")
+    self:BindFX("spawn_effect",0.12,"e2")
+    self:BindFX("spawn_effect",0.12,"e3")
+   self:BindFX("spawn_effect",0.12,"e4")
+   self:BindFX("spawn_effect",0.12,"e5")
+end
+
+function o:OnFinishAnim(name)
+    ENTITY.UnregisterAllChildren(self._Entity)
+    GObjects:ToKill(self)
+end
+
+
+o.Immortal = true

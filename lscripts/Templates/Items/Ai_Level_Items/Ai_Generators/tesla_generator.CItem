@@ -1,0 +1,23 @@
+o.Mesh = "tesla_Shape"
+o.Pack = "tesla_generator.dat"
+o.DestroyPack = "tesla_generator_broken.dat"
+o.Scale = 0.2
+o.Mass = 10000
+o.Health = 100
+o.Pinned = true
+o.Immortal = false
+o.DisableLights = true
+o.Destroy.ExplosionStrength = 170 		--SILA WYBUCHU GEOMETRII
+o.Destroy.ExplosionDamage = 1 			--SILA WYBUCHU NA POSTACIE
+o.Destroy.ExplosionRadius = 1 			--ODLEGLOSC RAZENIA POSTACI
+o.Destroy.AverageDelay = 1
+o.Destroy.AverageVariation = nil
+o.Destroy.Strength = 45000			--ZAKRES WYWALENIA SZCZATEK
+o.Destroy.MinSpeedOnCollision = 13
+o.Destroy.LifetimeAfterExplosion = 100  		--SZCZATKI PO WYBUCHU
+
+o.Destroy.Light =  {"Generator", 0.1, 0.1, 0.8, {0, 4, 0}, nil, nil, nil, 20, 7 }
+o.Destroy.Effect = "explo_trans2"
+o.Destroy.EffectScale =  1
+o.IfEffect = true
+o.RedCrossWhenHit = true

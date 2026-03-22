@@ -1,0 +1,13 @@
+-- For All monsters
+o.Sequence = {
+    {"Object:'FX_Demon02_Spawn.CActor',6,px,py+1,pz,p.angle"},
+    {'AI:p,false'},
+    {"Light:px,py,pz,250,150,80, 5,15, 0.8, 0.1,0.1,0.1"},
+    {"PSnd:{'specials/respawns/flame'},10,30"},
+    {'EnableDraw:p,true'},
+    {"Jump:p,3"},
+    {"Wait:0.5"},
+    {"PlaySpawnSound:p,10,35"},
+    {"FinishJump:p"},
+    {'AI:p,true'},
+}

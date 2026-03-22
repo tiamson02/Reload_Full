@@ -1,0 +1,11 @@
+-- For All monsters
+o.Sequence = {
+    {"Object:'FX_SpawnMagicRed.CActor',false,px,py-1,pz,p.angle"},
+    {'AI:p,false'},
+    {"Light:px,py,pz,210,110,80, 5,15, 0.8, 0.1,0.1,0.1"},
+    {"PSnd:{'specials/respawns/marchshine'},10,30"},
+    {'EnableDraw:p,true'},
+    {"Wait:0.5"},
+    {"PlaySpawnSound:p,10,35"},
+    {'AI:p,true'},
+}

@@ -1,0 +1,383 @@
+o.Model = "RTF"
+o.Scale = 0.41
+o.Pos = Vector:New(0.2, -0.42, -0.4)
+o.Ang = Vector:New(-0.05, 3.15, -0.1)
+o.WidescreenPos = Vector:New(0.2, -0.4, -0.48)
+o.WidescreenAng = Vector:New(-0.05, 3.16, -0.1)
+o._ShotNr = 0
+o.ShotCamMove = 0.025
+o.ShotCamRotate = 0.025
+o.SecondaryIdle = true
+o.BoneDelay = "joint30"
+o.DelayXInvert = -1
+o.upAngleWhenShot = 0.02
+o.backTimeAfterShot = 0.1
+o.maxHorizontalDisplace = 0.01
+o.UpTimeAfterShot = 0.1
+o.s_SubClass = {
+  FireTimeout = 3.9,
+  RapidFireTimeout = 2.1,
+  AltFireTimeout = 3,
+  RifleDamage = 40,
+  RifleRange = 120,
+  RifleBurst = 14,
+  MinBurst = 2,
+  ReloadTimeout = 10,
+  NapalmGrenadeDamage = 100,
+  NapalmGrenadeExplosionStrength = 3000,
+  NapalmGrenadeExplosionRange = 6,
+  NapalmGrenadeWMGasAmount = 15,
+  NapalmGrenadeWMGasDamage = 1,
+  NapalmGrenadeWMGasRange = 2,
+  NapalmGrenadeWMGasLifeTime = 5.5,
+  FlameRangePoints = {
+    {
+      0,
+      0,
+      12
+    },
+    {
+      1,
+      1,
+      10
+    },
+    {
+      1,
+      -1,
+      10
+    },
+    {
+      -1,
+      1,
+      10
+    },
+    {
+      -1,
+      -1,
+      10
+    }
+  },
+  FlameDamage = 10,
+  EnemyThrowBack = 0,
+  EnemyThrowUp = 0,
+  Animations = {
+    idle = {1, 0.2},
+    idle1 = {
+      1,
+      0.15,
+      {
+        {
+          0.15,
+          "Snd2D",
+          "weapon_generic_Foley"
+        },
+        {
+          8.6,
+          "Snd2D",
+          "weapon_generic_deploy"
+        }
+      }
+    },
+    ReloadAmmo_1 = {
+      1,
+      0.2,
+      {
+        {
+          0.05,
+          "Snd2D",
+          "rft_cloth"
+        },
+        {
+          0.3,
+          "Snd2D",
+          "rft_bolt_back"
+        },
+        {0.4, "Dropshell"},
+        {
+          0.6,
+          "Snd2D",
+          "rft_bolt_release"
+        }
+      }
+    },
+    ReloadAmmo_2 = {
+      1,
+      0.2,
+      {
+        {
+          0.05,
+          "Snd2D",
+          "rft_cloth"
+        },
+        {
+          0.3,
+          "Snd2D",
+          "rft_bolt_back"
+        },
+        {0.4, "Dropshell"},
+        {
+          0.6,
+          "Snd2D",
+          "rft_bolt_release"
+        }
+      }
+    },
+    changefiremode = {
+      1,
+      0.2,
+      {
+        {
+          0.01,
+          "Snd2D",
+          "rtf_rifle_cloth"
+        },
+        {
+          0.45,
+          "Snd2D",
+          "rtf_pistons_move"
+        },
+        {
+          0.85,
+          "Snd2D",
+          "rtf_change_supressor"
+        },
+        {
+          0.99,
+          "Snd2D",
+          "rtf_barrel_ready"
+        }
+      }
+    },
+    changefirespeed = {
+      1,
+      0.1,
+      {
+        {
+          0.01,
+          "Snd2D",
+          "rtf_rifle_cloth"
+        },
+        {
+          0.05,
+          "Snd2D",
+          "rtf_change_rapidfire"
+        }
+      }
+    },
+    ComboShot_1 = {
+      1,
+      0.2,
+      {
+        {
+          0.15,
+          "Snd2D",
+          "weapon_generic_Foley"
+        },
+        {
+          0.75,
+          "Snd2D",
+          "rtf_change_supressor"
+        },
+        {
+          0.9,
+          "Snd2D",
+          "rtf_pistons_move"
+        },
+        {
+          1.3,
+          "ParticletoGun",
+          1,
+          0
+        },
+        {
+          1.3,
+          "Snd2D",
+          "rtf_cooland"
+        },
+        {
+          2.5,
+          "Snd2D",
+          "rtf_change_supressor"
+        },
+        {
+          2.9,
+          "Snd2D",
+          "rtf_rifle_cloth"
+        },
+        {
+          3.3,
+          "CheckHoldfiremode"
+        }
+      }
+    },
+    ComboShot_2 = {
+      1,
+      0.2,
+      {
+        {
+          0.15,
+          "Snd2D",
+          "weapon_generic_Foley"
+        },
+        {
+          0.75,
+          "Snd2D",
+          "rtf_change_supressor"
+        },
+        {
+          0.9,
+          "Snd2D",
+          "rtf_pistons_move"
+        },
+        {
+          1.3,
+          "ParticletoGun",
+          1,
+          0
+        },
+        {
+          1.3,
+          "Snd2D",
+          "rtf_cooland"
+        },
+        {
+          2.5,
+          "Snd2D",
+          "rtf_change_supressor"
+        },
+        {
+          2.9,
+          "Snd2D",
+          "rtf_rifle_cloth"
+        },
+        {
+          3.3,
+          "CheckHoldfiremode"
+        }
+      }
+    },
+    walk = {1.7, 0.2},
+    shot1 = {1.3, 0.05},
+    shot2 = {1, 0.05},
+    shot3 = {1, 0.05},
+    shot4 = {1, 0.05},
+    shot5 = {1, 0.05},
+    flamestart = {0.5, 0},
+    flame = {0.5, 0},
+    flameend = {0.5, 0},
+    respect = {
+      1,
+      0.1,
+      {
+        {
+          0.1,
+          "Snd2D",
+          "rtf_show"
+        },
+        {
+          0.7,
+          "Snd2D",
+          "rtf_clip_in_squeak"
+        },
+        {
+          1.1,
+          "Snd2D",
+          "rtf_startflame"
+        },
+        {
+          2,
+          "ParticletoGun",
+          0,
+          0.8
+        },
+        {
+          3.6,
+          "ParticletoGun",
+          0,
+          0.75
+        },
+        {
+          5.85,
+          "Snd2D",
+          "rtf_switch_1"
+        },
+        {
+          6,
+          "Snd2D",
+          "weapon_rifle_blower"
+        },
+        {
+          6.45,
+          "Snd2D",
+          "rtf_switch_2"
+        },
+        {
+          7.8,
+          "Snd2D",
+          "rtf_rotate1"
+        },
+        {
+          8.7,
+          "Snd2D",
+          "rtf_foley_start"
+        }
+      }
+    },
+    respectUpgrade = {
+      1,
+      0.2,
+      {
+        {
+          0.01,
+          "Snd2D",
+          "rtf_rifle_cloth"
+        },
+        {
+          0.45,
+          "Snd2D",
+          "rtf_pistons_move"
+        },
+        {
+          0.7,
+          "ReleaseSupressor"
+        },
+        {
+          0.9,
+          "Snd2D",
+          "rtf_cooland"
+        },
+        {
+          1,
+          "ParticletoGun",
+          1,
+          0
+        },
+        {
+          1.2,
+          "Snd2D",
+          "rtf_mag_enter"
+        },
+        {
+          3,
+          "Snd2D",
+          "rtf_mag_clipse"
+        },
+        {
+          3.1,
+          "Snd2D",
+          "rtf_change_supressor"
+        },
+        {
+          3.2,
+          "Snd2D",
+          "rtf_barrel_ready"
+        },
+        {
+          3.8,
+          "Snd2D",
+          "rtf_rifle_cloth"
+        }
+      }
+    }
+  }
+}

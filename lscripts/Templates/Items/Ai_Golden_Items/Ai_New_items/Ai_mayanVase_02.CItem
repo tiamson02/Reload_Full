@@ -1,0 +1,6 @@
+o.BaseObj = "Ai_mayanVase_01.CItem"
+
+o.Mesh = "sm_en_Vase_02_01"
+o.Pack = "Ai_mayan_Vase_02.dat"
+o.DestroyPack = "Ai_mayan_Vase_02_Destroy.dat"
+o.Scale = 0.12

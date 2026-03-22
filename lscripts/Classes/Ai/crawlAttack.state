@@ -1,0 +1,72 @@
+AiStates.crawlAttack=
+{
+    name="crawlAttack",
+    state = 0,
+}
+
+function AiStates.crawlAttack:OnInit(brain)
+    local actor = brain._Objactor
+    local aiParams = actor.AiParams
+    
+	local x,y,z = brain._enemyLastSeenPoint.X,brain._enemyLastSeenPoint.Y,brain._enemyLastSeenPoint.Z
+    actor:RotateToVector(x,y,z)
+
+    actor:Stop()
+    local s = actor.s_SubClass
+    self._attackAnim = s.CrawlAttacks[ math.random(1, table.getn(s.CrawlAttacks) ) ]
+    
+    actor:SetAnim(self._attackAnim,false)   
+    self.state = 1
+end
+
+function AiStates.crawlAttack:OnUpdate(brain)
+    local actor = brain._Objactor
+    local aiParams = actor.AiParams    
+    
+    local x,y,z = brain._enemyLastSeenPoint.X, brain._enemyLastSeenPoint.Y, brain._enemyLastSeenPoint.Z    
+    
+    if self.state == 1 then
+    
+    	local x,y,z = brain._enemyLastSeenPoint.X,brain._enemyLastSeenPoint.Y,brain._enemyLastSeenPoint.Z
+        actor:RotateToVector(x,y,z)
+        
+        if actor.Animation ~= self._attackAnim or not actor._isAnimating then
+            brain._crawlAttackDelay = aiParams.crawlAttackDelay * FRand(0.8,1.2)
+            self._attackAnim = nil
+            self.state = 0
+        end
+        
+    end
+    
+end
+
+function AiStates.crawlAttack:Evaluate(brain)
+    local actor = brain._Objactor
+    local aiParams = actor.AiParams
+    
+    if brain._crawlAttackDelay then
+        brain._crawlAttackDelay = brain._crawlAttackDelay - 1
+        
+        if brain._crawlAttackDelay <= 0 then
+            brain._crawlAttackDelay = nil
+        end
+        
+        return 0
+    end
+    
+    if self.state == 1 then
+        return 0.7
+    end
+  
+    if brain._seeEnemy then
+        local x,y,z = Player._groundx,Player._groundy,Player._groundz
+        local distToE = Dist3D(x,y,z,actor.Pos.X,actor.Pos.Y,actor.Pos.Z)
+    
+        if distToE < aiParams.crawlAttackRange  then
+            return 0.7
+        end
+    end
+    
+    return 0.0        
+    
+end

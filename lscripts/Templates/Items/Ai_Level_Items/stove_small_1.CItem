@@ -1,0 +1,16 @@
+o.Mesh = "stove_small_1Shape"
+o.Pack = "stove_small_1.dat"
+o.DestroyPack = "stove_small_1.dat"
+o.Health = 24
+o.Scale = 0.3
+o.Pinned = true
+o.Immortal = true
+o.Destroy.ExplosionStrength = 1
+o.Destroy.ExplosionDamage = 0
+o.Destroy.ExplosionRadius = 0
+o.Destroy.AverageDelay = 1
+o.Destroy.AverageVariation = 0
+o.Destroy.Strength = 200
+
+o.Destroy.MinSpeedOnCollision = 13
+o.Destroy.LifetimeAfterExplosion = 3

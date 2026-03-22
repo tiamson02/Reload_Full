@@ -1,0 +1,22 @@
+o.Mesh = "pipe_lc_lvl01_v3_Shape"
+o.Pack = "pipe_lc_lvl01_v3.dat"
+o.Scale = 0.3
+o.Health = 300
+o.Pinned = true
+o.Immortal = true
+o.NotCountable = true
+o.DestroyPack = "pipe_lc_lvl01_v3_broken.dat"
+o.TestDeathZone = true
+
+o.Destroy.NoShock = true
+o.Destroy.ExplosionStrength = 170 --SILA WYBUCHU GEOMETRII
+o.Destroy.ExplosionDamage = 1 --SILA WYBUCHU NA POSTACIE
+o.Destroy.ExplosionRadius = 1 --ODLEGLOSC RAZENIA POSTACI
+o.Destroy.AverageDelay = 1
+o.Destroy.AverageVariation = nil
+o.Destroy.Strength = 140 --ZAKRES WYWALENIA SZCZATEK
+o.Destroy.MinSpeedOnCollision = 13
+o.Destroy.LifetimeAfterExplosion = 3  --SZCZATKI PO WYBUCHU
+o.SoundHitByBulletMiniGunOnly = true
+o.Destroy.Effect = "explo_drewno"
+o.Destroy.EffectScale = 2

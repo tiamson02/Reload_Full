@@ -1,0 +1,10 @@
+o.Mesh = "chain_linked_Shape"
+o.Pack = "chain_linked.dat"
+o.DestroyPack = "chain_linked_broken.dat"
+o.Scale = 0.3
+o.Mass = 50
+o.Health = 30
+o.Pinned = true
+o.Immortal = false
+o.Destroy.Effect = "HaingunHitWall"
+o.Destroy.EffectScale = 0.3

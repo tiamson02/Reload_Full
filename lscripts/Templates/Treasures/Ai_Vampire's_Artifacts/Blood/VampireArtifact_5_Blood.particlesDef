@@ -1,0 +1,12 @@
+--function CActor:BindFX(name,scale,nil,{ox,oy,oz}, {rx, ry, rz)
+o.s_SubClass.bindFX = {
+            {"VampireArtifact_1_flare",1.0,"ROOT", {0, 0, 0}, {0,0,0}}, 
+            {"VampireArtifact_1_trail",1.0,"partikl1", {0, 0, 0}, {0,0,0}}, 
+            {"VampireArtifact_1_trail",1.0,"partikl2", {0, 0, 0}, {0,0,0}},             
+            {"VampireArtifact_1_trail",0.5,"joint3", {0, 0, 0}, {0,0,0}},
+            {"VampireArtifact_1_trail",0.5,"joint2", {0, 0, 0}, {0,0,0}},
+            {"VampireArtifact_1_trail",0.5,"joint4", {0, 0, 0}, {0,0,0}},
+
+            {"Insane_Villager_blooddrop",0.3,"ROOT", {0, 0, 0}, {0,0,0}},
+            {"Ai_Artifact_effect_blood_FX",0.15,"ROOT", {0, 0, 0}, {0,0,0}},
+}

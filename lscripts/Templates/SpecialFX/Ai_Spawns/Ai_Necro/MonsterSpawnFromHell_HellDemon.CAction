@@ -1,0 +1,14 @@
+-- For HellDemon only
+o.Sequence = {
+    {'AI:p,false'},
+    {"L:p._disableHits = true"},
+    {'EnablePO:p,false'},
+    {"Light:px,py,pz,255,128,64, 5,15, 0.8, 0.1,0.1,0.1"},
+    {'Anim:p,"birth1",false,0'},
+    {"PSnd:'weapons/Necro_Weapons/VampShotgun/VampGunFlamer_fireball',10,30"},
+    {'EnableDraw:p,true'},
+    {"Wait:1.3"},
+    {'AI:p,true'},
+    {"L:p._disableHits = nil"},
+    {'EnablePO:p,true'},
+}

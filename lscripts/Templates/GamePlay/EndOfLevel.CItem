@@ -1,0 +1,134 @@
+o.Model = "teleport"
+o.Scale = 1.5
+o.Frozen = false
+o.takeDistance = 3
+o.SoundTake = {"item-quad-take"}
+o.bindLight = "Quad_Light.CLight"
+o.AltEnd = false
+o.Actions = {OnKill   = {}, OnActivate   = {}}
+--============================================================================
+function EndOfLevel:OnCreateEntity()
+	if self.AltEnd then
+		self:BindFX("telepx1",0.1,"e1")
+		self:BindFX("telepx2",0.1,"e2")
+		self:BindFX("telepx3",0.1,"e3")
+		self:BindFX("telepx4",0.1,"e4")
+		self:BindFX("telepx6",0.2,"e5")
+	else
+		self:BindFX("teleport1",0.1,"e1")
+		self:BindFX("teleport1",0.1,"e2")
+		self:BindFX("teleport1",0.1,"e3")
+		self:BindFX("teleport2",0.1,"e4")
+		self:BindFX("teleport2",0.1,"e5")
+	end
+end
+--============================================================================
+function EndOfLevel:OnApply(old)
+    ENTITY.EnableDraw(self._Entity,not self.Frozen,true)
+	if not self.Frozen then
+		if self.bindLight and not self._light then
+			self._light = CloneTemplate(self.bindLight)
+			self._light.Pos:Set(0,0,0)
+			self._light:Apply()    
+			ENTITY.RegisterChild(self._Entity,self._light._Entity,true)
+		end
+	end
+end
+--============================================================================
+function EndOfLevel:OnLaunch(monsterstokill)
+    if monsterstokill then
+        self.MonstersToKill = Game.BodyCountTotal + monsterstokill        
+        return
+    end
+
+    if not self.Frozen then return end -- once
+    
+    self.Frozen = false
+    self:OnApply()    
+    SOUND.Play2D("C1L1_Cathedrals/mnich_0"..math.random(2,4),100,true)
+
+    -- odplanie akcji OnHit  
+    if self.Actions and self.Actions.OnActivate then
+        self:LaunchAction(self.Actions.OnActivate)
+    end
+end
+--============================================================================
+function EndOfLevel:OnUpdate()
+    if self.MonstersToKill then
+        if Game.BodyCountTotal >= self.MonstersToKill then 
+            if not self._LaunchTimer then
+                self._LaunchTimer = 60
+            else
+                self._LaunchTimer = self._LaunchTimer -1
+                if self._LaunchTimer == 0 then
+                    self.MonstersToKill = nil
+                    self:OnLaunch()         
+                end
+            end
+        end        
+    end
+end
+--============================================================================
+function EndOfLevel:OnTake(player)
+    if self.Frozen then return end
+    if not player then return end
+
+    Game:EnableBulletTime(false)
+    Game:EnableDemon(false)
+
+    player._died = true
+    if player:GetCurWeapon() then
+		ENTITY.EnableDraw(player:GetCurWeapon()._Entity,false)
+	end
+    ENTITY.PO_Enable(player._Entity,false)
+    Game.CameraFromPlayer = false
+    
+    GObjects:Add(TempObjName(),CloneTemplate("EndLevel.CProcess"))
+
+    local name = self.SoundTake[math.random(1, table.getn(self.SoundTake))]
+	PlaySound2D("items/"..name)
+    --ENTITY.Release(self._Entity,true)
+end
+--============================================================================
+function EndOfLevel:OnShow()
+	self.Frozen = false
+	self:OnApply()
+end
+--============================================================================
+function EndOfLevel:OnHide()
+	self.Frozen = true
+	self:OnApply()
+end
+--============================================================================
+function EndOfLevel:EditTick(delta)
+    -- edit
+    if Editor.SelObj == self then  
+
+        if INP.Key(Keys.X) == 2 then
+		LookAtEntity(self._Entity)
+        end
+      
+        if INP.Key(Keys.NumPlus) == 2 then        
+            self.Impulse.Strength = self.Impulse.Strength + 400 * delta
+        end
+        if INP.Key(Keys.NumMinus) == 2 then        
+            self.Impulse.Strength = self.Impulse.Strength - 400 * delta
+        end
+        self:Apply(self)
+    else
+        -- picking point 
+        if MOUSE.LB() == 1 then        
+            local sx,sy,sz = R3D.VectorToScreen(self.Pos:Get())
+            if Dist2D(MX,MY,sx,sy) <  15  then
+                Editor.ObjEdited = true                
+                if Editor.SelObj ~= self then Editor:SelectObject(self) end
+            end
+        end    
+    end
+end
+--============================================================================
+function EndOfLevel:EditRender(delta)
+	R3D.RenderBox(self.Pos.X-0.05,self.Pos.Y+0.20,self.Pos.Z-0.05,self.Pos.X+0.05,self.Pos.Y+0.45,self.Pos.Z+0.05,Color:New(217,131,9):Compose())
+	R3D.RenderBox(self.Pos.X-0.10,self.Pos.Y-0.10,self.Pos.Z-0.10,self.Pos.X+0.10,self.Pos.Y+0.10,self.Pos.Z+0.10,Color:New(217,71,9):Compose())
+	R3D.DrawSphere(2,Color:New(217,71,9):Compose(),self.Pos.X,self.Pos.Y,self.Pos.Z)
+end

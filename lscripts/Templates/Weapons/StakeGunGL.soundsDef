@@ -1,0 +1,108 @@
+o.s_SubClass.SoundsDefinitions = 
+{
+    path = "weapons/Stakegun",
+    dist1   = 15,
+    dist2   = 50,
+    disablePitch = true,
+-------------------------------------------------------------------------------------
+-- WeaponRespect
+-----------------------
+    kgr_take_up			= {path = "weapons/Ai_WeaponRespect/kgr", samples = {"kgr_take_up"}},
+
+    kgr_pressure		= {path = "weapons/Ai_WeaponRespect/kgr", samples = {"kgr_pressure"}},
+
+    kgr_reload_faza1		= {path = "weapons/Ai_WeaponRespect/kgr", samples = {"weapon_stake_reload_faza1"}},
+
+    kgr_reload_faza2		= {path = "weapons/Ai_WeaponRespect/kgr", samples = {"weapon_stake_reload_faza2"}},
+
+    kgr_clothes_end		= {path = "weapons/Ai_WeaponRespect/kgr", samples = {"kgr_clothes_end"}},
+
+    rope_Stretch03		= {path = "weapons/Ai_WeaponRespect/kgr", samples = {"rope_Stretch03"}},
+
+    kgr_grstretch_mechanism	= {path = "weapons/Ai_WeaponRespect/kgr", samples = {"kgr_grstretch_mechanism"}},
+
+    kgr_grenade_start		= {path = "weapons/Ai_WeaponRespect/kgr", samples = {"kgr_grenade_start"}},
+
+    kgr_pin_mechanism_open	= {path = "weapons/Ai_WeaponRespect/kgr", samples = {"kgr_pin_mechanism_launcher_open"}},
+
+----------
+    kgr_gl_draw_up		= {path = "weapons/Ai_WeaponRespect/kgr", samples = {"kgr_gl_draw_up"}},
+
+    kgr_gl_feeder		= {path = "weapons/Ai_WeaponRespect/kgr", samples = {"kgr_gl_feeder"}},
+
+    kgr_gl_start_cloth		= {path = "weapons/Ai_WeaponRespect/kgr", samples = {"kgr_gl_start_cloth"}},
+
+    kgr_gl_feeder_colapse	= {path = "weapons/Ai_WeaponRespect/kgr", samples = {"kgr_gl_feeder_colapse"}},
+
+    kgr_gl_gr_down1		= {path = "weapons/Ai_WeaponRespect/kgr", samples = {"kgr_gl_gr_down1"}},
+
+    kgr_gl_gr_down2		= {path = "weapons/Ai_WeaponRespect/kgr", samples = {"kgr_gl_gr_down2"}},
+
+    kgr_gl_gr_down3		= {path = "weapons/Ai_WeaponRespect/kgr", samples = {"kgr_gl_gr_down3"}},
+
+    kgr_gl_deploy		= {path = "weapons/Ai_WeaponRespect/kgr", samples = {"kgr_gl_deploy"}},
+
+----------------------
+
+    weapon_generic_Foley	= {path = "weapons/Ai_WeaponRespect", samples = {"weapon_generic_Foley"}},
+
+    weapon_generic_back		= {path = "weapons/Ai_WeaponRespect", samples = {"weapon_generic_back"}},
+
+    weapon_generic_deploy	= {path = "weapons/Ai_WeaponRespect", samples = {"weapon_generic_deploy"}},
+
+    weapon_generic_start	= {path = "weapons/Ai_WeaponRespect", samples = {"weapon_generic_start"}},
+-------------------------------------------------------------------------------------
+-- Upgrade
+-----------------------
+    Upgr_kgr_gl_fire_1		= {path = "weapons/Stakegun/KGR_Upgrade", samples = {"Upgr_kgr_gl_fire_1"}},
+    Upgr_kgr_gl_fire_2		= {path = "weapons/Stakegun/KGR_Upgrade", samples = {"Upgr_kgr_gl_fire_2"}},
+    Upgr_kgr_gl_fire_3		= {path = "weapons/Stakegun/KGR_Upgrade", samples = {"Upgr_kgr_gl_fire_3"}},
+
+    Upgr_kgr_gl_fire_addon_1	= {path = "weapons/Stakegun/KGR_Upgrade", samples = {"Upgr_kgr_gl_fire_addon_1"}},
+    Upgr_kgr_gl_fire_addon_2	= {path = "weapons/Stakegun/KGR_Upgrade", samples = {"Upgr_kgr_gl_fire_addon_2"}},
+
+    Upgr_kgr_load_slg_gl_1	= {path = "weapons/Stakegun/KGR_Upgrade", samples = {"Upgr_kgr_load_slg_gl_1"}},
+    Upgr_kgr_load_slg_gl_2	= {path = "weapons/Stakegun/KGR_Upgrade", samples = {"Upgr_kgr_load_slg_gl_2"}},
+
+    Upgr_kgr_reload_slg_gl_1	= {path = "weapons/Stakegun/KGR_Upgrade", samples = {"Upgr_kgr_reload_slg_gl_1"}},
+    Upgr_kgr_reload_slg_gl_2	= {path = "weapons/Stakegun/KGR_Upgrade", samples = {"Upgr_kgr_reload_slg_gl_2"}},
+
+    KGR_unload_gl		= {path = "weapons/Stakegun/KGR_Upgrade", samples = {"KGR_unload_gl"}},
+----------------------------------------------------
+-- Fire
+--------------
+    stake_shot = {samples = {"weapon_stake_shoot1", "weapon_stake_shoot2"}},
+
+    stake_reload = {samples = {"weapon_stake_reload"}},
+-----------------------
+-- Alt Fire
+----------------
+    grenade_shot = {path = "weapons/grenadelauncher", samples = {"weapon_grenade_fire"}},
+    grenade_reload = {path = "weapons/grenadelauncher", samples = {"weapon_grenade_reload"}},
+--------------------------------------
+-- Combo
+-------------
+    combo_shot = 
+    {
+        samples = {"stake-fire-combo"},
+    },
+-------------------------------------------
+-- Others
+-------------------
+    out_of_ammo = 
+    {
+        path = "weapons/assault-rifle",
+        samples = {"weapon_rifle_empty"},
+    },
+
+    low_ammo = 
+    {
+    path = "weapons/Ai_LowAmmo",
+        samples = {"dryfire_1"}
+    },
+
+    stake_shot_mp = 
+    {
+        samples = {"weapon_stake-shoot_mp"},
+    }
+}

@@ -1,0 +1,4 @@
+o.s_SubClass.LightDefinitions = {
+	-- "template, "joint", {x,y,z}, r,g,b, range, intensity
+	{"MechCrystal.CLight", nil, {0, 2, 1}, nil, nil, nil, 1.5, 2},	
+}

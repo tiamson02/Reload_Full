@@ -1,0 +1,7 @@
+o.BaseObj = "Demon01.CActor"
+o.Health = 1100
+o.disableFreeze = true
+
+o.s_SubClass.xchgTextures = {
+		{"Demon01", "DemonStatue"},
+	}

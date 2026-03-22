@@ -1,0 +1,234 @@
+o.Model = "crossbow"
+o.Scale = 0.55
+o.Pos = Vector:New(0.25, -0.2, -0.65)
+o.Ang = Vector:New(-0.19, 3.1, 0)
+o.WidescreenPos = Vector:New(0.3, -0.2, -0.75)
+o.WidescreenAng = Vector:New(-0.19, 3.1, 0)
+o.ShotCamMove = 0.025
+o.ShotCamRotate = 0.025
+o.SecondaryIdle = true
+o.BoneDelay = "root"
+o.DelaySetX = "Z"
+o.DelayXInvert = -1
+o.DelaySetY = "X"
+o.DelayStrenght = 500
+o.upAngleWhenShot = 0.15
+o.backTimeAfterShot = 0.4
+o.maxHorizontalDisplace = 0.2
+o.UpTimeAfterShot = 0.1
+o.s_SubClass = {
+  FireTimeout = 25,
+  AltFireTimeout = 30,
+  ArrowDamage = 75,
+  ArrowSpeed = 190,
+  ArrowEnemyThrowBack = 0,
+  ArrowEnemyThrowUp = 0,
+  HeadsDamage = 70,
+  HeadsSpeed = 30,
+  HeadsExplosionStrength = 2000,
+  HeadsExplosionRange = 5,
+  ComboCatchDistance = 0.7,
+  ComboExplosionDamage = 200,
+  ComboExplosionRange = 7,
+  ComboExplosionStrength = 4000,
+  SawGunExplosionDamage = 50,
+  SawGunExplosionStrength = 500,
+  SawGunExplosionRange = 3,
+  Animations = {
+    idle = {1, 0.3},
+    walk = {1, 0.3},
+    idle1 = {
+      1,
+      0.2,
+      {
+        {
+          0.2,
+          "Snd2D",
+          "weapon_generic_Foley"
+        },
+        {
+          2.2,
+          "Snd2D",
+          "crossbow_cloth_holster"
+        },
+        {
+          4.1,
+          "Snd2D",
+          "weapon_generic_start"
+        },
+        {
+          5.3,
+          "Snd2D",
+          "weapon_generic_back"
+        },
+        {
+          6.7,
+          "Snd2D",
+          "weapon_generic_rotate"
+        }
+      }
+    },
+    arrowshot = {
+      1.2,
+      0.1,
+      {
+        {
+          0.3,
+          "Snd2D",
+          "Crossbow_reload"
+        }
+      }
+    },
+    headshot = {1, 0.1},
+    reload = {
+      0.9,
+      0.1,
+      {
+        {
+          0.1,
+          "Snd2D",
+          "Crossbow_reload"
+        }
+      }
+    },
+    changefiremode = {
+      1,
+      0.1,
+      {
+        {
+          0.2,
+          "Snd2D",
+          "crossbow_open_rama_L"
+        },
+        {
+          0.4,
+          "Snd2D",
+          "Crossbow_reload"
+        },
+        {
+          0.6,
+          "Snd2D",
+          "crossbow_open_rama_R"
+        }
+      }
+    },
+    respect = {
+      0.9,
+      0.1,
+      {
+        {
+          0.2,
+          "Snd2D",
+          "crossbow_cloth_holster"
+        },
+        {
+          1.2,
+          "Snd2D",
+          "crossbow_Deploy_3"
+        },
+        {
+          2.9,
+          "Snd2D",
+          "crossbow_idle_clothes"
+        },
+        {
+          3.9,
+          "Snd2D",
+          "crossbow_bowstring"
+        },
+        {
+          4.4,
+          "Snd2D",
+          "crossbow_open_rama_L"
+        },
+        {
+          5,
+          "Snd2D",
+          "crossbow_open_rama_R"
+        },
+        {
+          6,
+          "Snd2D",
+          "crossbow_readeHeads"
+        },
+        {
+          7.4,
+          "Snd2D",
+          "Crossbow_reload"
+        },
+        {
+          8.5,
+          "Snd2D",
+          "crossbow_Stretch1"
+        },
+        {
+          10,
+          "Snd2D",
+          "crossbow_Stretch2"
+        }
+      }
+    },
+    respectUpgrade = {
+      0.9,
+      0.2,
+      {
+        {
+          0,
+          "Snd2D",
+          "weapon_generic_Foley"
+        },
+        {
+          1.3,
+          "Snd2D",
+          "Crossbow_reload"
+        },
+        {
+          1.8,
+          "Snd2D",
+          "crossbow_open_rama_R"
+        },
+        {
+          1.9,
+          "Snd2D",
+          "crossbow_rama_click_add"
+        },
+        {
+          2.25,
+          "Snd2D",
+          "crossbow_saw_install"
+        },
+        {2.3, "DrawArrows"},
+        {
+          4,
+          "Snd2D",
+          "crossbow_open_rama_R"
+        },
+        {
+          4.1,
+          "Snd2D",
+          "crossbow_quiver_spin"
+        },
+        {
+          4.3,
+          "Snd2D",
+          "crossbow_readeHeads"
+        },
+        {
+          5.3,
+          "Snd2D",
+          "crossbow_idle_clothes"
+        },
+        {
+          6,
+          "Snd2D",
+          "crossbow_Stretch1"
+        },
+        {
+          6.9,
+          "Snd2D",
+          "crossbow_cloth_holster"
+        }
+      }
+    }
+  }
+}

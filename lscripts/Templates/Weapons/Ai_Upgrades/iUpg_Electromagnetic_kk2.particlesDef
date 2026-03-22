@@ -1,0 +1,3 @@
+	o.s_SubClass.bindFX =	{
+            {"Ai_Electromagnetic_KK2_FX",0.11,nil, {0, 0, 0}, {0,0,0}},
+			}

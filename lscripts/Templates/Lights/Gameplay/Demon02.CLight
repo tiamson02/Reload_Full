@@ -1,0 +1,15 @@
+o.Color = Color:New( 254,77,1,0)
+o.Range = 14
+o.Type = 2
+o.IsDynamic = true
+o.Intensity = 2
+o.StartFalloff = 12
+
+function o:OnUpdate()
+    local rnd = 0.95 + math.sin(FRand(0.5,1.0))
+    local i = self.Intensity
+    LIGHT.SetIntensity(self._Entity, i * rnd)
+    local f = self.StartFalloff --* rnd
+    local radius = self.Range --* rnd
+    LIGHT.SetFalloff(self._Entity,f,radius)
+end

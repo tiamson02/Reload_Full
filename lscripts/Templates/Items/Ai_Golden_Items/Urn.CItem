@@ -1,0 +1,22 @@
+o.Mesh = "sm_en_cat_urn_01_01shape"
+o.Pack = "urn.dat"
+o.DestroyPack = "urn_broken.dat"
+o.Scale = 0.175
+Urn.Mass = 60
+Urn.Health = 5
+
+Urn.Destroy.ExplosionStrength = 0
+Urn.Destroy.AverageDelay = 1
+Urn.Destroy.AverageVariation = 0
+Urn.Destroy.Strength = 5
+o.Destroy.Effect = "Ai_stone_dust_item_FX"
+o.Destroy.EffectScale = 0.5
+o.Destroy.Treasures = 
+{
+    Coins  = {3, 'g'},
+}
+Urn.Destroy.MinSpeedOnCollision = 12
+o.Destroy.ExplosionDamage = 0
+o.Destroy.ExplosionRadius = 0
+
+o.SoundHitByBulletMiniGunOnly = true

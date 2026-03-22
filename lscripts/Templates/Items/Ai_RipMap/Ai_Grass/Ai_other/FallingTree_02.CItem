@@ -1,0 +1,9 @@
+o.Mesh = "atest_2sided_all"
+o.Pack = "Ai_FallingTree_02.DAT"
+o.Scale = 0.2
+o.Pinned = true
+o.OnInitTemplate = CItem.StdOnInitTemplate
+
+function o:OnCreateEntity()
+	self:PO_Create(BodyTypes.FromMeshNonConvex,nil, ECollisionGroups.Fixed)
+end

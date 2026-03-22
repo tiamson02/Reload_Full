@@ -1,0 +1,59 @@
+--============================================================================
+function Explosion:EditRender(delta)
+    R3D.DrawSphere(self.Explosion.Range,Color:New(155,200,234):Compose(),self.Pos.X,self.Pos.Y,self.Pos.Z)
+    R3D.RenderBox(self.Pos.X-0.15,self.Pos.Y-0.15,self.Pos.Z-0.15,self.Pos.X+0.15,self.Pos.Y+0.15,self.Pos.Z+0.15,Color:New(255,200,234):Compose())
+end
+--============================================================================
+function Explosion:EditTick(delta)
+    if Editor.SelObj == self then
+--------------------------
+        	if INP.Key(Keys.S) == 1 then
+			GObjects:SaveToCurrentLevel(Editor.SelObj)
+				CONSOLE.AddMessage("Item -- "..Editor.SelObj._Name.." -- Saved on level -- "..Lev._Name)
+				PlaySound2D("misc/Editor/Editor_saveObj")
+		end
+--------------------------
+        if INP.Key(Keys.X) == 1 then
+		Lev:LookAt(Editor.SelObj)
+		PlaySound2D("misc/Editor/Editor_lookatObj")
+        end
+--------------------------
+        	if INP.Key(Keys.G) == 1 then
+			self.Pos = OppositeToCamera()
+			if Editor.SelObj.Apply then Editor.SelObj:Apply() end
+			CONSOLE.AddMessage("Item -- "..Editor.SelObj._Name.." Moving Successful")
+			PlaySound2D("misc/Editor/Editor_moveObj")
+       		 end
+--------------------------
+        if INP.Key(Keys.R) == 1 then
+			local ipath = "../Data/Levels/"..Lev._Name.."/"..self._Class.."/"..Editor.SelObj._Name.."."..self._Class
+				if not Editor.SelObj == isFile(ipath) then 
+					CONSOLE.AddMessage("Item -- "..Editor.SelObj._Name.." -- Not Saved")
+					PlaySound2D("misc/Editor/Editor_ErrorObj")
+				else
+					CONSOLE.AddMessage("Item -- "..Editor.SelObj._Name.." -- Successful Reset")
+					GObjects:ResetObject(Editor.SelObj)
+					PlaySound2D("misc/Editor/Editor_resetObj")
+				end
+        end
+--------------------------
+
+        if INP.Key(Keys.NumPlus) == 2 then        
+            self.Explosion.Range = self.Explosion.Range + 2 * delta
+        end
+        if INP.Key(Keys.NumMinus) == 2 then        
+            self.Explosion.Range = self.Explosion.Range - 2 * delta
+            if self.Explosion.Range < 0.01 then self.Explosion.Range = 0.01 end 
+        end
+    else
+        -- picking point 
+        if MOUSE.LB() == 1 then        
+            local sx,sy,sz = R3D.VectorToScreen(self.Pos:Get())
+            if Dist2D(MX,MY,sx,sy) <  15  then
+                Editor.ObjEdited = true                
+                if Editor.SelObj ~= self then Editor:SelectObject(self) end
+            end
+        end    
+    end
+end
+--============================================================================

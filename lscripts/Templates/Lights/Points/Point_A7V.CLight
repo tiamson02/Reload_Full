@@ -1,0 +1,3 @@
+Point_A7V["Color"] = Color:New(225,160,100,0)
+Point_A7V["Range"] = 5
+Point_A7V["Type"] = 2

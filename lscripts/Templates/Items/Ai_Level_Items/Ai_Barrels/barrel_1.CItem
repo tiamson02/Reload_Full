@@ -1,0 +1,36 @@
+o.Mesh = "barrel_1Shape"
+o.Pack = "barrel_1.dat"
+o.DestroyPack = "barrel_1_broken.dat"
+o.Health = 31 				--WYTRZYMALOSC NA STRZAL
+o.Scale = 0.3 				--WIELKOSC
+o.TestDeathZone = true
+o.Pinned = false
+
+o.Destroy.ExplosionStrength = 3120 	--SILA WYBUCHU GEOMETRII
+o.Destroy.ExplosionDamage = 200		--SILA WYBUCHU NA POSTACIE
+o.Destroy.ExplosionRadius = 6 		--ODLEGLOSC RAZENIA POSTACI
+o.Destroy.AverageDelay = 35
+o.Destroy.AverageVariation = 15
+o.Destroy.Strength = 50 		--ZAKRES WYWALENIA SZCZATEK
+o.Destroy.MinSpeedOnCollision = 13
+o.Destroy.Effect = "explo_beczka"
+o.Destroy.EffectScale = 0.5
+o.Destroy.LifetimeAfterExplosion = 20  	--SZCZATKI PO WYBUCHU
+o.Destroy.DelayFx = "barell_fire"
+o.Destroy.DelayFxScale = 1
+o.Destroy.DisableBloom = false
+
+-- template, fadeIn, stay, fadeOut, {shiftX, shiftY, shiftZ}, r,g,b, range, intens
+o.Destroy.Light =  {"ExplosionMediumLight", 0.1, 0.1, 0.8, {0, 4, 0}, nil, nil, nil, 8, 1 }
+
+o.SoundHitByBulletMiniGunOnly = true
+
+--o.OnCollisionDamage = 50     -- Damage given to enemy after collision with moving item
+--o.OnCollisionMinVelToDmg = 3    -- Minimum speed of item that gives a damage to enemy after collision
+
+o.CollisionDetect = {
+	MinTime = 0.1,
+	MinStren = 3.0,
+
+}
+

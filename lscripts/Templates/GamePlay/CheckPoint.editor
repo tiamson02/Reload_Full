@@ -1,0 +1,61 @@
+--============================================================================
+function CheckPoint:EditRender(delta)
+
+	R3D.RenderBox(self.Pos.X-0.15,self.Pos.Y-0.15,self.Pos.Z-0.15,self.Pos.X+0.15,self.Pos.Y+0.15,self.Pos.Z+0.15,R3D.RGB(255,255,255))
+end
+--============================================================================
+function CheckPoint:EditTick(delta)
+    -- edit
+    if Editor.SelObj == self then
+--------------------------
+        	if INP.Key(Keys.S) == 1 then
+			GObjects:SaveToCurrentLevel(Editor.SelObj)
+				CONSOLE.AddMessage("Item -- "..Editor.SelObj._Name.." -- Saved on level -- "..Lev._Name)
+				PlaySound2D("misc/Editor/Editor_saveObj")
+		end
+--------------------------
+        if INP.Key(Keys.X) == 1 then
+		LookAtEntity(self._Entity)
+		PlaySound2D("misc/Editor/Editor_lookatObj")
+        end
+--------------------------
+        	if INP.Key(Keys.G) == 1 then
+			self.Pos = OppositeToCamera()
+			if Editor.SelObj.Apply then Editor.SelObj:Apply() end
+			CONSOLE.AddMessage("Item -- "..Editor.SelObj._Name.." Moving Successful")
+			PlaySound2D("misc/Editor/Editor_moveObj")
+       		 end
+--------------------------
+        if INP.Key(Keys.R) == 1 then
+			local ipath = "../Data/Levels/"..Lev._Name.."/"..self._Class.."/"..Editor.SelObj._Name.."."..self._Class
+				if not Editor.SelObj == isFile(ipath) then 
+					CONSOLE.AddMessage("CheckPoint -- "..Editor.SelObj._Name.." -- Not Saved")
+					PlaySound2D("misc/Editor/Editor_ErrorObj")
+				else
+					CONSOLE.AddMessage("CheckPoint -- "..Editor.SelObj._Name.." -- Successful Reset")
+					GObjects:ResetObject(Editor.SelObj)
+					PlaySound2D("misc/Editor/Editor_resetObj")
+				end
+        end
+--------------------------
+
+        if INP.Key(Keys.NumPlus) == 2 then        
+            self.Impulse.Strength = self.Impulse.Strength + 400 * delta
+        end
+        if INP.Key(Keys.NumMinus) == 2 then        
+            self.Impulse.Strength = self.Impulse.Strength - 400 * delta
+        end
+        self:Apply(self)
+    else
+        -- picking point 
+        if MOUSE.LB() == 1 then        
+            local sx,sy,sz = R3D.VectorToScreen(self.Pos:Get())
+            if Dist2D(MX,MY,sx,sy) <  15  then
+                Editor.ObjEdited = true                
+                if Editor.SelObj ~= self then Editor:SelectObject(self) end
+            end
+        end    
+    end
+
+end
+--============================================================================

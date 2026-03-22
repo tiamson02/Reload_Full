@@ -1,0 +1,20 @@
+o.Mesh = "stickEShapeHD"
+o.Pack = "stick.dat"
+o.Scale = 0.015
+
+o.Timeout = 1 * 30
+o.Restitution = 1
+o.Mass = 0.001
+
+o.NotCountable = true
+
+o.TestDeathZone = true
+o.SoundInWater = "impacts/bulletbig-water"
+o.SmallWaterSplash = true
+
+o.TimeToLive = 6 * 30
+
+o.ElectoDamage = 70
+o.ElectoDamageDistance = 7
+
+o._ExplodeTimer = 2

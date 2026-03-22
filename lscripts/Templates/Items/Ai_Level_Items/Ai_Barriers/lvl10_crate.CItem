@@ -1,0 +1,20 @@
+o.Mesh = "doors_11_Shape"
+o.Pack = "doors_11.dat"
+o.DestroyPack = "doors_11_broken.dat"
+o.Health = 1 						--WYTRZYMALOSC NA STRZAL
+o.Scale = 0.3 						--WIELKOSC
+o.Pinned = true
+o.Immortal = true
+
+o.Destroy.ExplosionStrength = 7000 			--SILA WYBUCHU GEOMETRII
+o.Destroy.ExplosionDamage = 1 				--SILA WYBUCHU NA POSTACIE
+o.Destroy.ExplosionRadius = 1 			--ODLEGLOSC RAZENIA POSTACI
+o.Destroy.AverageDelay = 1
+o.Destroy.AverageVariation = nil
+o.Destroy.Strength = 7000 				--ZAKRES WYWALENIA SZCZATEK
+o.Destroy.MinSpeedOnCollision = 30
+o.Destroy.LifetimeAfterExplosion = 3  			--SZCZATKI PO WYBUCHU
+o.Destroy.PartsNoncollidableWithSelf = false
+o.Destroy.NonConvex = true  				-- niewypukly destroy pack
+o.SoundHitByBulletMiniGunOnly = true
+

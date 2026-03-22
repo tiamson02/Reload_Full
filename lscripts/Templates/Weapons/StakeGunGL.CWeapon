@@ -1,0 +1,386 @@
+o.Model = "KGR"
+o.Scale = 0.3
+o.Pos = Vector:New(0.36, -0.75, -1.1)
+o.Ang = Vector:New(0, -1.57, -0.08)
+o.WidescreenPos = Vector:New(0.35, -0.75, -1.25)
+o.WidescreenAng = Vector:New(0, -1.57, -0.08)
+o._ShotNr = 0
+o.ShotCamMove = 0.025
+o.ShotCamRotate = 0.025
+o.SecondaryIdle = true
+o.randomIdleNum = 2
+o.BoneDelay = "joint31"
+o.upAngleWhenShot = 0.15
+o.backTimeAfterShot = 0.3
+o.maxHorizontalDisplace = 0.1
+o.UpTimeAfterShot = 0.15
+o.s_SubClass = {
+  FireTimeout = 45,
+  AltFireTimeout = 18,
+  UpgrFireTimeout = 45,
+  StakeSpeed = 70,
+  BurnStakeAfterTime = 0.35,
+  StakeDamage = 130,
+  BurningStakeDamage = 180,
+  Ammolimit = 2,
+  GrenadeDamage = 120,
+  GrenadeVelocityUp = 6,
+  GrenadeVelocityForward = 19,
+  GrenadeExplosionStrength = 3200,
+  GrenadeExplosionRange = 6,
+  GrenadeWMGasAmount = 25,
+  GrenadeWMGasDamage = 2,
+  GrenadeWMGasRange = 1,
+  GrenadeWMGasLifeTime = 5,
+  ComboCatchDistance = 0.7,
+  ComboExplosionDamage = 200,
+  ComboExplosionRange = 7,
+  ComboExplosionStrength = 4000,
+  EnemyThrowBack = 3500,
+  EnemyThrowUp = 0,
+  Animations = {
+    idle = {1, 0.3},
+    idle1 = {
+      0.85,
+      0.2,
+      {
+        {
+          0.1,
+          "Snd2D",
+          "weapon_generic_Foley"
+        },
+        {
+          3.7,
+          "Snd2D",
+          "weapon_generic_start"
+        },
+        {
+          5.7,
+          "Snd2D",
+          "weapon_generic_back"
+        }
+      }
+    },
+    idle2 = {
+      0.85,
+      0.15,
+      {
+        {
+          0.1,
+          "Snd2D",
+          "weapon_generic_Foley"
+        },
+        {
+          4.35,
+          "Snd2D",
+          "weapon_generic_deploy"
+        },
+        {
+          7.5,
+          "Snd2D",
+          "weapon_generic_back"
+        }
+      }
+    },
+    walk = {1, 0.3},
+    grshot = {1.5, 0},
+    glshot = {1.1, 0},
+    load_slg_gr_1 = {
+      1.15,
+      0.2,
+      {
+        {
+          0.2,
+          "Snd2D",
+          "Upgr_kgr_load_slg_gl_1"
+        },
+        {
+          0.5,
+          "Snd2D",
+          "Upgr_kgr_load_slg_gl_2"
+        }
+      }
+    },
+    load_slg_gr_2 = {
+      1.15,
+      0.2,
+      {
+        {
+          0.2,
+          "Snd2D",
+          "Upgr_kgr_load_slg_gl_1"
+        },
+        {
+          0.5,
+          "Snd2D",
+          "Upgr_kgr_load_slg_gl_2"
+        }
+      }
+    },
+    reload_slg_gr_1 = {
+      1.15,
+      0.2,
+      {
+        {
+          0,
+          "Snd2D",
+          "Upgr_kgr_reload_slg_gl_1"
+        },
+        {
+          0.1,
+          "DropGLShell"
+        },
+        {
+          0.15,
+          "Snd2D",
+          "Upgr_kgr_reload_slg_gl_2"
+        }
+      }
+    },
+    reload_slg_gr_2 = {
+      1.15,
+      0.2,
+      {
+        {
+          0,
+          "Snd2D",
+          "Upgr_kgr_reload_slg_gl_1"
+        },
+        {
+          0.1,
+          "DropGLShell"
+        },
+        {
+          0.15,
+          "Snd2D",
+          "Upgr_kgr_reload_slg_gl_2"
+        }
+      }
+    },
+    reload_slg_gr_3 = {
+      1.15,
+      0.2,
+      {
+        {
+          0,
+          "Snd2D",
+          "Upgr_kgr_reload_slg_gl_1"
+        },
+        {
+          0.1,
+          "DropGLShell"
+        },
+        {
+          0.15,
+          "Snd2D",
+          "Upgr_kgr_reload_slg_gl_2"
+        }
+      }
+    },
+    unload_slg_gr_1 = {
+      1,
+      0.1,
+      {
+        {
+          0,
+          "Snd2D",
+          "KGR_unload_gl"
+        }
+      }
+    },
+    unload_slg_gr_2 = {
+      1,
+      0.1,
+      {
+        {
+          0,
+          "Snd2D",
+          "KGR_unload_gl"
+        }
+      }
+    },
+    pinshot_1 = {
+      1,
+      0,
+      {
+        {
+          0.4,
+          "Snd2D",
+          "stake_reload"
+        }
+      }
+    },
+    pinshot_2 = {
+      1,
+      0,
+      {
+        {
+          0.4,
+          "Snd2D",
+          "stake_reload"
+        }
+      }
+    },
+    pinshot_3 = {
+      1.05,
+      0,
+      {
+        {
+          0.4,
+          "Snd2D",
+          "stake_reload"
+        }
+      }
+    },
+    pinshot_4 = {
+      1.05,
+      0,
+      {
+        {
+          0.4,
+          "Snd2D",
+          "stake_reload"
+        }
+      }
+    },
+    pinshot_5 = {
+      1.05,
+      0,
+      {
+        {
+          0.4,
+          "Snd2D",
+          "stake_reload"
+        }
+      }
+    },
+    ReloadStake = {
+      1.05,
+      0.1,
+      {
+        {
+          0,
+          "Snd2D",
+          "stake_reload"
+        }
+      }
+    },
+    shot_endstakes = {
+      0.9,
+      0.1,
+      {
+        {
+          0.7,
+          "Snd2D",
+          "kgr_pin_mechanism_open"
+        }
+      }
+    },
+    respect = {
+      1,
+      0.1,
+      {
+        {
+          0.1,
+          "Snd2D",
+          "kgr_take_up"
+        },
+        {
+          0.2,
+          "Snd2D",
+          "kgr_grstretch_mechanism"
+        },
+        {
+          0.9,
+          "Snd2D",
+          "kgr_grenade_start"
+        },
+        {
+          1.3,
+          "Snd2D",
+          "rope_Stretch03"
+        },
+        {
+          1.7,
+          "Snd2D",
+          "kgr_pin_mechanism_open"
+        },
+        {
+          2.3,
+          "Snd2D",
+          "kgr_reload_faza1"
+        },
+        {
+          3.1,
+          "Snd2D",
+          "kgr_reload_faza2"
+        },
+        {
+          5,
+          "Snd2D",
+          "kgr_clothes_end"
+        },
+        {
+          5.8,
+          "Snd2D",
+          "kgr_take_up"
+        }
+      }
+    },
+    respectUpgrade = {
+      1,
+      0.1,
+      {
+        {
+          0.1,
+          "Snd2D",
+          "kgr_gl_start_cloth"
+        },
+        {
+          1,
+          "Snd2D",
+          "kgr_gl_draw_up"
+        },
+        {
+          3.1,
+          "Snd2D",
+          "kgr_gl_feeder"
+        },
+        {
+          3.6,
+          "Snd2D",
+          "kgr_gl_feeder_colapse"
+        },
+        {
+          4.1,
+          "Snd2D",
+          "kgr_gl_gr_down3"
+        },
+        {
+          4.4,
+          "Snd2D",
+          "kgr_gl_gr_down2"
+        },
+        {
+          5,
+          "Snd2D",
+          "kgr_gl_gr_down1"
+        },
+        {
+          6.75,
+          "Snd2D",
+          "Upgr_kgr_reload_slg_gl_1"
+        },
+        {
+          7,
+          "DropGLShell"
+        },
+        {
+          8,
+          "Snd2D",
+          "kgr_gl_deploy"
+        }
+      }
+    }
+  }
+}

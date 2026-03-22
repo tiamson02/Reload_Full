@@ -1,0 +1,17 @@
+o.Color = Color:New(252,172,87,0)
+o.Range = 6
+o.Type = 2
+o.IsDynamic = true
+
+o.RandMin = 0.85
+o.RandMax = 1.1
+o.UpdateSpeed = 0.7
+
+function o:OnUpdate()
+
+	if math.random(100) < self.UpdateSpeed*100 then
+		local rnd = math.sin(FRand(self.RandMin, self.RandMax ))
+		LIGHT.SetIntensity(self._Entity, self.Intensity * rnd)
+	end
+
+end

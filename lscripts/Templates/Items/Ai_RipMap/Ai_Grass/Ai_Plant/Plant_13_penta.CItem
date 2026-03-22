@@ -1,0 +1,23 @@
+o.Mesh = "plane_trans_2sided_13"
+o.Pack = "Ai_foliage.dat"
+o.Scale = 0.15
+o.Pinned = true
+o.Immortal = true
+o.OnInitTemplate = CItem.StdOnInitTemplate
+
+o.Xangler = 0
+o.IsRotate = true
+o.RotateSpeed = 0.5
+
+--===============================================================================
+function o:OnCreateEntity()
+	self._angler = 0
+end
+--============================================================================
+function o:Tick(delta)
+	if self.IsRotate then
+		self._angler = self._angler + delta * self.RotateSpeed
+		local q = Quaternion:New_FromEuler(0,self.Xangler,self._angler)
+		ENTITY.SetRotationQ(self._Entity, q.W, q.X, q.Y, q.Z)
+	end
+end

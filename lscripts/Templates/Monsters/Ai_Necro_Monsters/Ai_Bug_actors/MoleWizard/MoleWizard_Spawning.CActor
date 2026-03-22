@@ -1,0 +1,14 @@
+o.BaseObj = "MoleWizard.CActor"
+o.Immortal = true
+o.spawnEnemiesCount = 5
+o.spawnGroupsCount = 10
+o.spawnTemplate="Vampire.CActor"
+o.spawnIntervalTime = 10
+
+o.AiParams.alwaysSee = true
+o.AiParams.aiGoals = {"MoleIdle","MoleFireballAttack","MoleSpawnAttack","hear"}--,"attack","hear","hunt"}
+
+o.s_SubClass.bindFX = 
+{   
+    { "Molewizard_shield",2,'SpineA',0, 0, 0,true,0,00,90}
+}

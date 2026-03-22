@@ -1,0 +1,5 @@
+o.Mesh = "foot_bridge_Shape"
+o.Pack = "foot_bridge.dat"
+o.Scale = 0.3
+o.Mass = 10000
+o.Pinned = true

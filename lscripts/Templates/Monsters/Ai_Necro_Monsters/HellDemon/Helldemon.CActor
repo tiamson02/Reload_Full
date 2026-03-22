@@ -1,0 +1,543 @@
+o.Model = "Helldemon"
+o.Scale = 0.6
+o.Health = 250
+o.CreatePO = true
+o.WalkSpeed = 1.2
+o.RunSpeed = 1.2
+o.RotateSpeed = 15
+o.enableGibWhenHPBelow = -80
+o.BindShotLightToJoint = true
+o.DamageToPlayHit = 66
+o.MeleeAlwaysHit = true
+o.Animation = "idle"
+o.CrawlSpeed = 2
+o._dontPinStake = true
+o.throwHeart = false
+-------
+o.NoReincarnation = true
+-------
+
+o.s_Physics = {
+    BodyType = BodyTypes.Sphere,
+    Mass     = 120,
+}
+
+o.CanBeWired = true
+
+o.s_SubClass = {
+    AfterPossesion = "Helldemon",
+    DyingAfterPossesion = 60 ,
+    rotateHead = 3.1415 * 0.1,			-- zakres
+    rotateHeadBone = "leb",
+    rotateHeadMaxSpeed = 0.2,
+    SoundDir = "Helldemon",
+ 
+    Drops =
+    {        
+        {
+            item             = "Orb_Mana",
+            fromJoint        =  "brzuch",
+            chanse           = 70,
+			number = {1, 2},
+        },  
+        
+        {
+            item             = "Orb_Health",
+            fromJoint        =  "brzuch",
+            chanse           = 60,
+			number = {1, 2},
+        },  
+    },
+
+	Animations = {
+		idle    = {0.5, false},
+        
+        getup_from_brzuch = {1.0, MC.ETransX + MC.ETransZ, {},0.4,true},
+        getup_from_plecy = {1.0, MC.ETransX + MC.ETransZ, {},0.4,true},
+        
+        
+
+        rzuca_kamieniem    = {1.0, MC.ETransX + MC.ETransZ, {
+						{1.0,'TakeToThrow'},
+						{2.1,'PlaySound',"rzuca_kamieniem"},
+						{2.6,'ThrowTaken'},
+					}},
+
+        run1 = {1.0, MC.ETransX + MC.ETransZ, {},0.2,true,{
+        {0.0,'PlaySound',"run"},},0.2,true},
+        
+        run2 = {1.0, MC.ETransX + MC.ETransZ, {},0.2,true,{
+        {0.0,'PlaySound',"run"},},0.2,true},
+        
+        run3 = {1.0, MC.ETransX + MC.ETransZ, {},0.2,true,{
+        {0.0,'PlaySound',"run"},},0.2,true},   
+        
+        walk = {1.0, MC.ETransX + MC.ETransZ, {},0.2,true,{
+         {0.0,'PlaySound',"walk"},}},
+        
+        rzuca_kolcem = {1.0,false, {
+                    {1.0,'PlaySound',"rzuca_kolcem"},
+                    {1.0,"TakeToThrow"},
+                    {2.1,"ThrowTaken"},
+            },0.2,true},
+				
+                    
+                    zombieshot = {1.2, MC.ETransX + MC.ETransZ, {
+						{2.13,'WeaponFire',},
+						{2.13,'PlaySound',"shoot"},
+						{0.0,'PlaySound',"shootvoice"},
+					},nil,true},
+                    
+                    attack1 = {1.2, MC.ETransX + MC.ETransZ, {
+                        { 0.0,'BindFX', 'Hellbound_helldemon',0.3,'szczena_end',0,0,0,90,90,90,90}, 
+						{0.4,'damage'},
+						{0.0,'PlaySound',"melee_attack1"},
+						{0.0,'PlaySound',"attack"},
+					},0.2,true},
+                    
+                    attack2 = {1.2, MC.ETransX + MC.ETransZ, {
+                         { 0.0,'BindFX', 'Hellbound_helldemon',0.3,'szczena_end',0,0,0,90,90,90,90},  
+                        			{0.5,'damage'},
+						{0.03,'PlaySound',"melee_attack2"},
+						{0.0,'PlaySound',"attack"},
+					},0.2,true},
+                    
+                    attack3 = {1.2, MC.ETransX + MC.ETransZ, {
+                        { 0.0,'BindFX', 'Hellbound_helldemon',0.3,'szczena_end',0,0,0,90,90,90,90},  
+						{0.8,'damage'},
+                        {1.6,'damage'},
+                        {0.0,'PlaySound',"melee_attack3"},
+						{0.0,'PlaySound',"attack"},
+					},0.2,true},
+                    
+                    attack4 = {1.2, MC.ETransX + MC.ETransZ, {
+                        { 0.0,'BindFX', 'Hellbound_helldemon',0.3,'szczena_end',0,0,0,90,90,90,90}, 
+						{0.8,'damage'},
+                        {1.6,'damage'},
+                        {0.0,'PlaySound',"melee_attack3"},
+						{0.0,'PlaySound',"attack"},
+					},0.2,true},
+
+                    attack5 = {1.2, MC.ETransX + MC.ETransZ, {
+                        { 0.0,'BindFX', 'Hellbound_helldemon',0.3,'szczena_end',0,0,0,90,90,90,90},  
+						{0.8,'damage'},
+                        {1.6,'damage'},
+                        {0.0,'PlaySound',"melee_attack3"},
+						{0.0,'PlaySound',"attack"},
+					},0.2,true},
+
+                    attack6 = {1.2, MC.ETransX + MC.ETransZ, {
+                        { 0.0,'BindFX', 'Hellbound_helldemon',0.3,'szczena_end',0,0,0,90,90,90,90}, 
+						{0.8,'damage'},
+                        {1.6,'damage'},
+                        {0.0,'PlaySound',"melee_attack3"},
+						{0.0,'PlaySound',"attack"},
+					},0.2,true},                    
+                    
+                    
+        -- to jest hit przed smiercia pozniej odpala sie dying_1
+
+
+    
+        charge1 = {1.2, MC.ETransX + MC.ETransZ, {
+                        { 0.0,'BindFX', 'Hellbound_helldemon',0.3,'szczena_end',0,0,0,90,90,90,90},  
+						{1.3,'damage'},
+						{1.5,'damage'},
+                        {0.0,'PlaySound',"zombie_hunger1"},
+						{0.4,'PlaySound',"charge1"},
+					},0.2,true},
+                    
+        charge2 = {1.2, MC.ETransX + MC.ETransZ, {
+						{1.3,'damage'},
+						{1.5,'damage'},
+                        {0.0,'PlaySound',"zombie_hunger1"},
+						{0.4,'PlaySound',"charge1"},
+					},0.2,true},
+                    
+        charge3 = {1.2, MC.ETransX + MC.ETransZ, {
+						{1.3,'damage'},
+						{1.5,'damage'},
+                        {0.0,'PlaySound',"zombie_hunger1"},
+						{0.4,'PlaySound',"charge1"},
+					},0.2,true},
+
+        charge4 = {1.2, MC.ETransX + MC.ETransZ, {
+						{1.3,'damage'},
+						{1.5,'damage'},
+                        {0.0,'PlaySound',"zombie_hunger1"},
+						{0.4,'PlaySound',"charge1"},
+					},0.2,true},                    
+                    
+               zombie_hunger3 = {1.5, MC.ETransX + MC.ETransZ, {
+						{1.3,'damage'},
+                        {0.0,'PlaySound',"zombie_hunger3"},
+						{0.5,'PlaySound',"atakvoice"},
+					},nil,true},
+                                   zombie_hunger4 = {1.8, MC.ETransX + MC.ETransZ, {
+						{1.3,'damage'},
+                        {0.0,'PlaySound',"zombie_hunger4"},
+						{0.5,'PlaySound',"atakvoice"},
+					},nil,true},
+                           
+    
+                 crawl = {1.0, MC.ETransX + MC.ETransZ, {
+            --                {0.5,"PlaySound","step1"}, 
+            --                {0.0,"PlaySound","step2"},
+                    }},
+                    
+                crawl_hit={1.0, MC.ETransX + MC.ETransZ, {},nil,true},
+                
+                crawl_attack = {1.5, MC.ETransX + MC.ETransZ, {
+						{0.4,'damage'},
+						{0.0,'PlaySound',"melee_attack1"},
+						{0.0,'PlaySound',"attack"},
+					},0.2,true},
+                    
+        getup2crawl = {1.0,false, {
+            -- tutaj miejsce dla dzwiekow        
+        },0.2,true},
+                    
+hit_head1 = {1.2, MC.ETransX + MC.ETransZ, {	{0.0,'PlaySoundHit',"hit"},	},0.2,true},
+ hit_head2 = {1.2, MC.ETransX + MC.ETransZ, {	{0.0,'PlaySoundHit',"hit"},	},0.2,true},
+ hit_torso1 = {1.2, MC.ETransX + MC.ETransZ, {	{0.0,'PlaySoundHit',"hit"}, },0.2,true},
+ hit_torso2 = {1.2, MC.ETransX + MC.ETransZ, {	{0.0,'PlaySoundHit',"hit"}, },0.2,true},
+ hit_guts1 = {1.2, MC.ETransX + MC.ETransZ, {	{0.0,'PlaySoundHit',"hit"},	},0.2,true},
+ hit_guts2 = {1.2, MC.ETransX + MC.ETransZ, {	{0.0,'PlaySoundHit',"hit"},	},0.2,true},
+ hit_larm1 = {1.2, MC.ETransX + MC.ETransZ, {	{0.0,'PlaySoundHit',"hit"},	},0.2,true},
+ hit_larm2 = {1.2, MC.ETransX + MC.ETransZ, {	{0.0,'PlaySoundHit',"hit"},	},0.2,true},
+ hit_rarm1 = {1.2, MC.ETransX + MC.ETransZ, {	{0.0,'PlaySoundHit',"hit"},	},0.2,true},
+ hit_rarm2 = {1.2, MC.ETransX + MC.ETransZ, {	{0.0,'PlaySoundHit',"hit"},	},0.2,true},
+ hit_lleg1 = {1.2, MC.ETransX + MC.ETransZ, {	{0.0,'PlaySoundHit',"hit"},	},0.2,true},
+ hit_lleg2 = {1.2, MC.ETransX + MC.ETransZ, {	{0.0,'PlaySoundHit',"hit"},	},0.2,true},
+ hit_rleg1 = {1.2, MC.ETransX + MC.ETransZ, {	{0.0,'PlaySoundHit',"hit"},	},0.2,true},
+ hit_rleg2 = {1.2, MC.ETransX + MC.ETransZ, {	{0.0,'PlaySoundHit',"hit"},	},0.2,true}, 
+        
+       hit1 = {1.0, MC.ETransX + MC.ETransZ, {{0.0,'PlaySoundHit',"hit"},},nil,true},
+       hit2 = {1.0, MC.ETransX + MC.ETransZ, {{0.0,'PlaySoundHit',"hit"},},nil,true},
+       hit3 = {1.0, MC.ETransX + MC.ETransZ, {{0.0,'PlaySoundHit',"hit"},},nil,true},
+
+       birth1 = { 0.666, false, {
+                            {0.01,"Burn"},
+                            {0.5,'PlaySound',"birth"},
+                            {0.55,'PlaySound',"birth_oral"},
+                }},
+				
+	   wallout = { 0.666, false, {
+                            {0.01,"Burn"},
+                            {0.5,'PlaySound',"birth"},
+                }},
+    },
+       
+	RagdollCollisions = {
+		MinStren = 4.2,
+		MinTime = 0.6,
+		Bones = {
+				{"k_szyja", "bodyfalls", true},		-- joint, {sound}, blood
+				{"gun","weaponlost",false},
+			}
+	},
+    notBleedingJoints = {
+		gun = {},
+    },
+--	Falling = {"hit1"},
+	Hits = { "hit_head1","hit_head2", "hit_larm1","hit_larm2", "hit_rarm1"," hit_rarm2","hit_torso1","hit_torso2", "hit_guts1","hit_guts2","hit_lleg1","hit_lleg2","hit_rleg1","hit_rleg2"} ,                    
+
+	ragdollJoint = "root",
+	Ambients = {"idle"},
+	walk = {"walk"},
+    run = {"run1","run2","run3"},
+    crawl = {"crawl",},  
+    CrawlAttacks={"crawl_attack",},
+    CrawlHits={"crawl_hit"},
+    
+	NearAttacks = {"attack1","attack2","attack3","attack4","attack5","attack6"},
+	DeathJoints = {
+    "leb",
+    "szczena",
+    "klata",
+
+    "udoP",
+    "lydkaP",
+    "stopa_endP",
+
+    "udoL",
+    "lydkaL",
+    "stopa_endL",
+    
+    "ogon1",
+    "ogon2",
+    
+    "arm1P",
+    "arm2P",
+
+    "arm1L",
+    "arm2L",
+    "kciuk3L",
+    "palce1L",
+	},
+
+    gibFX = "BodyBlood",
+	GibEmitters = {
+				{"arm1P","FX_gib_blood",-1},
+				{"arm1L","FX_gib_blood",-1},
+				{"klata","FX_gib_blood",-1},
+				{"brzuch","FX_gib_blood",1},
+				{"udoP","FX_gib_blood",1},
+				{"udoL","FX_gib_blood",-1},
+				{"leb","FX_gib_blood",-1},
+    },
+	gibShader = "palskinned_bloody",
+    	
+	GibExplosionStrength = 8000,
+	GibExplosionRange = 1.8,
+	GibExplosionDeltaY = -1.0,
+	
+    RagdollCollisionsGib = {
+        MinStren = 6.0,
+        MinTime = 0.8,
+        Bones = {
+				{"n_l_biodro", "gibSplash", true},
+				{"n_p_biodro", "gibSplash", true},
+				{"r_l_bark", "gibSplash", true},
+				{"r_p_bark", "gibSplash", true},
+				{"r_p_bark_root", "gibSplash", true},
+				{"r_l_bark_root", "gibSplash", true},
+				{"k_szyja", "gibSplash", true},
+				{"gun","weaponlost",false},
+			},
+    },
+    
+    BodyParts = {
+        Head = {"leb"},
+        Torso = {"brzuch"},
+        --Arms = {"arm1P", "arm1L"},
+        --Legs = {"udoP","udoL","lydkaP", "lydkaL"},
+        Cap = {},
+        LeftLeg  = { "lydkaL", "lydka2L","stopaL" },
+        RightLeg = { "lydkaP", "lydka2P","stopaP" },         
+        LeftArm = {"arm1L", "arm2L","dlonL",},
+        RightArm={"arm1P","arm2P","dlonP",},
+    },
+
+        JointHits = { 
+                    leb = { "hit_head1","hit_head2" } ,
+                    arm1L = { "hit_larm1","hit_larm2" } , 
+                    arm2L = { "hit_larm1","hit_larm2" } , 
+                    dlonL = { "hit_larm1","hit_larm2" } , 
+                    arm1P = { "hit_rarm1","hit_rarm2" } , 
+                    arm2PL = { "hit_rarm1","hit_rarm2" } , 
+                    dlonP = { "hit_rarm1","hit_rarm2" } , 
+                    klata = { "hit_torso1","hit_torso2" } , 
+                    brzuch = { "hit_guts1","hit_guts2" } ,  
+                    root = { "hit_guts1","hit_guts2" } ,                      
+                    udoP = { "hit_rleg1","hit_rleg2"},   
+                    lydkaP = { "hit_rleg1","hit_rleg2"},   
+                    lydkaP2 = { "hit_rleg1","hit_rleg2"},                    
+                    stopaP = { "hit_rleg1","hit_rleg2"},                                                           
+                    udoL = { "hit_rleg1","hit_rleg2"},   
+                    lydkaL = { "hit_lleg1","hit_lleg2"},   
+                    lydkaL2 = { "hit_lleg1","hit_lleg2"},                    
+                    stopaL = { "hit_lleg1","hit_lleg2"},                                                            
+    },    
+          
+-------------------------------------
+    	NoDamageToBodyPartsAttacks = {
+        { BodyParts.AllParts , { AttackTypes.FlameThrower, AttackTypes.Fire, AttackTypes.PlasmaFire,
+				AttackTypes.Physics, AttackTypes.Demon, 
+				AttackTypes.Heads, AttackTypes.BulletTimeCombo, } },   
+    },
+-------------------------------------
+
+    GibBodyPartsAI = 
+    {
+        { BodyParts.LeftLeg , 80, nil, false,                       -- body part, health, ai state, ??,
+                                {"HelldemonGibLLeg","lydkaL"},  -- spawn body part
+                                {"gibExplosion2down", 0.35, "lydkaL" },   -- fx
+                                {"severed_left_leg", },             -- mesh to hide
+        },
+        
+        { BodyParts.RightLeg , 80, nil, false, 
+                                {"HelldemonGibRLeg","lydkaP"}, 
+                                {"gibExplosion2down", 0.35, "lydkaP" }, 
+                                {"severed_right_leg", }, 
+        },
+        
+        
+         { BodyParts.LeftArm , 70, nil, false, 
+                                {"HelldemonGibLArm","arm1L"}, 
+                                {"gibExplosion2left", 0.3, "arm1L" }, 
+                                {"severed_left_arm",} 
+        },
+        
+        { BodyParts.RightArm , 70, nil, false, 
+                                {"HelldemonGibRArm","arm1R"}, 
+                                {"gibExplosion2right", 0.3, "arm1R" }, 
+                                {"severed_right_arm",} 
+        },
+    },
+    
+    ---------------- EXPLODOWANIE/ODPADANIE CZESCI CIALA
+
+    DamagedBodyPartsInfo =  {
+        HeadCutMesh = "head_NecroszkopBroken2",
+        HeadCutItem = "chopped_head.CItem",
+        HeadMeshToHide = {"head_helldemon"},        
+     --   HeadExplodedMesh = "severed_torso2",
+        HeadExplodedItem = "Miecho.CItem",
+        
+    },
+ 
+    BurnJoints= {
+    "leb",
+    "szczena",
+    "klata",
+
+    "udoP",
+    "lydkaP",
+    "stopa_endP",
+
+    "udoL",
+    "lydkaL",
+    "stopa_endL",
+    
+    "ogon1",
+    "ogon2",
+    
+    "arm1P",
+    "arm2P",
+
+    
+    "arm1L",
+    "arm2L",
+    "kciuk3L",
+    "palce1L",
+    },
+}
+
+o.DeathTimer = 150
+
+
+o.AiParams = {}
+o.AiParams.DontShoot = false
+o.AiParams.aiGoals = {"idle","attack","runToPlayerVamp","throw","followPlayer"}
+o.AiParams.aiGoalsCrawl = {"crawl","crawlAttack"}
+o.AiParams.viewDistance = 100			-- zasieg widzenia
+o.AiParams.viewAngle = 150				-- kat widzenia
+o.AiParams.viewDistance360 = 100		-- zasieg widzenia z katem widzenia 360 stopni
+    
+o.AiParams.hearing = 1.0				-- zasieg sluchu
+o.AiParams.perception = 1.0				-- szansa uslyszenia halasu
+o.AiParams.walkStep = 7.0
+
+o.AiParams.GuardStill = false			-- true, nie bedzie sie poruszal w trybie guard
+o.AiParams.guardAngle = {0,10}			-- (min, max) kat o jaki sie nie bedzie sie poruszal w "idle"
+o.AiParams.guardAngleRandom = true
+o.AiParams.guardChangePosition = {30,60}-- (min, max) dlugosc pauzy pomiedzy obrotami
+o.AiParams.guardRange = -1				-- max. zasieg patrolu
+o.AiParams.useOnlyWaypointsWhenGuard = false	-- wykorzystuje tylko WayPointy przy chodzeniu w trybie guard
+o.AiParams.stopAfterWalking = 0.5			-- szansa zatrzymania po przejsciu do kolejnego punktu
+o.AiParams.stopAfterWalkingTime = {30,90}	-- (min, max) czas zatrzymania
+
+--o.AiParams.walkArea = ""
+o.AiParams.walkAreaRandom = false
+o.AiParams.WalkAreaWhenAttack = false
+o.AiParams.FinishMovementBeforeAttack = false	-- atakuje dopiero gdy dojdzie do wczesniej zaplanowanego punktu
+
+o.AiParams.changePosAfterFire = 0.84		-- szansa, ze zmieni pozycje po strzale
+o.AiParams.delayBetweenAttacks = 0 -- ataki close
+o.AiParams.delayBetweenFarAttacks = 100 -- ataki far podczas dobiegania
+
+o.AiParams.moveDisplacement = 5.0
+
+o.AiParams.chanceOfEscapeAfterFire = 0.0	-- szansa, ze moster ucieknie po strzale
+o.AiParams.escapeTime = 120			-- typowy czas ucieczki
+
+o.AiParams.updateSpeed = 0.1
+o.AiParams.alwaysSee = false
+o.AiParams.huntPlayer = false
+    
+o.AiParams.soundAmbientDelay = 8
+
+o.AiParams.weapon = {
+		bulletsPerShot = 1,
+		maxDist = 30,
+		minDist = 5.0,
+		spreadAngle = 1.0,
+		damagePerBullet = 15,
+		PO_HitForce = 150,
+		maxYaw = 45,				-- maksymalna odchylka broni lewo/prawo w stos. do kata patrzenia
+		maxPitch = 45,				-- maksymalna odchylka broni gora/dol
+		fireParticle = "shot",	
+		fireParticleSize = 0.2,
+	}
+o.AiParams.weaponBindPos = "dlonL"					-- skad wylatuja pociski (i Particle)
+o.AiParams.weaponBindPosShift = Vector:New(0,0,1)
+
+
+o.minimumTimeBetweenHitAnimation = 0
+o.shadow = 128
+o.AiParams.FarAttacks =nil
+o.burnPFX = "ssburn"
+o.burnPFXSize = 0.15
+
+----------------------- rzuczanie kolcami i kamieniami -------------------------
+-- w finkcji RandomThrowItem losowane jest tak naprawde czy nastapi rzut kamieniem czy kolcem
+
+o.AiParams.ThrowTab=
+{
+    {
+        "Helldemon_kolec.CItem",    -- ThrowableItem
+        "rzuca_kolcem",                   -- throwAnim
+        "dlonL",                                -- throwItemBindTo
+        30.0,                                    -- throwMaxAngleYawDiff
+        45.0,                                    -- throwMaxAnglePitchDiff
+        Vector:New(0.0,0.0,0.0)         -- throwItemBindToOffset
+    },
+    {
+        "Helldemon_throw.CItem","rzuca_kamieniem","dlonP",0.0,0.0,Vector:New(0.0,0.0,-0.3)
+    },
+}
+
+o.AiParams.ThrowableItem="Helldemon_throw.CItem"
+o.AiParams.throwAnim="rzuca_kamieniem"
+o.AiParams.throwAmmo = 99999
+o.AiParams.throwRangeMin = 6
+o.AiParams.throwRangeMax = 40
+o.AiParams.minDelayBetweenThrow = 8
+o.AiParams.escapeAfterThrowTime = 40
+o.AiParams.throwVelocity = 40
+o.AiParams.throwDistMinus = 0.0
+o.AiParams.RotateToPlayerWhenThrowing = true
+o.AiParams.throwItemBindTo = "dlonP"
+o.AiParams.throwMaxAngleYawDiff = 0.0
+o.AiParams.throwMaxAnglePitchDiff = 0.0
+o.AiParams.throwItemBindToOffset = Vector:New(0, 0.0, -0.3)
+
+o.AiParams.hideMesh = nil
+
+-- bliski atak --
+
+o.AiParams.attackRange = 3
+o.AiParams.weaponDamage = 15
+o.AiParams.attackRangeAngle = 55
+
+-- crawl attack
+o.AiParams.crawlAttackRange = 2.0
+o.AiParams.crawlAttackDelay = 7
+
+--
+o.AiParams.findPathSpeed = 0.08      -- domyslnie jest 0.14 (czyli 30 razy na sek. z szansa 0.14 jest wyliczna sciezka do playera)
+
+--------- bieg na gracza i atak -----
+o.AiParams.runToPlayerRun = true
+o.AiParams.runDistance = 4
+o.AiParams.actionDistance = 10
+o.AiParams.collisionAnim = {"charge1","charge2","charge3","charge4"}
+------------------------------------------
+
+------- WSTAWANIE Z RAGDOLLA -------
+o.AiParams.GetUpFromRagdoll = true
+o.AiParams.GetUpAnim_back = {"getup_from_plecy"} -- mozna dawac wiecej animek wtedy sa losowane
+o.AiParams.GetUpAnim_front = {"getup_from_brzuch"}
+-----------------------------------
+o.AiParams.LieToCrawlAnim_back = {"getup2crawl"}

@@ -1,0 +1,31 @@
+o.BaseObj = "CItem"
+o.Pack = "VampZaslona.dat"
+o.Mesh = "kutas"
+
+o.Timeout = 2*30+5
+o.Scale = 0.02
+
+o.Mass = 20
+o.Restitution = 2.4 -- sprezystosc
+o.Friction = 0.2 -- tarcie
+o.LinearDamping = 0.2  -- tlumienie liniowe
+--o.AngularDamping = 0.25
+--o.Softness = 1
+
+o.TimeToLive = 10 * 30
+
+o.ExplosionCamMove = 0.18
+o.ExplosionCamRotate = 0.18
+o.ExplosionCamDistance = 18
+o.TestDeathZone = true
+o.SoundInWater = "impacts/bulletbig-water"
+o.ExplodeOnCollision = false		-- true dla rakiet
+--o.LinearDamping = 0.0
+o.Damage = 0
+o.ExplosionStrength = 0
+o.ExplosionRange    = 0
+o.AlertRange = 0
+
+
+o.DisableVisOptimalization = true
+--o.DestroyLight =  {"ExplosionMediumLight", 0.0, 0.1, 0.4, {0, 4, 0}, 255, 20, 20, 10, 10 }

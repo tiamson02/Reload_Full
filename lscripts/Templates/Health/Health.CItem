@@ -1,0 +1,175 @@
+o.Model = "Energy"
+o.Scale = 0.4
+o.DisabledInVoosh = false
+o.takeDistance = 1.5
+o.RespawnTime = 25
+o.HealthAdd = 25
+o.DisableLights = false
+o.DeleteOnEasyMode = false
+o.DeleteOnHardMode = false
+o.DeleteOnTraumaMode = false
+o.s_SubClass ={}
+--============================================================================
+function Health:OnPrecache()
+	Cache:PrecacheParticleFX("energyhealth1")
+	Cache:PrecacheParticleFX("energyhealth")
+end
+--============================================================================
+function Health:OnCreateEntity()
+    ENTITY.SetSynchroString(self._Entity,"Health.CItem")
+    ENTITY.EnableNetworkSynchronization(self._Entity,true,true)
+    self:Client_OnCreateEntity(self._Entity)
+end
+--============================================================================
+function Health:Client_OnCreateEntity(entity)
+    BindFX(entity,"energyhealth1",0.2,"root")
+    BindFX(entity,"energyhealth",0.2,"e1")
+    BindFX(entity,"energyhealth",0.2,"e2")
+    BindFX(entity,"energyhealth",0.2,"e3")
+    BindFX(entity,"energyhealth",0.2,"e4")
+    BindFX(entity,"energyhealth",0.2,"e5")
+    BindFX(entity,"energyhealth",0.2,"e6")
+
+    -- jezeli jest wziety to musze schowac particle
+    if not ENTITY.IsDrawEnabled(entity) then
+        ENTITY.EnableDraw(entity,false,true)
+    end
+end
+--============================================================================
+function Health:Tick(delta)
+		if self.DeleteOnEasyMode then
+			if Game.Difficulty == 0 or Game.Difficulty == 1 then
+				GObjects:ToKill(self)
+			end
+		end
+
+		if self.DeleteOnHardMode and Game.Difficulty == 2 then
+			    		GObjects:ToKill(self)
+				end
+
+		if self.DeleteOnTraumaMode and Game.Difficulty > 2 then
+			    	GObjects:ToKill(self)
+			end
+end
+--============================================================================
+function Health:EditRender(delta)
+	if Editor.SelObj == self and INP.Key(Keys.Y) == 2 then
+        	if self._bindedLights then
+			for i,v in self._bindedLights do
+				local x,y,z = ENTITY.GetWorldPosition(v._Entity)
+				R3D.DrawSphere( v.Range,v.Color:Compose(),x,y,z )
+
+                		local bs = 0.005
+                		R3D.RenderBox(x-bs,y-bs,z-bs,x+bs,y+bs,z+bs,R3D.RGB(255,255,255),false)
+			end
+		end
+	end
+
+	R3D.RenderBox(self.Pos.X-0.10,self.Pos.Y-0.10,self.Pos.Z-0.10,self.Pos.X+0.10,self.Pos.Y+0.10,self.Pos.Z+0.10,Color:New(240,150,60):Compose())
+end
+--============================================================================
+function Health:EditTick(delta)
+    if Editor.SelObj == self then
+--------------------------
+        	if INP.Key(Keys.G) == 1 then
+    			INP.Reset()
+			self.Pos = OppositeToCamera()
+			if Editor.SelObj.Apply then Editor.SelObj:Apply() end
+			CONSOLE.AddMessage("Item -- "..Editor.SelObj._Name.." Moving Successful")
+			PlaySound2D("misc/Editor/Editor_moveObj")
+       		 end
+--------------------------
+        	if INP.Key(Keys.X) == 1 then
+    			INP.Reset()
+			LookAtEntity(self._Entity)
+			PlaySound2D("misc/Editor/Editor_lookatObj")
+       		 end
+--------------------------
+			if INP.Key(Keys.C) == 1 and INP.Key(Keys.LeftCtrl) == 2 then
+    					INP.Reset() 
+    					Editor.SelObj = Editor:CloneObject(Editor.SelObj,true)
+
+					CONSOLE.AddMessage("Item -- "..self._Name.." Clone in Same Place Successful to "..Editor.SelObj._Name)
+					PlaySound2D("misc/Editor/Editor_CloneObj")
+
+			elseif INP.Key(Keys.C) == 1 then
+    					INP.Reset()
+    					Editor.SelObj = Editor:CloneObject(Editor.SelObj,false)
+
+					CONSOLE.AddMessage("Item -- "..self._Name.." Clone Successful to "..Editor.SelObj._Name)
+					PlaySound2D("misc/Editor/Editor_CloneObj")
+			end
+--------------------------
+        if INP.Key(Keys.R) == 1 then
+    		INP.Reset()
+			local ipath = "../Data/Levels/"..Lev._Name.."/"..self._Class.."/"..Editor.SelObj._Name.."."..self._Class
+				if not Editor.SelObj == isFile(ipath) then 
+					CONSOLE.AddMessage("Item -- "..Editor.SelObj._Name.." -- Not Saved")
+					PlaySound2D("misc/Editor/Editor_ErrorObj")
+				else
+					CONSOLE.AddMessage("Item -- "..Editor.SelObj._Name.." -- Successful Reset")
+					GObjects:ResetObject(Editor.SelObj)
+					PlaySound2D("misc/Editor/Editor_resetObj")
+				end
+        end
+--------------------------
+        	if INP.Key(Keys.S) == 1 then
+    			INP.Reset()
+			GObjects:SaveToCurrentLevel(Editor.SelObj)
+				CONSOLE.AddMessage("Item -- "..Editor.SelObj._Name.." -- Saved on level -- "..Lev._Name)
+				PlaySound2D("misc/Editor/Editor_saveObj")
+		end
+--------------------------
+   end
+
+    -- picking point 
+    if Editor.SelObj ~= self and MOUSE.LB() == 1 then        
+        local sx,sy,sz = R3D.VectorToScreen(self.Pos:Get())
+        if Dist2D(MX,MY,sx,sy) <  15  then
+            Editor.ObjEdited = true
+            Editor:SelectObject(self)
+        end
+    end    
+end
+--============================================================================
+function Health:OnTake(player)
+
+	local profile = Game:GetProfile()
+	if player.Health <= player.HealthWarning then profile.AchievCounter_CriticalHP_RestoredNum = profile.AchievCounter_CriticalHP_RestoredNum + 1 end
+
+    if player.Health < Game.HealthCapacity then
+
+	local multiplay = Game.MultiPlayHPCrit
+	if Game.EnableBerserkMode and multiplay >= 2 and player.Health <= 6 then multiplay = 2 end
+
+        player.Health = player.Health + (self.HealthAdd * multiplay)
+
+        if player.Health > Game.HealthCapacity then player.Health = Game.HealthCapacity end
+        self.TakeFX(player._Entity,player.Health)
+--------------------------------------
+	AddAction({{"Customfade:240,205,130,1,80"}})
+--------------------------------------
+    else
+        return true
+    end
+------------
+	if not self.DisableLights then AddAction({{"TLight:'Health', PX, PY+2, PZ, 0, 0.1, 0.2, false, nil, nil, nil, 4, 1"}}) end
+------------
+end
+--============================================================================
+function Health:TakeFX(pe,health)
+    local player = EntityToObject[pe]    
+    if player then
+        player.Health = health
+        player._healthDecCnt = 0
+        if player == Player then player:PickupFX("gold") end
+    end    
+    Templates["Health.CItem"]:SndEnt("pickup",pe)
+end
+Network:RegisterMethod("Health.TakeFX", NCallOn.ServerAndAllClients, NMode.Reliable, "eu")
+--============================================================================
+function Health:OnInitTemplate()
+    self._Synchronize = self.Synchronize
+    self.Synchronize = nil
+end
+--============================================================================

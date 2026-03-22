@@ -1,0 +1,23 @@
+o.s_SubClass.SoundsDefinitions = {
+	idle = {
+		samples = {"phantom"},
+		dist1 = 16,
+		dist2 = 60,
+	},
+    fly = {
+        samples = {"phantom"},
+        dist1 = 20,
+        dist2 = 60,
+    },
+    awake = {
+        samples = {"phantom_awake"},
+        dist1 = 30,
+        dist2 = 120,
+    },
+    
+	fireball = {
+		samples = {"$/actor/phantom/phantom_fireball"},
+		dist1 = 30,
+		dist2 = 60,
+	},
+    }

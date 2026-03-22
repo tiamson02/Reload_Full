@@ -1,0 +1,14 @@
+o.s_SubClass.SoundsDefinitions = {
+	rat_amb = {
+		samples = {'rat_ambient'},
+		dist1 = 1,
+		dist2 = 3,
+	},
+
+rat_death = {
+		samples = {'rat_death'},
+		dist1 = 1,
+		dist2 = 3,
+	},
+
+}

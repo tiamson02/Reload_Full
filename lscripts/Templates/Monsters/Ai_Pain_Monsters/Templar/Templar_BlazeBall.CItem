@@ -1,0 +1,16 @@
+o.BaseObj = "Templar_FireBall.CItem"
+o.Mesh = "BlazeBall_trans"
+o.Pack = "Ai_BlazeBall.dat"
+o.Scale = 0.2
+--=====================================================================================
+function o:OnCreateEntity()
+    local pfx = AddPFX(self.fx,0.3)
+    ENTITY.RegisterChild(self._Entity,pfx)
+    ENTITY.EnableDraw(self._Entity,true)
+	self:PO_Create(BodyTypes.Simple,0.2,ECollisionGroups.Noncolliding)
+	ENTITY.PO_EnableGravity(self._Entity,true)
+	self.timer = 3
+	self:BindSound("actor/samurai/samurai-fireball",8,40,false)
+
+    self:Client_OnCreateEntity(self._Entity)
+end

@@ -1,0 +1,5 @@
+o.BaseObj = "Banshee.CActor"
+
+o.AiParams.screamFreq = 0.0
+
+o.NeverRun = false

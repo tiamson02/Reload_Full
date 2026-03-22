@@ -1,0 +1,5 @@
+o.Mesh = "atest_2sided_05"
+o.Pack = "Ai_ivyhd.DAT"
+o.Scale = 1
+o.Pinned = true
+o.OnInitTemplate = CItem.StdOnInitTemplate

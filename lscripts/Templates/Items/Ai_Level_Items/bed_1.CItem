@@ -1,0 +1,30 @@
+o.Mesh = "bed_1Shape"
+o.Pack = "bed_1.dat"
+o.DestroyPack = "bed_1_broken.dat"
+o.Health = 300
+o.Mass = 2000
+o.Scale = 0.22
+o.TestDeathZone = true
+o.Pinned = true
+
+o.Destroy.ExplosionStrength = 5 --SILA WYBUCHU GEOMETRII
+
+o.Destroy.ExplosionDamage = 1 --SILA WYBUCHU NA POSTACIE
+o.Destroy.ExplosionRadius = 1 --ODLEGLOSC RAZENIA POSTACI
+
+o.Destroy.AverageDelay = 1
+o.Destroy.AverageVariation = nil
+
+o.Destroy.Strength = 3 --ZAKRES WYWALENIA SZCZATEK
+
+
+o.Destroy.MinSpeedOnCollision = 13
+
+o.Destroy.LifetimeAfterExplosion = 7  --SZCZATKI PO WYBUCHU
+
+o.SoundHitByBulletMiniGunOnly = true
+
+o.Destroy.Effect = "explo_drewno"
+o.Destroy.EffectScale = 2
+
+

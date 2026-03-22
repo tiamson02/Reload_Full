@@ -1,0 +1,160 @@
+o.Frozen = false
+o.OrientedAngleAngle = 0
+o.Range = 13
+o._time = 0
+o.ItemHitDelay = 2
+o.eTable = {}
+
+o.eParam = 
+	{
+		Time = 0,
+		Src = Vector:New(0,0,0),
+		Dst = Vector:New(0,0,0),
+		Hit = false,
+	}
+o.Time = 1.5
+o._timer = 2
+o.electrizePlayer = false
+--======================================================
+function TestArea:OnLaunch()
+  
+    if not self.Frozen then return end    
+    self.Frozen = false
+end
+--======================================================
+function TestArea:OnApply()
+
+    for i=1,8,1 do
+		local v = Clone(self.eParam)
+		self:CalculateNewParams(v)	
+		table.insert( self.eTable, v) 
+    end
+
+	self._points = {}
+	table.insert( self._points, Vector:New(0,0,0) )
+	table.insert( self._points, Vector:New(0,0,0) )
+	table.insert( self._points, Vector:New(0,0,0) )
+	table.insert( self._points, Vector:New(0,0,0) )
+
+    
+    self._itemHitDelay = self.ItemHitDelay + FRand(-0.5,0.5)
+    self._timer = self.Time
+
+end
+--======================================================
+function TestArea:Tick(delta)
+
+        if self:IsInside(PX,PY+1,PZ) and self.electrizePlayer then
+		self._electrizePlayer = true
+	else
+		self._electrizePlayer = nil
+	end
+
+	if self._timer > 0 then
+		self._timer = self._timer - delta
+	else
+		GObjects:ToKill(self)
+	end
+end
+--======================================================
+function TestArea:CalculateNewParams(v)
+	
+	if not v then return end
+	
+	v.Time = FRand(0.3,0.5)
+	
+	local angle = FRand(0,2*3.14)	
+
+	local xv = math.sin( angle )
+	local zv = math.cos( angle )
+
+	local opx,opy,opz = self.Pos.X,self.Pos.Y,self.Pos.Z
+
+	if self._electrizePlayer then opx,opy,opz = PX,PY+1,PZ end
+
+	v.Src.X = opx 
+	v.Src.Y = opy - 1
+	v.Src.Z = opz 
+
+	local x = opx + self.Range*xv
+	local y = opy + FRand(-3 ,-1.5 ) -2
+	local z = opz + self.Range*zv
+
+	local b,d,dx,dy,dz,nx,ny,nz,he,e = WORLD.LineTrace(opx,opy,opz, x, y, z)
+
+	if b then
+		v.Dst.X = dx
+		v.Dst.Y = dy
+		v.Dst.Z = dz
+
+		v.Hit = true
+	else
+		v.Dst.X = x
+		v.Dst.Y = y
+		v.Dst.Z = z
+
+		v.Hit = false
+	end
+end
+--======================================================
+function TestArea:Render(delta)
+
+        if self.Frozen then return end
+
+    self._time = self._time + delta*5
+    
+    for i,v in self.eTable do
+    	
+		v.Time = v.Time - delta 
+		
+		if v.Time <= 0 and self._timer > 0.8 then
+			self:CalculateNewParams(v)
+		else
+			if self._timer < 0.8 and v.Time <= 0 and FRand(0,100) < 50 then
+				v.Hit = false
+			end
+		end
+	
+		if v.Hit then
+			local sx,sy,sz = v.Src.X, v.Src.Y, v.Src.Z
+			local dx,dy,dz = v.Dst.X, v.Dst.Y, v.Dst.Z
+
+			local dir = Vector:New(dx - sx, dy - sy, dz - sz )
+			local len = dir:Len()
+
+			dir:Normalize()
+
+			self._points[1]:Set(sx, sy + FRand(-0.5,0.5), sz)
+			self._points[2]:Set(sx + dir.X*len*0.25 , sy + math.cos(self._time+v.Time + FRand(-2.1,2.1)) + FRand(-0.9,0.9), sz + dir.Z*len*0.25)
+			self._points[3]:Set(sx + dir.X*len*0.75 , sy + math.cos(self._time+v.Time + FRand(-1.3,1.3)) + FRand(-0.9,0.9), sz + dir.Z*len*0.75)
+			self._points[4]:Set(dx, dy, dz)
+
+			self:DrawBezierLine(self._points,16,11,FRand(0.08,0.1),R3D.RGB(FRand(65,90),FRand(75,115),FRand(200,250)))
+			self:DrawBezierLine(self._points,16,12,FRand(0.08,0.1),R3D.RGB(FRand(65,100),FRand(75,115),FRand(200,250)))
+	    end  
+		
+    end -- for
+end
+--============================================================================
+function TestArea:DrawBezierLine(points,parts,mode,size,color,rnd)
+
+    local va = VARRAY.Create()
+    for i,o in points do
+        VARRAY.AddPoint(va,o.X,o.Y,o.Z)
+    end
+    local spr = R3D.Spr_Create(size,color,"particles/spaw",mode)
+    if not rnd then rnd = 0.05 end
+    local px,py,pz
+    for i=0,parts do
+        px,py,pz = VARRAY.GetBezierPoint(va,i/(parts-1))
+        if i ~= 0 then
+            px = FRand(px-rnd, px+rnd)
+            py = FRand(py-rnd, py+rnd)
+            pz = FRand(pz-rnd, pz+rnd)
+        end
+        R3D.Spr_AddPoint(spr,px,py,pz)
+    end
+    R3D.Spr_Render(spr)
+    VARRAY.Delete(va)
+end
+--======================================================

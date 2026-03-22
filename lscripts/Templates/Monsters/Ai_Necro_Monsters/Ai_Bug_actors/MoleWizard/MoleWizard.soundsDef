@@ -1,0 +1,52 @@
+o.s_SubClass.SoundsDefinitions = {
+
+
+	awake = {
+		samples = {'molewizard_awake'},
+		dist1 = 30,
+		dist2 = 70,
+		disablePitch = true,
+	},
+
+	awake_voice = {
+		samples = {'molewizard_awake_voice'},
+		dist1 = 30,
+		dist2 = 70,
+		disablePitch = true,
+	},
+	fireball_voice = {
+		samples =  {'molewizard_fireball_voice1','molewizard_fireball_voice2','molewizard_fireball_voice3','molewizard_fireball_voice4'},
+		dist1 = 30,
+		dist2 = 80,
+		disablePitch = true,
+	},
+
+
+	fireball = {
+		samples = {'molewizard_fireball'},
+		dist1 = 40,
+		dist2 = 80,
+		disablePitch = true,
+	},
+
+	fireball_ambient = {
+		samples = {'molewizard_fireball_ambient'},
+		dist1 = 30,
+		dist2 = 70,
+		disablePitch = true,
+	},
+
+
+	hit_voice = {
+		samples = {'molewizard_hit_voice1','molewizard_hit_voice2','molewizard_hit_voice3'},
+		dist1 = 30,
+		dist2 = 70,
+		disablePitch = true,
+	},
+
+	death = {
+		samples = {'molewizard_death_voice'},
+	        dist1 = 30,
+		dist2 = 60,
+	},
+}

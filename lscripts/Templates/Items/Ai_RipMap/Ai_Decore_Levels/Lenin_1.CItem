@@ -1,0 +1,23 @@
+o.Pack = "Ai_lenin.dat"
+o.Mesh = "lenin1"
+o.Scale = 0.2
+o.DestroyPack = "Ai_Lenin_destroy.dat"
+o.Health = 300
+o.Pinned = true
+
+o.Destroy.ExplosionStrength = 0
+o.Destroy.ExplosionDamage = 0
+o.Destroy.ExplosionRadius = 0
+o.Destroy.AverageDelay = 1
+o.Destroy.AverageVariation = nil
+o.Destroy.Strength = 1200	
+o.Destroy.MinSpeedOnCollision = 12
+o.Destroy.Effect = "stone_crash"
+o.Destroy.EffectScale = 2
+o.Destroy.LifetimeAfterExplosion = 4
+
+o.OnInitTemplate = CItem.StdOnInitTemplate
+
+function o:OnCreateEntity()
+	self:PO_Create(BodyTypes.FromMeshNonConvex,nil, ECollisionGroups.Fixed)
+end

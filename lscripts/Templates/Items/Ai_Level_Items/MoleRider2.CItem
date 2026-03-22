@@ -1,0 +1,4 @@
+o.Mesh = "MoleRider_Shape"
+o.Pack = "Mole_Rider.dat"
+o.Pinned = true
+o.Scale = 1.25

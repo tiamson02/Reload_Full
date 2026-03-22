@@ -1,0 +1,48 @@
+o.BaseObj = "CItem"
+o.Model = "lamp_standing"
+o.Scale = 1
+o.Health = 1
+o.Destroy.AverageDelay = 0
+o.gasElements = 10
+o.breakJoint = "joint2_getmass"
+
+o.CollisionDetect = {
+	MinTime = 0.1,
+	MinStren = 1.0,
+	joint = "joint4_getmass",
+}
+	
+o.s_SubClass.RagdollCollisionsGib = {
+        MinStren = 2.0,
+        MinTime = 0.7,
+        Bones = {
+				{"joint4_getmass", "collisiondetect", false},
+			},
+    }
+	
+o.Explosion = {
+	stren = 9000,
+	range = 10,
+	damage = 150,
+	fx = "FX_rexplode1",
+	fxSize = 0.1,
+	eqTimeOut = 10,
+	eqRange = 5,
+	eqCamera = 0.5,
+	
+}
+
+o.TimeToDisappear = 10.0		-- sec.
+o.s_SubClass.bindFX = {"pochodnia", 0.04, "joint4_getmass", {0,-0.5,0}}
+
+o.DestroyLight =  {"ExplosionMediumLight", 0.1, 0.1, 0.8, {0, 4, 0}, nil, nil, nil, 13, 5 }
+
+
+o.s_SubClass.Light = {
+	template = "lampka_Light.CLight",
+ 	joint = "joint6_getmass",
+}
+
+o.BillBoard = {"lamp_1.CBillboard", nil, "joint4_getmass",0,-0.3,0}
+
+o.DisableLights = false

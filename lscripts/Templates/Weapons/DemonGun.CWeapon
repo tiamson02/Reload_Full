@@ -1,0 +1,14 @@
+o.Model = ""
+o.upAngleWhenShot = 0.2
+o.backTimeAfterShot = 0.2
+o.maxHorizontalDisplace = 0.3
+o.UpTimeAfterShot = 0.1
+o.s_SubClass = {
+  FireTimeout = 30,
+  AltFireTimeout = 50,
+  FireDamage = 9999,
+  FireRange = 100,
+  FireRadius = 10,
+  HowManyTraces = 30,
+  PhysicsImpulse = 300
+}

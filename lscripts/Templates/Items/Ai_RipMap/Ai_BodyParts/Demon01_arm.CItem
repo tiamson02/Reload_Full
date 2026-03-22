@@ -1,0 +1,22 @@
+o.Mesh = "prawa_lapa"
+o.Pack = "demon01_lapa.dat"
+--o.DestroyPack = "demon01_head.dat"
+o.Health = 10 				--WYTRZYMALOSC NA STRZAL
+o.Scale = 0.1 				--WIELKOSC
+o.TestDeathZone = true
+o.Timer = 400
+
+
+o.Destroy.AverageDelay = 25
+o.Destroy.AverageVariation = 15
+o.Destroy.Strength = 1 		--ZAKRES WYWALENIA SZCZATEK
+o.Destroy.MinSpeedOnCollision = 13
+o.Destroy.Effect = "gibExplosion"
+o.Destroy.EffectScale = 0.4
+o.Destroy.LifetimeAfterExplosion = 10  	--SZCZATKI PO WYBUCHU
+
+o.SoundHitByBulletMiniGunOnly = true
+
+--o.Destroy.ExplosionStrength = 2 	--SILA WYBUCHU GEOMETRII
+--o.Destroy.ExplosionDamage = 0	--SILA WYBUCHU NA POSTACIE
+--o.Destroy.ExplosionRadius = 0.1 		--ODLEGLOSC RAZENIA POSTACI

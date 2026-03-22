@@ -1,0 +1,17 @@
+o.BaseObj = "Vampire.CActor"
+o.Health = 300
+o.AiParams.aiGoals = { "idle","attack", "VampireCloseAttack", "hunt", "hear" }
+
+o.NeverWalk = true
+o.AiParams.alwaysSee = true
+o.AiParams.seeThruWalls = true
+
+        Drops =
+    {
+        {
+            item             = "Orb_Health",
+            fromJoint        =  "ROOT",
+            chanse           = 30,
+			number = {1, 3},
+        },  
+    }

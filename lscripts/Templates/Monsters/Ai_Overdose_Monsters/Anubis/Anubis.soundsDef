@@ -1,0 +1,70 @@
+o.s_SubClass.SoundsDefinitions = {
+	idle_howl = {
+		samples = {'anubis_howl'},
+		dist1 = 8,
+		dist2 = 30,
+	},	
+	idle_voice = {
+		samples = {'anubis_idle1','anubis_idle2','anubis_idle3'},
+		dist1 = 6,
+		dist2 = 40,
+	},	
+	swish = {
+		samples = {'anubis_swish'},
+		dist1 = 8,
+		dist2 = 30,
+	},
+	
+	shield = {
+		samples = {'anubis_shieldhit'},
+		dist1 = 8,
+		dist2 = 30,
+	},
+	bodyfalls = {
+		samples = {'anubis_bodyfalls1','anubis_bodyfalls2',},
+		dist1 = 8,
+		dist2 = 60,
+	},
+	shoot = {
+		samples = {'anubis_shoot',},
+		dist1 = 15,
+		dist2 = 80,
+	},
+	atak = {
+		samples = {'anubis_at1','anubis_at2'},
+		dist1 = 10,
+		dist2 = 30,
+		playChance = 0.5,
+	},	
+	onAttackOnce = {
+		samples = {'anubis_halt1', 'anubis_halt2', 'anubis_halt3'},
+		dist1 = 20,
+		dist2 = 50,
+	},
+	hit = {
+		samples = {'anubis_hit1','anubis_hit2','anubis_hit3',},
+		dist1 = 10,
+		dist2 = 70,
+	},
+	weaponlost = {
+		samples = {'anubis_weapon-lost1','anubis_weapon-lost2','anubis_weapon-lost3',},
+		dist1 = 10,
+		dist2 = 60,
+	},
+	death = {
+		samples= {'anubis_death1','anubis_death2'},
+		dist1 = 10,
+		dist2 = 60,
+	},
+	damage = {
+		samples = {'anubis_hits_hero'},
+		dist1 = 30,
+		dist2 = 70,
+	},
+
+	bodyfalls = {
+		samples = {"anubis_bodyfalls1","anubis_bodyfalls2"},
+		dist1 = 16,
+		dist2 = 60,
+	},
+}

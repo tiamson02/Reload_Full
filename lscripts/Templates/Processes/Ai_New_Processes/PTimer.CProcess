@@ -1,0 +1,58 @@
+--============================================================================
+o.Time = 0
+o.BaseName = "PTimer.CProcess"
+--============================================================================
+function PTimer:New(timer,show)
+    local p = Clone(self)
+    p.Time = timer
+	p._show = show
+	Game._countdownTimerProc = p
+	
+    return p
+end
+--============================================================================
+function PTimer:OnToKill()
+	Game._countdownTimerProc = nil
+end
+--============================================================================
+function PTimer:Tick(delta)    
+    if not Player or Player._died then
+		GObjects:ToKill(self) 
+		return
+	end
+    if self.Time then 
+        self.Time = self.Time - delta
+               
+        	if self.Time <=0 then 
+			GObjects:ToKill(self) 
+		end
+    end
+end
+--============================================================================
+function PTimer:PostRender(delta)
+
+	if not self._show then return end	
+	local w,h = R3D.ScreenSize()
+	
+	local val = self.Time;	if not val then val = 0 end				
+		
+	local min = math.abs(val / 60)
+	local sec = math.mod(val, 60)
+	
+	local hour = math.floor(min/60)
+	min = min - hour * 60
+	local str		
+	
+	str = string.format("%02d",min)..":"..string.format("%02d",sec)	
+	local r,g,b = 250,250,250
+	if self.Time < 30 then
+		r,g,b = 250,20,20
+	end
+	
+	HUD.SetFont("timesbd",26)
+	local tWidth = HUD.GetTextWidth(Languages.Texts[866]..": "..str) + 20
+	
+	HUD.PrintXY(w - tWidth+1,20*h/768+1, Languages.Texts[866]..": "..str,"timesbd",0,0,0,26)
+	HUD.PrintXY(w - tWidth,20*h/768, Languages.Texts[866]..": "..str,"timesbd",r,g,b,26)
+end
+--============================================================================

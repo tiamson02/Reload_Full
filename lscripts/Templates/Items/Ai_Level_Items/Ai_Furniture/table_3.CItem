@@ -1,0 +1,9 @@
+o.Mesh = "table_3_Shape"
+o.Pack = "table_3.dat"
+o.Scale = 0.3
+o.Health = 300
+o.Pinned = true
+o.Immortal = true
+
+
+

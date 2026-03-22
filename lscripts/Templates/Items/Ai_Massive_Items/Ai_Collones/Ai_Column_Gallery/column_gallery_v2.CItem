@@ -1,0 +1,27 @@
+o.Mesh = "column_gallery_v2_Shape"
+o.Pack = "column_gallery_v2.dat"
+o.DestroyPack = "column_gallery_v2_broken.dat"
+o.Health = 100					--WYTRZYMALOSC NA STRZAL
+o.Scale = 0.3					--WIELKOSC
+o.TestDeathZone = true
+o.Pinned = true
+o.Immortal = false
+o.Mass = 40
+
+o.OnlyExplisionDestroys = true
+
+o.Destroy.ExplosionStrength = 180		--SILA WYBUCHU GEOMETRII
+o.Destroy.ExplosionDamage = 1			--SILA WYBUCHU NA POSTACIE
+o.Destroy.ExplosionRadius = 1			--ODLEGLOSC RAZENIA POSTACI
+o.Destroy.AverageDelay = 1
+o.Destroy.AverageVariation = nil
+o.Destroy.Strength = 180			--ZAKRES WYWALENIA SZCZATEK
+o.Destroy.Radius = 9
+o.Destroy.ExplosionShift = 4 	-- PRZESUNIECIE EKPLOZJI W KIERUNKUI PRZECIWNYM DO STRZALU - TYLKOA DLA EKSPLOZJI !!!!
+o.Destroy.MinSpeedOnCollision = 13
+o.Destroy.LifetimeAfterExplosion = 10		--SZCZATKI PO WYBUCHU
+o.Destroy.PartsNoncollidableWithSelf = false
+o.SoundHitByBulletMiniGunOnly = true
+o.Destroy.Effect = "stone_crash_02"
+o.Destroy.EffectScale = 20
+--o.Destroy.NonConvex = true  			-- niewypukly destroy pack

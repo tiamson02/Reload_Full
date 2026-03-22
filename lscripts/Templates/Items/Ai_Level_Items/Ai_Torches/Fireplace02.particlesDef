@@ -1,0 +1,4 @@
+--function CActor:BindFX(name,scale,nil,{ox,oy,oz}, {rx, ry, rz)
+o.s_SubClass.bindFX =	{
+				{"Fireplace_full_largeDark",0.9, nil, {0.0,-0.8,0}, {0,0.3,0} },
+			}

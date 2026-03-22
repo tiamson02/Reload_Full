@@ -1,0 +1,10 @@
+o.BaseObj = "CornThrowable.CItem"
+
+o.s_Poison = {
+	Range = 2.0,
+	TimeOut = 45,	-- jak dlugo dziala
+	Freq = 20,		-- jak czesto trucizna zadaje rany
+	DamageHp = 3,
+}
+
+o.Damage = 4

@@ -1,0 +1,60 @@
+o.s_SubClass.SoundsDefinitions = 
+{
+    path = "weapons/Necro_Weapons/VampgunRL",
+    dist1   = 15,
+    dist2   = 50,
+    disablePitch = true,
+----------------------------------------------------------------------------
+-- Fire
+-----------------------
+    Grenade_shot = 
+    {
+        samples = {"vampgunRL_fire_mono"},
+    }, 
+
+    Reload = 
+    {
+    path = "weapons/Necro_Weapons/Gew98",
+        samples = {"weapon_gew98_magazine_open"},
+    },
+------------------------------------------------
+-- Reload Weapon
+---------------
+     reload_weapon = 
+    {
+        samples = {"vampgunRL_select"},
+    }, 
+
+     reload_weapon_step2 = 
+    {
+    path = "weapons/Necro_Weapons/VampShotgun",
+        samples = {"VampGunFlamer_select"},
+    }, 
+
+     reload_drop_mag = 
+    {
+        samples = {"vampgunRL_drop_mag"},
+    }, 
+------------------------------------------------
+-- Others
+---------------
+    out_of_ammo = 
+    {
+    path = "weapons/Necro_Weapons/VampShotGun",
+        samples = {"vampShotgun_out_of_ammo"},
+    },
+
+    low_ammo = 
+    {
+    path = "weapons/Ai_LowAmmo",
+        samples = {"mgun_low_ammo"}
+    },
+
+    hit_water = 
+    {
+        path = "impacts",
+        samples = {"bullet-water1","bullet-water2","bullet-water3","bullet-water4","bullet-water5"},
+        dist1   = 20,
+        dist2   = 50,
+    },
+}

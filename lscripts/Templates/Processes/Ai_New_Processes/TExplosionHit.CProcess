@@ -1,0 +1,140 @@
+--============================================================================
+-- Player Hit
+--============================================================================
+TExplosionHit._TimeOut = 0
+TExplosionHit._Time = 0
+TExplosionHit._RefPointX = 0
+TExplosionHit._RefPointY = 0
+TExplosionHit._RefPointZ = 0
+TExplosionHit._DistScale = 1
+TExplosionHit._Odd = 1
+TExplosionHit._Frame1 = 3
+TExplosionHit._Frame2 = 3
+TExplosionHit._Frame3 = 3
+
+TExplosionHit.FadeInBloom = 0.1
+TExplosionHit.FadeOutBloom = 0.7
+
+TExplosionHit.FadeOutDist = 5
+TExplosionHit.FadeOutDistFade = 60
+
+TExplosionHit.MaxMultiplier = 1.5
+TExplosionHit.MaxLuminanceThreshold = 0.2
+TExplosionHit.MaxOverlayColor = Color:New( 200, 120, 40)
+
+o.BaseName = "TExplosionHit.CProcess"
+--============================================================================
+function TExplosionHit:Add(timeout, x, y, z, cameraRotAmountX, cameraRotAmountY)
+    
+	self._DistToExplosion = Dist3D(x,y,z, ENTITY.GetPosition(Player._Entity))        
+
+	if self._DistToExplosion > self.FadeOutDistFade then
+		return
+	end
+
+	self._DistScale = 1 / math.max(0.75, self._DistToExplosion)
+		
+	self._camRotAmountX = cameraRotAmountX
+    self._camRotAmountY = cameraRotAmountY
+    self._RefPointX = x
+    self._RefPointY = y
+    self._RefPointZ = z
+    self._TimeOut = timeout
+    self._Time = 0
+    
+    self._Odd = -1
+    self._Frame1 = 3
+    self._Frame2 = 3
+    self._Frame3 = 3
+    
+	-- startup values
+	self._bloomParams = Clone( Lev.BloomFX )	
+	
+--	self._bloomParams.Multiplier = self.MaxMultiplier
+--	self._bloomParams.LuminanceThreshold = self.MaxLuminanceThreshold
+end
+--============================================================================
+function TExplosionHit:Init() 
+     self.MaxOverlayColor = Color:New( 200, 120, 40)
+ end
+--============================================================================
+function TExplosionHit:Tick(delta)
+    if self._Time >= self._TimeOut then return end
+    
+    	
+	local t = self._Time/self._TimeOut
+    local alpha = 1-t
+    local frameTarget
+    
+    if self._Odd == 0 then
+        self._Odd = 1
+        self._Frame2 = 2
+        frameTarget = 2
+    elseif self._Odd == 1 then
+        self._Odd = -1
+        self._Frame1 = 1
+        frameTarget = 1
+    else
+        self._Odd = 0
+        self._Frame3 = 3
+        frameTarget = 3
+    end
+
+ --   WORLD.SetRenderTarget(frameTarget, 3, self._Frame1,alpha/2, self._Frame2,alpha/2, self._Frame3,1-alpha)
+    
+	
+	-- bloom processing
+	local bloom = self._bloomParams
+	local cB = bloom.OverlayColor
+	local cN = self.MaxOverlayColor	
+
+	local coeff
+	
+	if t < self.FadeInBloom then
+		coeff = t/self.FadeInBloom		
+	elseif t > ( 1-self.FadeOutBloom) then		
+		coeff = (1-t)/self.FadeOutBloom
+	else
+		coeff = nil
+	end
+	
+	if coeff and self._DistToExplosion > self.FadeOutDist then		
+		
+		if ( self._DistToExplosion > self.FadeOutDistFade) then
+			coeff = nil
+		else			
+			coeff = coeff * (1 - ( self._DistToExplosion - self.FadeOutDist)/( self.FadeOutDistFade - self.FadeOutDist ) )
+		end
+		
+	end
+	
+	if coeff then
+		bloom.Multiplier = Lev.BloomFX.Multiplier + (self.MaxMultiplier - Lev.BloomFX.Multiplier)* coeff
+		bloom.LuminanceThreshold = Lev.BloomFX.LuminanceThreshold + (self.MaxLuminanceThreshold - Lev.BloomFX.LuminanceThreshold)* coeff
+		
+		cB.R = Lev.BloomFX.OverlayColor.R + (cN.R - Lev.BloomFX.OverlayColor.R)*coeff
+		cB.G = Lev.BloomFX.OverlayColor.G + (cN.G - Lev.BloomFX.OverlayColor.G)*coeff
+		cB.B = Lev.BloomFX.OverlayColor.B + (cN.B - Lev.BloomFX.OverlayColor.B)*coeff				
+
+		WORLD.BloomFXParams( bloom.LuminanceThreshold, bloom.Multiplier,cB:Compose(), bloom.DimScale)
+	end
+	
+    self._Time = self._Time + delta
+    
+    if self._Time >= self._TimeOut then 
+		self._renderTarget = false
+        WORLD.SetRenderTarget(0)
+        CAM.SetRotationDisplacement(0,0,0)
+        CAM.SetPositionDisplacement(0,0,0)
+		WORLD.BloomFXParams(Lev.BloomFX.LuminanceThreshold,Lev.BloomFX.Multiplier,Lev.BloomFX.OverlayColor:Compose(),Lev.BloomFX.DimScale)
+    end    
+end
+--============================================================================
+function TExplosionHit:Delete()
+	if self._renderTarget then
+		WORLD.SetRenderTarget(0)
+		CAM.SetPositionDisplacement(0,0,0)
+		self._renderTarget = false
+	end
+end
+--============================================================================

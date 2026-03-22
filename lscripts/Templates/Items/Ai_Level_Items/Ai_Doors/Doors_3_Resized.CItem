@@ -1,0 +1,10 @@
+o.Pack = "doors_3_resized.dat"
+o.Mesh = "doors_3_resized_Shape"
+o.Mass = 800
+o.Scale = 0.3
+o.Health = 10000
+o.Immortal = true
+o.Pinned = true
+
+
+

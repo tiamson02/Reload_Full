@@ -1,0 +1,29 @@
+o.BaseObj = "Templar_Mage.CActor"
+o.Health = 300
+
+o.s_SubClass.xchgTextures = {
+		{"templar_tex_1_add","templar_tex_1_add_mageF"},  
+		{"templar_tex_2_add","templar_tex_2_add_mageF"},  
+		{"templar_tex_3_add","templar_tex_3_add_mageF"},  
+     }
+
+o.s_SubClass.Animations.atakMagicPowerfull   = {0.8,false,{
+                    			{0.0,'AIenabledState',false},
+                    			{0.0,'DisablehitAttack',true},
+					{0.1,'PlaySound',"onAttackOnce"},
+					{0.3, 'ELectroEffect'},
+
+					{0.3,'PlaySound',"MagPrepare"},
+
+					{0.9,'Throwall'},
+
+					{0.9,'PlaySound',"Magshoot"},
+
+					{1.20, 'DieELectroEffect'},
+                    			{1.20,'AIenabledState',true},
+                    			{1.21,'DisablehitAttack',nil},
+				}}
+
+o.AiParams.ThrowableItem = "Templar_FireBall.CItem"
+o.AiParams.throwVelocity = 60
+o.AiParams.throwDistMinus = -4 

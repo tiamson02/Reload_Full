@@ -1,0 +1,42 @@
+o.Model = "particle_spawner_shield"
+o.Scale = 5.0
+o.Pinned = true
+o.Immortal = true
+
+o.Bloom = { 
+    color = { 0.843, 0.905, 1, 0.8 },
+    lumi = 0.5,
+    multiplier = 1.7,
+    dimescale = 0.8,
+ }  
+
+o.s_SubClass.bindFX = {
+	{"lvl4_electro", 1, "joint_spawner1"},
+	{"electrodisk", 1, "joint_spawner2"},
+	{"electrodisk", 1, "joint_spawner3"},
+	{"lvl4_electro", 1, "joint_spawner4"},
+	{"flara4", 1, "joint_spawner5"},
+	{"lvl4_electro", 1, "joint_spawner6"},
+	{"electrodisk", 1, "joint_spawner7"},
+	{"flara3", 1, "joint_spawner8"},
+	{"lvl4_electro", 1, "joint_spawner9"},
+	{"flara3", 1, "joint_spawner10"},
+	{"electrodisk", 1, "joint_spawner11"},
+	{"lvl4_electro", 1, "joint_spawner12"},
+	{"electrodisk", 1, "joint_spawner13"},
+	{"electrodisk", 1, "joint_spawner14"},
+	{"lvl4_electro", 1, "joint_spawner15"},
+	{"lvl4_electro", 1, "joint_spawner16"},
+	{"flara3", 1, "joint_spawner17"},
+	{"electrodisk", 1, "joint_spawner18"},
+	{"lvl4_electro", 1, "joint_spawner19"},
+	{"lvl4_electro", 1, "joint_spawner20"},
+	{"electrodisk", 1, "joint_spawner21"},
+	{"electrodisk", 1, "joint_spawner22"},
+	{"lvl4_electro", 1, "joint_spawner23"},
+	{"flara3", 1, "joint_spawner24"},
+		      }
+o.Mass = 1
+
+o.LifeTime  = 6
+o.FreezEvery = 0.5

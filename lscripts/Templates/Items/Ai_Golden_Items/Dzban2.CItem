@@ -1,0 +1,19 @@
+o.Mesh = "sm_en_cem_vase_02_01shape"
+o.Pack = "vase_02.dat"
+o.DestroyPack = "vase_02_broken.dat"
+o.Scale = 0.175
+o.Health = 5
+
+o.Destroy.ExplosionStrength = 0
+o.Destroy.AverageDelay = 1
+o.Destroy.AverageVariation = 0
+o.Destroy.Strength = 120
+o.Destroy.Effect = "Ai_stone_dust_item_FX"
+o.Destroy.EffectScale = 0.8
+o.Destroy.Treasures = 
+{
+    Coins  = {2, 'g'},
+}
+o.Destroy.MinSpeedOnCollision = 10
+o.Destroy.ExplosionDamage = 0
+o.Destroy.ExplosionRadius = 0

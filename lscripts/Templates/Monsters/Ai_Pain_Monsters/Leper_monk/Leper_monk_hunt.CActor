@@ -1,0 +1,11 @@
+o.BaseObj = "Leper_monk.CActor"
+
+o.AiParams.aiGoals = {"idle","throwCorpse","hunt","closeAttack"}
+o.AiParams.alwaysSee = true
+o.AiParams.huntPlayer = true
+o.AiParams.attackRange = 25
+o.AiParams.throwRangeMax = 120
+o.AiParams.weaponDamage = 5
+
+o.AiParams.delayBetweenAttacks = 35
+

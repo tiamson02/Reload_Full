@@ -1,0 +1,346 @@
+o.s_SubClass.SoundsDefinitions = {
+
+	voice = {
+		samples = {'Vampire-attack1','Vampire-attack2','Vampire-attack3','Vampire-attack4','Vampire-attack5','Vampire-attack6','Vampire-attack7','Vampire-halt1','Vampire-halt2','Vampire-halt3','Vampire-idle2',},
+		dist1 = 10,
+		dist2 = 40,
+	},
+
+	stepl = {
+		samples = {'Vampire_krokl',},
+		dist1 = 8,
+		dist2 = 25,
+	},
+	stepr = {
+		samples = {'Vampire_krokp',},
+		dist1 = 8,
+		dist2 = 25,
+	},
+
+	step1 = {
+		samples = {'Vampire_step1',},
+		dist1 = 8,
+		dist2 = 25,
+	},
+
+
+	step2 = {
+		samples = {'Vampire_step2',},
+		dist1 = 8,
+		dist2 = 25,
+	},
+
+
+	throw_grenade = {
+		samples = {'Vampire_combo12',},
+		dist1 = 10,
+		dist2 = 30,
+	},
+
+
+
+	onAttackOnce = {
+		samples = {"Vampire-halt1", "Vampire-halt2", "Vampire-halt3"},
+		playChance = 0.5,
+		dist1 = 30,
+		dist2 = 70,
+	},
+	shoot = {
+		samples = {"vampGunShotgun_shoot1","vampGunShotgun_shoot2","vampGunShotgun_shoot3","vampGunShotgun_shoot4"},
+		dist1 = 15,
+		dist2 = 30,
+	},
+
+	shotgun_shoot = {
+    		path = "weapons/Necro_Weapons/VampShotgun",
+		samples = {"vampGunShotgun_shoot_mono"},
+		dist1 = 15,
+		dist2 = 45,
+	},
+	
+	rocket_shoot = {
+		samples = {"vampgunRL_fire"},
+		dist1 = 15,
+		dist2 = 30,
+	},
+
+        closeattack = {
+		samples = {"Vampire-attack1", "Vampire-attack2"},
+                playChance = 0.5,
+		dist1 = 8,
+		dist2 = 30,
+	},
+	attack = {
+		samples = {"Vampire-at-prepare"},
+		playChance = 0.5,
+		dist1 = 20,
+		dist2 = 50,
+	},	
+	hit = {
+		samples = {'Vampire-hit1','Vampire-hit2','Vampire-hit3',},
+		dist1 = 30,
+		dist2 = 70,
+	},
+	hit_metal = {
+		samples = {'Vampire_hit1','Vampire_hit2','Vampire_hit3',},
+		dist1 = 30,
+		dist2 = 70,
+	},
+
+
+	bodyfalls = {
+		samples = {"Vampire-bodyfalls1"},
+		dist1 = 12,
+		dist2 = 50,
+	},
+	weaponlost = {
+		samples = {"Vampire-weapon-lost1", "Vampire-weapon-lost2", "Vampire-weapon-lost3"},
+		dist1 = 10,
+		dist2 = 50,
+	},
+	death = {
+		samples = {"Vampire-death1","Vampire-death2","Vampire-death3" },
+		dist1 = 10,
+		dist2 = 50,
+	},
+
+	damage = {
+		samples = {"Vampire-plank-hit"},
+	},
+	ambients = {
+		samples = {"Vampire-idle1", "Vampire-idle2"},
+		dist1 = 10,
+		dist2 = 50,
+	},
+        prepare = {
+		samples = {'Vampire-at-prepare',},
+		dist1 = 10,
+		dist2 = 30,
+	},
+	at = {
+		samples = {'Vampire-at1','Vampire-at2',},
+		dist1 = 10,
+		dist2 = 30,
+	},
+	plank = {
+		samples = {'Vampire-swish-plank',},
+		dist1 = 10,
+		dist2 = 30,
+	},
+    
+    run = {
+    		samples = {'Vampire_run',},
+		dist1 = 10,
+		dist2 = 30,
+        },
+        
+    walk = {
+        		samples = {'Vampire_walk',},
+		dist1 = 10,
+		dist2 = 30,
+        },
+        
+        hit_noga_l = {
+		samples = {'Vampire_hit_noga_l_voice',},
+		dist1 = 10,
+		dist2 = 40,
+	},
+    
+    hit_Head = {
+		samples = {'Vampire_hit_Head_voice',},
+		dist1 = 10,
+		dist2 = 40,
+	},
+    
+    hit_klata1 = {
+		samples = {'Vampire_hit_klata1_voice',},
+		dist1 = 10,
+		dist2 = 40,
+	},
+    
+    hit_klata2 = {
+		samples = {'Vampire_hit_klata2_voice',},
+		dist1 = 10,
+		dist2 = 40,
+	},
+    
+    hit_ramie_l = {
+		samples = {'Vampire_hit_ramie_l_voice',},
+		dist1 = 10,
+		dist2 = 40,
+	},
+    
+    hit_ramie_p = {
+		samples = {'Vampire_hit_ramie_p_voice',},
+		dist1 = 10,
+		dist2 = 40,
+	},
+    
+    roundKick = {
+		samples = {'Vampire_round_Kick_voice',},
+		dist1 = 10,
+		dist2 = 40,
+	},
+    
+    	hit_Chest = {
+		samples = {'Vampire_hit_Chest_voice',},
+		dist1 = 10,
+		dist2 = 40,
+	},
+    
+    lewy_prosty = {
+		samples = {'Vampire_lewy_prosty_voice',},
+		dist1 = 10,
+		dist2 = 40,
+	},
+    
+    lewy_sierp = {
+		samples = {'Vampire_lewy_sierp_voice',},
+		dist1 = 10,
+		dist2 = 40,
+	},
+    
+    prawy_prosty = {
+		samples = {'Vampire_prawy_prosty_voice',},
+		dist1 = 10,
+		dist2 = 40,
+	},
+	prawy_sierp = {
+		samples = {'Vampire_prawy_sierp_voice',},
+		dist1 = 10,
+		dist2 = 40,
+	},
+    
+    kop_z_obrotu = {
+		samples = {'Vampire_kop_z_obrotu_voice',},
+		dist1 = 10,
+		dist2 = 40,
+	},
+    
+    jump_kick = {
+		samples = {'Vampire_jump_kick_voice',},
+		dist1 = 10,
+		dist2 = 40,
+	},
+    kick_left1 = {
+		samples = {'Vampire_kick_left_1',},
+		dist1 = 10,
+		dist2 = 40,
+	},
+    kick_left2 = {
+		samples = {'Vampire_kick_left_2',},
+		dist1 = 10,
+		dist2 = 40,
+	},
+
+    kick_right1 = {
+		samples = {'Vampire_kick_right_1',},
+		dist1 = 10,
+		dist2 = 40,
+	},
+
+    kick_right2 = {
+		samples = {'Vampire_kick_right_2',},
+		dist1 = 10,
+		dist2 = 40,
+	},
+
+    kick_right3 = {
+		samples = {'Vampire_kick_right_3',},
+		dist1 = 10,
+		dist2 = 40,
+	},
+
+
+    combo1 = {
+		samples = {'Vampire_combo1',},
+		dist1 = 10,
+		dist2 = 40,
+	},
+
+    combo2 = {
+		samples = {'Vampire_combo2',},
+		dist1 = 10,
+		dist2 = 40,
+	},
+
+    combo3 = {
+		samples = {'Vampire_combo3',},
+		dist1 = 10,
+		dist2 = 40,
+		disablePitch = true,
+	},
+    combo4 = {
+		samples = {'Vampire_combo4',},
+		dist1 = 10,
+		dist2 = 40,
+		disablePitch = true,
+	},
+    combo5 = {
+		samples = {'Vampire_combo5',},
+		dist1 = 10,
+		dist2 = 40,
+	},
+    combo6 = {
+		samples = {'Vampire_combo6',},
+		dist1 = 10,
+		dist2 = 40,
+	},
+    combo8 = {
+		samples = {'Vampire_combo8',},
+		dist1 = 10,
+		dist2 = 40,
+		disablePitch = true,
+	},
+
+    combo10 = {
+		samples = {'Vampire_combo10',},
+		dist1 = 10,
+		dist2 = 40,
+		disablePitch = true,
+	},
+    combo11 = {
+		samples = {'Vampire_combo11',},
+		dist1 = 10,
+		dist2 = 40,
+		disablePitch = true,
+	},
+    combo12 = {
+		samples = {'Vampire_combo12',},
+		dist1 = 10,
+		dist2 = 40,
+	},
+
+    charge1 = {
+		samples = {'Vampire_charge1',},
+		dist1 = 10,
+		dist2 = 40,
+	},
+
+
+    charge5 = {
+		samples = {'Vampire_charge5',},
+		dist1 = 10,
+		dist2 = 40,
+	},
+
+    charge6 = {
+		samples = {'Vampire_charge6',},
+		dist1 = 10,
+		dist2 = 40,
+	},
+
+    charge7 = {
+		samples = {'Vampire_charge7',},
+		dist1 = 10,
+		dist2 = 40,
+	},
+
+    charge8 = {
+		samples = {'Vampire_charge8',},
+		dist1 = 10,
+		dist2 = 40,
+	},
+
+
+}

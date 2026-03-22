@@ -1,0 +1,132 @@
+CLight.s_Editor = 
+    {
+        Type               = { "ComboBox"  , {"None|0", "Directional|1", "Point|2","Spot|3"} },
+        StartFalloff       = { "SpinEdit"  , {"%.1f", 0, 1000, 0.1} },
+        Range              = { "SpinEdit"  , {"%.1f", 0, 1000, 0.1} },
+		Intensity	      = { "SpinEdit"  , {"%.1f", 0, 10, 0.1} },
+        ConeAngle        = { "SpinEdit"  , {"%.1f", 0, 180, 1} },
+        Projector		=  { "BrowseEdit", {"*.*", "data\\textures\\", true} },
+    }    
+--============================================================================
+function CLight:EditRender(delta)
+    if not Editor.EditLights then return end
+    local sx,sy,sz = R3D.VectorToScreen(self.Pos:Get())
+    if sz<=1 then 
+        if (self.Type==1) then
+            R3D.DrawDirLight(self.Color:Compose(),self.Pos.X, self.Pos.Y, self.Pos.Z,self.Direction.X,self.Direction.Y,self.Direction.Z) 
+        elseif (self.Type==2) then
+            R3D.DrawSphere(self.Range,self.Color:Compose(),self.Pos.X,self.Pos.Y,self.Pos.Z)
+            R3D.DrawSphere(self.StartFalloff,self.Color:Compose(),self.Pos.X,self.Pos.Y,self.Pos.Z)
+        elseif (self.Type==3) then
+            R3D.DrawSpotLight(self.Color:Compose(),self.Pos.X, self.Pos.Y, self.Pos.Z,self.Direction.X,self.Direction.Y,self.Direction.Z,self.Range,self.StartFalloff,self.ConeAngle)
+        end
+        R3D.RenderBox(self.Pos.X-0.15,self.Pos.Y-0.15,self.Pos.Z-0.15,self.Pos.X+0.15,self.Pos.Y+0.15,self.Pos.Z+0.15,self.Color:Compose())
+    end
+
+---------------------------------
+			if Editor.SelObj == self and INP.Key(Keys.Q) == 2 then
+      				local sx,sy,sz = R3D.VectorToScreen(self.Pos.X,self.Pos.Y,self.Pos.Z)
+          			HUD.PrintXY(sx+3, sy-100, "Intensity = "..self.Intensity, "timesbd", 220, 50, 50, 50)
+			end
+---------------------------------
+end
+--============================================================================
+function CLight:EditTick(delta)
+    if not Editor.EditLights then return end
+    -- edit
+    if Editor.SelObj == self then
+--------------------------
+        if INP.Key(Keys.X) == 1 then
+		Lev:LookAt(Editor.SelObj)
+		PlaySound2D("misc/Editor/Editor_lookatObj")
+        end
+--------------------------
+        	if INP.Key(Keys.MouseWheelForward) == 1 and INP.Key(Keys.LeftCtrl) == 2 then
+			self.Intensity = self.Intensity + 0.5
+			if Editor.SelObj.Apply then Editor.SelObj:Apply() end
+
+		elseif INP.Key(Keys.MouseWheelBack) == 1 and INP.Key(Keys.LeftCtrl) == 2 and self.Intensity >= 0.6 then
+			self.Intensity = self.Intensity - 0.5
+			if Editor.SelObj.Apply then Editor.SelObj:Apply() end
+
+        	elseif INP.Key(Keys.MouseWheelForward) == 1 then
+			self.Range = self.Range + 1
+			if Editor.SelObj.Apply then Editor.SelObj:Apply() end
+
+		elseif INP.Key(Keys.MouseWheelBack) == 1 and self.Range >= 1.1 then
+			self.Range = self.Range - 1
+			if Editor.SelObj.Apply then Editor.SelObj:Apply() end
+       		 end
+--------------------------
+        	if INP.Key(Keys.G) == 1 then
+			self.Pos = OppositeToCamera()
+			if Editor.SelObj.Apply then Editor.SelObj:Apply() end
+			CONSOLE.AddMessage("Item -- "..Editor.SelObj._Name.." Moving Successful")
+			PlaySound2D("misc/Editor/Editor_moveObj")
+       		 end
+--------------------------
+		if INP.Key(Keys.C) == 1 and INP.Key(Keys.LeftCtrl) == 2 then
+    				INP.Reset() 
+    				Editor.SelObj = Editor:CloneObject(Editor.SelObj,true)
+
+				CONSOLE.AddMessage("Light -- "..self._Name.." Clone in Same Place Successful to "..Editor.SelObj._Name)
+				PlaySound2D("misc/Editor/Editor_CloneObj")
+
+		elseif INP.Key(Keys.C) == 1 then
+    				INP.Reset()
+    				Editor.SelObj = Editor:CloneObject(Editor.SelObj,false)
+
+				CONSOLE.AddMessage("Light -- "..self._Name.." Clone Successful to "..Editor.SelObj._Name)
+				PlaySound2D("misc/Editor/Editor_CloneObj")
+		end
+--------------------------
+        if INP.Key(Keys.R) == 1 then
+			local ipath = "../Data/Levels/"..Lev._Name.."/"..self._Class.."/"..Editor.SelObj._Name.."."..self._Class
+				if not Editor.SelObj == isFile(ipath) then 
+					CONSOLE.AddMessage("Item -- "..Editor.SelObj._Name.." -- Not Saved")
+					PlaySound2D("misc/Editor/Editor_ErrorObj")
+				else
+					CONSOLE.AddMessage("Light -- "..Editor.SelObj._Name.." -- Successful Reset")
+					GObjects:ResetObject(Editor.SelObj)
+					PlaySound2D("misc/Editor/Editor_resetObj")
+				end
+        end
+--------------------------
+        	if INP.Key(Keys.S) == 1 then
+			GObjects:SaveToCurrentLevel(Editor.SelObj)
+				CONSOLE.AddMessage("Light -- "..Editor.SelObj._Name.." -- Saved on level -- "..Lev._Name)
+				PlaySound2D("misc/Editor/Editor_saveObj")
+		end
+--------------------------
+        if INP.Key(Keys.NumPlus) == 2 then        
+            self.Range = self.Range + 6 * delta
+        end
+        if INP.Key(Keys.NumMinus) == 2 then        
+            self.Range = self.Range - 6 * delta
+        end
+        if not self._Rot then		-- ?
+			self._Rot = Quaternion:New()
+			self._Rot:FromNormalZ(self.Direction.X,self.Direction.Y,self.Direction.Z)
+        end
+
+        self.Direction.X,self.Direction.Y,self.Direction.Z = self._Rot:TransformVector(0,0,1)
+        self:Apply(self)
+    else
+        -- picking point 
+        if MOUSE.LB() == 1 then        
+            local sx,sy,sz = R3D.VectorToScreen(self.Pos:Get())
+            if Dist2D(MX,MY,sx,sy) <  15  then
+                Editor.ObjEdited = true                
+                if Editor.SelObj ~= self then Editor:SelectObject(self) end
+            end
+        end    
+    end
+
+end
+--============================================================================
+function CLight:Rescale(factor)
+    self.Pos:MulByFloat(factor)
+    self.StartFalloff = self.StartFalloff * factor
+    self.Range = self.Range * factor
+    self:Apply(self)
+end

@@ -1,0 +1,5 @@
+o.Mesh = "leaves_atest_2sided_03"
+o.Pack = "Ai_Listva.dat"
+o.Scale = 0.4
+o.Pinned = true
+o.OnInitTemplate = CItem.StdOnInitTemplate

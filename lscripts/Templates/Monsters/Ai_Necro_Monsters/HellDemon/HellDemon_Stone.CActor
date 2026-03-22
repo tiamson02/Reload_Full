@@ -1,0 +1,8 @@
+o.BaseObj = "Helldemon.CActor"
+o.Health = 400
+o.enableGibWhenHPBelow = false
+o.disableFreeze = true
+
+o.s_SubClass.xchgTextures = {
+		{"HellDemon_gib", "hell_demon_01"},
+	}

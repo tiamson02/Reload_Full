@@ -1,0 +1,28 @@
+o.Model = "crossbowitem"
+o.Scale = 1
+o.DisabledInVoosh = true
+o.SlotIndex = 10
+o.DisablePrecacheObject = true
+--------------------------
+o.StaticModel = false		-- Отключить анимацию
+o.DisableIcon = false		-- Отключить иконку
+--------------------------
+o.takeDistance = 1.8
+o.RespawnTime = Cfg.WeaponRespawnTime
+o.Ammo = 
+{
+   Arrows = 15,
+    Heads = 0,
+}
+
+o.s_SubClass.SoundsDefinitions = 
+{
+    path  = "weapons/MagicCrossbow",
+    disablePitch = true,
+    pickup = 
+    {
+        samples = {"take-Crossbow1","take-Crossbow2"},
+        dist1 = 15,
+        dist2 = 50,
+    },
+}

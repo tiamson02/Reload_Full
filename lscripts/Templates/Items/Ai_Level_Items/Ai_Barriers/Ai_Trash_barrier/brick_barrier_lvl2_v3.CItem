@@ -1,0 +1,10 @@
+o.Mesh = "brick_barrier_lvl2_v3_Shape"
+o.Pack = "brick_barrier_lvl2_v3.dat"
+o.DestroyPack = "brick_barrier_lvl2_v3_broken.dat"
+
+o.Destroy.Strength = 50
+o.Scale = 0.3
+o.Mass = 10000
+o.Health = 90
+o.Pinned = true
+o.Immortal = false

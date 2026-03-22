@@ -1,0 +1,5 @@
+o.Color = Color:New(240, 240, 255)
+o.Range = 1.5
+o.Type = 2
+o.IsDynamic = true
+o.Intensity = 0.75

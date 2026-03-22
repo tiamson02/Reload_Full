@@ -1,0 +1,18 @@
+o.Mesh = "Tree_Shape16"
+o.Pack = "Tree_16.dat"
+o.Pinned = true
+o.Scale = 0.3
+o.DetailMap.DefaultDetailTex = false
+o.DefaultMaterial = "defaultNTUatest2sided"
+o.Create_PO = false
+o.OnInitTemplate = CItem.StdOnInitTemplate
+--=========================================================================
+function o:OnCreateEntity()
+	if self.Create_PO then
+		self:PO_Create(BodyTypes.FromMesh, nil, ECollisionGroups.Noncolliding)
+	end
+end
+--=========================================================================
+function o:RestoreFromSave() 
+	MESH.SetDefaultMaterial(self._Entity,"defaultNTUatest2sided")
+end

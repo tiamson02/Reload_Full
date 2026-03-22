@@ -1,0 +1,77 @@
+--============================================================================
+-- Message on screen
+--============================================================================
+
+o._timeout = 0
+o._text = ""
+o.BaseName = "PTrainingMessage.CProcess"
+
+o._xPosition = 100
+o._yPosition = 150
+
+local colorTxt = { 230, 161, 97 }
+
+--============================================================================
+function PTrainingMessage:New(timer,text,x,y)
+    local p = Clone(self)
+    p._timeout = timer;
+	p._fullMsgTime = timer;
+    p._text = Hud:ConvertText(text)    
+	
+	if x then
+		p._xPosition = x
+	end
+	
+	if y then
+		p._yPosition = y
+	end	
+	
+    return p
+end
+
+
+function PTrainingMessage:Tick(delta)
+
+	if not Player or Player._died then
+		GObjects:ToKill(self) 
+		return
+	end
+	
+	if self._timeout then
+		self._timeout = self._timeout - delta
+
+		if self._timeout <= 0 then 
+			GObjects:ToKill(self) 
+		end
+	end
+end
+
+function PTrainingMessage:OnToKill()
+end
+
+function PTrainingMessage:PostRender(delta)
+	if Hud._HudOff then return end
+	
+    local w,h = R3D.ScreenSize()
+		
+	local trans = 1
+	
+	if ( self._fullMsgTime - self._timeout ) < 0.6 then
+		trans = (self._fullMsgTime - self._timeout) / 0.6
+	elseif ( self._timeout < 1 ) then
+		trans = self._timeout
+	end
+	
+	
+	local width = 600 * w/1024
+	
+	local x = self._xPosition * w/1024
+	local center = false
+	
+	if self._xPosition < 0 then
+		x = w * 0.5
+		center = true
+	end
+	
+	Hud:DrawTextCenteredStandard( self._text, x , self._yPosition * h/768 , 800 * w/1024, true,"timesbd",26, center)
+end

@@ -1,0 +1,17 @@
+ShadowFireball_burn.Mesh = "pSphereShape1"
+ShadowFireball_burn.Pack = "kamyk.dat"
+o.TestDeathZone = true
+ShadowFireball_burn.Scale = 1
+ShadowFireball_burn.Restitution = 0.08 -- sprezystosc
+ShadowFireball_burn.LinearDamping = 0.2  -- tlumienie liniowe
+ShadowFireball_burn.slowDown = 0.4
+ShadowFireball_burn.TimeToLive = 30 * 3
+ShadowFireball_burn.Mass = 20
+ShadowFireball_burn.HPDrainDistance = 4
+ShadowFireball_burn.HPDrain = 1
+ShadowFireball_burn.burninFX = "Fireplace02_MoreEmbers"
+ShadowFireball_burn.FXwhileFlying = "ShadowFireball_alt"
+ShadowFireball_burn.Decal = "molotov"
+ShadowFireball_burn.whileFlyingSize = 0.11
+
+o.DisableVisOptimalization = true

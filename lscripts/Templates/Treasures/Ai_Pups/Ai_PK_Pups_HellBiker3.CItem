@@ -1,0 +1,23 @@
+o.BaseObj = "Ai_PK_Pups_devilmonk_Cross.CItem"
+o.Mesh = "PK_Pups_HellBiker3"
+o.Pack = "Ai_PK_Pups_HellBiker3.dat"
+
+o.Scale = 0.03
+
+o.Value = 140
+
+o.s_SubClass.bindFX = {
+        {"flarka_kielich", 0.25, nil, {0.15, 0.28, 0.06}, {0, 0, 0}},
+        {"FLARA_HOSTIE", 1.3, nil, {0,0,0}, {0.2, 0, 0.2}},
+	{"ai_egyrt_treaschure_FX", 0.5, nil, {0, 0, 0}, {0, 0, 0}},
+}
+--============================================================================
+function o:OnTake(player)	
+    self.Client_OnTake(player.ClientID,player._Entity,self._Entity,"Ai_PK_Pups_HellBiker3")
+	player:PickupFX("gold")
+
+	Player.BelialHand:StartFuck("HellBiker3")
+
+	Game:GetProfile().Check_when_Player_Find_HellBiker3_Pups = true
+end
+--============================================================================

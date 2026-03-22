@@ -1,0 +1,21 @@
+o.Mesh = "Tree_Shape6"
+o.Pack = "Tree_6.dat"
+o.DestroyPack = "Tree_6_broken.dat"
+o.Health = 32
+o.Pinned = true
+o.Scale = 0.3
+o.Create_PO = true
+o.OnInitTemplate = CItem.StdOnInitTemplate
+--=============================================
+function o:OnCreateEntity()
+	if self.Create_PO then
+		self:PO_Create(BodyTypes.FromMeshNonConvex,nil, ECollisionGroups.Fixed)
+			else
+		self:PO_Create(BodyTypes.FromMesh, nil, ECollisionGroups.Noncolliding)
+	end
+		if self.Pinned then
+		self.Create_PO = self.Create_PO
+	else
+		self:PO_Create(BodyTypes.FromMesh)
+	end
+end

@@ -1,0 +1,17 @@
+o.Scale = 1.0
+o.Mass = 4000
+--o.Pack = "kamulec_item.dat"
+--o.Mesh = "kamulecShape"
+
+o.Mesh = "atest_2sided_barb_wire2Shape"
+o.Pack = "barb_wire_2.dat"
+
+o.DefaultMaterial = "2Sided"
+
+o.CollisionDetect = {
+	MinTime = 1.5,
+	MinStren = 5.0,
+	enableShuffle = true,
+	myVelocityMustBeGreater = true,
+}
+

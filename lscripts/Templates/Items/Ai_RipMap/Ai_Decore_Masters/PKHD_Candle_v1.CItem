@@ -1,0 +1,27 @@
+o.Mesh = "candle01"
+o.Pack = "Ai_candles.DAT"
+o.Scale = 0.03
+o.Pinned = true
+o.OnInitTemplate = CItem.StdOnInitTemplate
+o.IntensityLightMultiplier = 15  
+o.IntensityRangeMultiplier = 7
+o.IfEffect = true
+
+function o:OnCreateEntity(entity)
+	self:PO_Create(BodyTypes.FromMesh,nil, ECollisionGroups.Fixed)
+	if self.IfEffect then
+		i = self.Scale
+
+		self.candlebill = CloneTemplate("CBillboard")
+		self.candlebill.Texture = "sflare1"
+		self.candlebill.Alpha = 0.7
+		self.candlebill.Size = 55*i/2
+		self.candlebill.Color = Color:New(245,168,73,0)
+		self.candlebill.Pos:Set(0.3*i,600.5*i/2,-0.3*i)
+		self.candlebill:Apply()
+		ENTITY.RegisterChild(self._Entity,self.candlebill._Entity,true)
+
+		BindFX(self._Entity,"sawthrower_smallflame", 3*i , nil, 0.3*i,8.5*i,-0.3*i)
+		BindLight(self._Entity,"BlinkLight.CLight",nil,0.3*i,700*i/2,-0.3*i,252, 172, 87,i*10*self.IntensityRangeMultiplier,i*10*self.IntensityLightMultiplier,false)
+	end
+end

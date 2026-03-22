@@ -1,0 +1,9 @@
+o.s_SubClass.SoundsDefinitions = {
+	collisiondetect = {
+		path = "impacts/",
+		samples = {"wire_1","wire_2",}, level=300,
+		dist1 = 20,
+		dist2 = 60,
+	},
+}
+

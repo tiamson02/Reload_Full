@@ -1,0 +1,5 @@
+o.Mesh = "muzzle_trans_2sidedShape"
+o.Pack = "muzzle.dat"
+o.Scale = 0.35
+o.Pinned = true
+o.OnInitTemplate = CItem.StdOnInitTemplate

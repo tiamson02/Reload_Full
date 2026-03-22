@@ -1,0 +1,23 @@
+o.Mesh = "brick_barrier_Shape"
+o.Pack = "brick_barrier_lc_lvl1_v2.dat"
+o.DestroyPack = "brick_barrier_lc_lvl1_v2_broken.dat"
+o.Health = 40
+o.Scale = 0.3
+
+o.Pinned = true
+
+o.Destroy.ExplosionStrength = 2600
+o.Destroy.ExplosionDamage = 1
+o.Destroy.ExplosionRadius = 1
+o.Destroy.AverageDelay = 0
+o.Destroy.AverageVariation = 1
+o.Destroy.Strength = 50	
+o.Destroy.MinSpeedOnCollision = 13
+o.Destroy.Effect = "bricks_crash"
+o.Destroy.EffectScale = 0.7
+o.Destroy.LifetimeAfterExplosion = 3
+
+o.OnInitTemplate = CItem.StdOnInitTemplate
+
+o.PhysicsEnabled = true -- default = false
+

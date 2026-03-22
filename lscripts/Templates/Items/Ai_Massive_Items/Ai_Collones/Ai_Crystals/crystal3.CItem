@@ -1,0 +1,10 @@
+o.Mesh = "crystal_Shape"
+o.Pack = "crystal3.dat"
+o.Pinned = true
+o.Scale = 0.3
+o.Health = 30
+o.CubeMap.Tex = "special/cube_vampire"
+o.DefaultMaterial = "Glass"
+o.LOD = false
+o.UseLightParams = false
+o.DisableLights = false

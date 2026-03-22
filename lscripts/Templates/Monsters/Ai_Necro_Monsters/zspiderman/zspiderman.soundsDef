@@ -1,0 +1,52 @@
+o.s_SubClass.SoundsDefinitions = {
+	
+	attack = {
+		samples = {'zspiderman_attack'},
+		dist1 = 30,
+		dist2 = 70,
+	},
+
+
+	idle = {
+		samples = {'zspiderman_idle'},
+		dist1 = 4,
+		dist2 = 30,
+		disablePitch = true,
+	},
+
+
+
+
+	hit = {
+		samples = {'zspiderman_hit1','zspiderman_hit2','zspiderman_hit3'},
+		dist1 = 30,
+		dist2 = 70,
+	},
+
+	jump = {
+		samples = {'zspiderman_jump',},
+		dist1 = 30,
+		dist2 = 70,
+	},
+	jump_voice = {
+		samples = {'zspiderman_jump_voice',},
+		dist1 = 30,
+		dist2 = 70,
+	},
+
+
+	run = {
+		samples = {'zspiderman_run',},
+		dist1 = 4,
+		dist2 = 60,
+		disablePitch = true,
+	},
+
+	morph = {
+	path = "actor/Boy",
+		samples = {"Boy-transform"},
+		dist1 = 30,
+		dist2 = 70,
+	},
+
+}

@@ -1,0 +1,57 @@
+o.Mesh = "VampShotgun_ammo_Shape"
+o.Pack = "VampShotgunAmmo.dat"
+o.Scale = 0.004
+
+o.SingleModeRespawn = false
+o.AmmoAdd = 1
+o.RespawnTime = 15
+o.s_SubClass ={}
+o.takeDistance = 1.8
+o._DetectAmmo = 1
+o.Mass = 10000
+o.Pinned = false
+o.DisableLights = false
+
+--============================================================================
+function o:OnInitTemplate()
+    self.CubeMap = nil
+    self.DetailMap = nil
+    self.NormalMap = nil
+    self.Impulse = nil
+end
+--============================================================================
+function o:OnCreateEntity()
+    ENTITY.EnableNetworkSynchronization(self._Entity)
+
+	if self.Pinned then
+	else
+		self:PO_Create(BodyTypes.FromMesh)
+	end
+end
+--============================================================================
+function o:OnTake(player)
+--[[	if Game.Difficulty > 2 then
+    		if player.Ammo.Railgun >= CPlayer.s_SubClass.TraumaMaxAmmo.Railgun then return true end
+	else
+    		if player.Ammo.Railgun >= CPlayer.s_SubClass.MaxAmmo.Railgun then return true end
+	end--]]
+
+    self.TakeFX(player._Entity, self.AmmoAdd)
+	Game.PlayerAmmoFound =  Game.PlayerAmmoFound + 1
+    GObjects:ToKill(self)
+end
+--============================================================================
+function o:TakeFX(pe,add)
+    local player = EntityToObject[pe]
+
+    if player then
+        player.Ammo.Railgun = player.Ammo.Railgun  + add * Game.AmmoFoundFactor
+
+        player:CheckMaxAmmo()
+        if player == Player then player:PickupFX() end
+    end
+
+    Templates["Ammo_Railgun.CItem"]:SndEnt("pickup",pe)
+end
+Network:RegisterMethod("Ammo_Railgun.TakeFX", NCallOn.ServerAndAllClients, NMode.Reliable, "eu")
+--============================================================================

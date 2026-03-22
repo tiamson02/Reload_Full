@@ -1,0 +1,9 @@
+o.BaseObj = "CSound"
+o.Falloff.Start = 15
+o.Falloff.End = 35
+o.RandomShift = 4
+o.Interval = 5
+o.Sound = "atmosphere/animals/birds/ambient_bird_exotic01;atmosphere/animals/birds/ambient_bird_exotic02;;atmosphere/animals/birds/ambient_bird_exotic03;;atmosphere/animals/birds/ambient_bird_exotic04;;atmosphere/animals/birds/ambient_bird_exotic05;;atmosphere/animals/birds/ambient_bird_exotic06;;atmosphere/animals/birds/ambient_bird_exotic07;;atmosphere/animals/birds/ambient_bird_exotic08"
+o.EnvironmentIntensity = 6
+o.Volume = 170
+o.Pos = Vector:New(257.08380126953,38.08801651001,246.51223754883)

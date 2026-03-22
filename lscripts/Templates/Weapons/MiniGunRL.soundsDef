@@ -1,0 +1,160 @@
+o.s_SubClass.SoundsDefinitions = 
+{
+    path = "weapons/machinegun",
+    dist1   = 15,
+    dist2   = 50,
+    disablePitch = true,
+-------------------------------------------------------------------------------------
+-- WeaponRespect
+-----------------------
+    crl_start_rotor_barrel	= {path = "weapons/Ai_WeaponRespect/crl", samples = {"crl_start_rotor_barrel"}},
+
+    crl_start_gun		= {path = "weapons/Ai_WeaponRespect/crl", samples = {"crl_start_gun"}},
+
+    crl_GL_reload_shell		= {path = "weapons/Ai_WeaponRespect/crl", samples = {"crl_Grenade_Launcher_reload_shell_01","crl_Grenade_Launcher_reload_shell_02"}},
+
+    crl_rotor_start		= {path = "weapons/Ai_WeaponRespect/crl", samples = {"crl_rotor_start"}},
+
+    crl_rotor_loop		= {path = "weapons/Ai_WeaponRespect/crl", samples = {"crl_rotor_loop"}},
+
+    crl_rotor_stop		= {path = "weapons/Ai_WeaponRespect/crl", samples = {"crl_rotor_stop"}},
+
+    crl_foley_end		= {path = "weapons/Ai_WeaponRespect/crl", samples = {"crl_foley_end"}},
+
+    crl_foley_ammo_start	= {path = "weapons/Ai_WeaponRespect/crl", samples = {"crl_foley_ammo_start"}},
+
+    crl_foley_ammo_end		= {path = "weapons/Ai_WeaponRespect/crl", samples = {"crl_foley_ammo_end"}},
+
+    crl_insert_trigger		= {path = "weapons/Ai_WeaponRespect/crl", samples = {"crl_insert_trigger"}},
+
+    crl_burst_shells		= {path = "weapons/Ai_WeaponRespect/crl", samples = {"crl_burst_shells"}},
+
+    crl_trm_close		= {path = "weapons/Ai_WeaponRespect/crl", samples = {"crl_trm_close"}},
+
+    crl_trm_load_bullet_in	= {path = "weapons/Ai_WeaponRespect/crl", samples = {"crl_trm_load_bullet_in"}},
+
+    crl_reloadBarrel		= {path = "weapons/Ai_WeaponRespect/crl", samples = {"crl_reloadBarrel_1","crl_reloadBarrel_2","crl_reloadBarrel_3"}},
+
+    crl_reloadRL		= {path = "weapons/Ai_WeaponRespect/crl", samples = {"crl_reloadRL_1","crl_reloadRL_2","crl_reloadRL_3"}},
+
+-----------------------
+
+    weapon_generic_Draw		= {path = "weapons/Ai_WeaponRespect", samples = {"weapon_generic_Draw"}},
+
+    weapon_generic_Foley	= {path = "weapons/Ai_WeaponRespect", samples = {"weapon_generic_Foley"}},
+
+    weapon_generic_deploy	= {path = "weapons/Ai_WeaponRespect", samples = {"weapon_generic_deploy"}},
+---------------------------------------------------------------------
+-- Spread Fire
+-----------------------
+
+    CRL_spread_add_rocket	= {path = "weapons/Machinegun/CRL_Upgrade", samples = {"CRL_spread_add_rocket_1","CRL_spread_add_rocket_2","CRL_spread_add_rocket_3","CRL_spread_add_rocket_4","CRL_spread_add_rocket_5"}},
+
+    CRL_spread_rotate		= {path = "weapons/Machinegun/CRL_Upgrade", samples = {"CRL_spread_rotate_1","CRL_spread_rotate_2","CRL_spread_rotate_3","CRL_spread_rotate_4"}},
+
+    CRL_spread_shot		= {path = "weapons/Machinegun/CRL_Upgrade", samples = {"CRL_spread_shot_1","CRL_spread_shot_2","CRL_spread_shot_3","CRL_spread_shot_4","CRL_spread_shot_5"}},
+
+    CRL_spread_add_shot		= {path = "weapons/Machinegun/CRL_Upgrade", samples = {"CRL_spread_add_shot_1","CRL_spread_add_shot_2","CRL_spread_add_shot_3","CRL_spread_add_shot_4","CRL_spread_add_shot_5","CRL_spread_add_shot_6"}},
+
+------------------------------------------------------------------------------------------
+-- Fire
+----------------------
+    rocket_launch = 
+    {
+        samples = {"rl_shoot"},
+    },
+-------------------------------------------------------------------
+-- Alt Fire
+--------------------
+    shot = 
+    {
+        samples = {"mgun_shoot1","mgun_shoot2","mgun_shoot3","mgun_shoot4"}
+    },
+
+    rotor_loop = 
+    {
+        samples = {"rotor-loop"},
+    },
+    rotor_loop2 = 
+    { 
+        samples = {"rotor-loop2"},
+    },
+    rotor_stop = 
+    {
+        samples = {"rotor-stop"},
+    },
+    mp_mixloop = -- rotor + fire + shells (for multiplayer enemies)
+    {
+        samples = {"mgun-mp-loop"},
+    },
+---------------------------------------------------------------------
+-- Combo TrapMine
+-----------------------
+	TrapMine_Shot = 
+    {
+        path = "weapons/machinegun/TrapMine",
+        samples = {"TrapMine_Shot_1","TrapMine_Shot_2","TrapMine_Shot_3"},
+    },
+
+    TrapMine_Reload = 
+    {
+        path = "weapons/machinegun/TrapMine",
+        samples = {"TrapMine_Reload_1","TrapMine_Reload_2","TrapMine_Reload_3"},
+    },
+
+    TrapMine_Explosion = 
+    {
+        path = "weapons/machinegun/TrapMine",
+        samples = {"TrapMine_Explosion_1","TrapMine_Explosion_2","TrapMine_Explosion_3"},
+    },
+
+    TrapMine_Explosion_Alt = 
+    {
+        path = "weapons/machinegun/TrapMine",
+        samples = {"TrapMine_Explosion_Alt_1","TrapMine_Explosion_Alt_2","TrapMine_Explosion_Alt_3"},
+    },
+
+    TrapMine_Body = 
+    {
+        path = "weapons/machinegun/TrapMine",
+        samples = {"TrapMine_Body_1","TrapMine_Body_2","TrapMine_Body_3","TrapMine_Body_4","TrapMine_Body_5","TrapMine_Body_6"},
+    },
+
+    TrapMine_Default = 
+    {
+        path = "weapons/machinegun/TrapMine",
+        samples = {"TrapMine_Default"},
+    },
+
+    TrapMine_Timer = 
+    {
+        path = "weapons/machinegun/TrapMine",
+        samples = {"TrapMine_Timer"},
+    },
+--------------------------------------------------
+-- Others
+--------------
+    out_of_ammo = 
+    {
+        samples = {"mgun-empty"},
+    },
+
+    low_ammo = 
+    {
+    path = "weapons/Ai_LowAmmo",
+        samples = {--[["drgun_low_ammo"--]]"crl_low_ammo_1","crl_low_ammo_2","crl_low_ammo_3"}
+    },
+
+    bullet_hit_wall = 
+    {
+        path = "impacts",
+        samples = {"bullet-stone","bullet-stone2","bullet-stone3","bullet-stone4",
+                    "ricochet1","ricochet2","ricochet3","ricochet4"},
+    },
+    bullet_hit_water = 
+    {
+        path = "impacts",
+        samples = {"bullet-water1","bullet-water2","bullet-water3","bullet-water4",
+                    "bullet-water5"},
+    }
+}

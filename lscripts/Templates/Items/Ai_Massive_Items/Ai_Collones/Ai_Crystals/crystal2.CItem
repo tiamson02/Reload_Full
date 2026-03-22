@@ -1,0 +1,21 @@
+o.Mesh = "crystal2_Shape"
+o.Pack = "crystal2.dat"
+o.IfEffect = true
+o.DestroyPack = "crystal2_broken.dat"
+o.Pinned = true
+o.Scale = 0.3
+o.Health = 100
+
+o.CubeMap.Tex = "special/cube_vampire"
+o.DefaultMaterial = "Glass"
+
+o.Destroy.Effect = "explo_crystal2"
+o.Destroy.EffectScale = 2
+
+o.LOD = false
+
+o.UseLightParams = false
+o.DisableLights = false
+
+-- template, fadeIn, stay, fadeOut, {shiftX, shiftY, shiftZ}, r,g,b, range, intens
+o.Destroy.Light =  {"ExplosionMediumLight", 0.4, 0.1, 1.0, {0, 6, 0}, 100, 150, 255, 18, 8 }

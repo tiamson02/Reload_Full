@@ -1,0 +1,17 @@
+-- only for vampire and vampiregunner
+o.Sequence = 
+{
+    {"L:p._disableHits = true"},
+    {'AI:p,false'},
+    {'EnablePO:p,false'},
+    {"Light:px,py,pz,10,128,194, 5,15, 0.8, 0.1,0.1,0.1"},
+    {'EnableDraw:p,true,true'},
+    {'EnablePO:p,true'},
+    {'Anim:p,"teleport_out",false,0'},
+    {'RunFunction:p,"ElectroSpawn"'},
+    {"PSnd:{'specials/respawns/electric'},10,30"},
+    {"WaitForAnim:p"},
+    {'AI:p,true'},
+    {"L:p._disableHits = nil"},
+}
+

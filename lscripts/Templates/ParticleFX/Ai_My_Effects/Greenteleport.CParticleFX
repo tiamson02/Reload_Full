@@ -1,0 +1,3 @@
+o.BaseObj = "CParticleFX"
+o.Effect = "Greenteleport"
+o.Pos = Vector:New(221.3871307373,5.1333928108215,291.92874145508)

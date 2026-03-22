@@ -1,0 +1,16 @@
+o.Mesh = "tree_3Shape"
+o.Pack = "Tree_3.dat"
+o.Scale = 0.7
+o.Mass = 10000
+o.Health = 10000
+o.Pinned = true
+o.Immortal = true
+o.OnInitTemplate = CItem.StdOnInitTemplate
+--=============================================
+function o:OnCreateEntity()
+		self:PO_Create(BodyTypes.FromMeshNonConvex,nil, ECollisionGroups.Fixed)
+	if self.Pinned then
+	else
+		self:PO_Create(BodyTypes.FromMesh)
+	end
+end

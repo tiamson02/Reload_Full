@@ -1,0 +1,18 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "items/",
+
+	SoundTake = {
+		samples = {"item-coin-take1","item-coin-take2"},
+		dist1 = 5,
+		dist2 = 8,
+		disablePitch = true,
+	},
+
+	collisiondetect = { 
+		path = "weapons/Ai_Shells", 
+		samples = {"Pistol_shell_1","Pistol_shell_2","Pistol_shell_3","Pistol_shell_4","Pistol_shell_5","Pistol_shell_6"}, 
+			disablePitch = true, 
+			dist1 = 16, 
+			dist2 = 40, 
+	}, 
+}

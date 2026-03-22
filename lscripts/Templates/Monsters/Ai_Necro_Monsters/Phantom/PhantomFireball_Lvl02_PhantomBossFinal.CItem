@@ -1,0 +1,15 @@
+o.Mesh = "pSphereShape1"
+o.Pack = "kamyk.dat"
+
+o.Scale = 0.35
+o.Restitution = 0.8 		-- sprezystosc
+o.LinearDamping = 0.0  		-- tlumienie liniowe
+o.TimeToLive = 30 * 12
+o.TestDeathZone = true
+o.fx = 'phantom_spell'
+o.damage = 40
+o.DamageRange = 8
+
+o.DisableVisOptimalization = true
+
+o.DestroyLight =  {"PhantomFireball_Lvl02_PhantomBossFinal_Light", 0.1, 0.3, 0.8, {0, 4, 0}, 255, 153, 204, 13, 7}

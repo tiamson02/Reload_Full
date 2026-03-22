@@ -1,0 +1,57 @@
+o.BaseObj = "Vamp_Big.CActor"
+o.Model = "vamp"
+o.Scale = 1.8
+
+o.CreatePO = true
+o.WalkSpeed = 1.3
+o.NeverRun = true
+o.RotateSpeed = 15
+o.throwHeart = true
+o.Health = 500
+
+
+o.s_Physics = {
+    BodyType = BodyTypes.Fatter,
+    Mass     = 150,
+}
+o.AiParams = {}
+o.AiParams.aiGoals = {"idle",--[["throwRagdoll"--]],"attack", "hunt", "flee", "hear"}
+
+o.AiParams.viewDistance = 50
+o.AiParams.viewAngle = 179
+o.AiParams.viewDistance360 = 50
+
+o.AiParams.hearing = 1.0
+o.AiParams.perception = 1.0
+o.AiParams.walkStep = 7.0
+o.AiParams.updateSpeed = 0.25
+
+o.AiParams.weaponDamage = 2
+o.AiParams.attackRange = 3.1
+o.AiParams.attackRangeAngle = 100
+o.AiParams.delayBetweenAttacks = 30
+
+o.AiParams.RagdollCollDamage = 40		-- jak rzuci kolesiem, to tyle dostaje przeciwnik
+o.AiParams.holdJoint = 'dlo_lewa_root'
+--o.AiParams.holdJointDisplace = Vector:New(0,0,0)
+
+o.AiParams.moveDisplacement = 2.0
+o.AiParams.chanceOfEscapeAfterFire = 0.01
+o.AiParams.escapeTime = 70
+
+o.AiParams.GuardStill = true
+o.AiParams.guardAngle = {0,0}
+o.AiParams.guardAngleRandom = true			-- wtedy guardAngle nie jest uwzgledniany
+o.AiParams.guardChangePosition = {}
+o.AiParams.guardRange = -1
+o.AiParams.stopAfterWalking = 0.3
+o.AiParams.stopAfterWalkingTime = {40,90}
+
+o.AiParams.hostagesRagdollDamping = 0.9
+o.AiParams.hostagesRagdollThrowAngle = 20
+o.AiParams.minDelayBetweenTakeHostage = 2
+o.AiParams.throwSpeed = 50
+
+o.AiParams.ThrowableItem = "VampStone.CItem"
+o.AiParams.disableRotationRagdollWhileTake = true
+o.AiParams.soundAmbientDelay = 4.5

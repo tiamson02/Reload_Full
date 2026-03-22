@@ -1,0 +1,109 @@
+-- atak bliski, bez podchodzenia
+
+AiStates.RunAway = {
+    name = "RunAway",
+	active = false,
+}
+
+function AiStates.RunAway:OnInit(brain)
+	local actor = brain._Objactor
+	local aiParams = actor.AiParams
+
+	Game:Print("RunAway INIT")
+	
+	actor._isRunningAway = true
+	self.active = true	
+
+	self.state = 0
+end
+
+function AiStates.RunAway:OnUpdate(brain)
+	local actor = brain._Objactor
+    local aiParams = actor.AiParams
+
+	if self.state == 0 and not actor._isWalking then
+		self.active = false	
+	end
+	
+end
+
+function AiStates.RunAway:OnRelease(brain)
+	local actor = brain._Objactor
+	actor._isRunningAway = nil
+end
+
+function AiStates.RunAway:Evaluate(brain)
+	local actor = brain._Objactor
+
+	if Lev and Lev.WayPointsMap == "" then
+		return 0
+	end	
+	
+	if self.active then
+		return 1
+	end
+	
+	if actor._runAwayRequestedDelay then
+		actor._runAwayRequestedDelay = actor._runAwayRequestedDelay - 1
+		if actor._runAwayRequestedDelay <= 0 then
+			actor._runAwayRequestedDelay = nil
+		end
+	end
+	
+	if actor._runAwayRequestedPos then		
+		
+		local x,y,z = actor._runAwayRequestedPos.X, actor._runAwayRequestedPos.Y, actor._runAwayRequestedPos.Z
+		-- actor pos
+		local apx, apy, apz = actor.Pos.X, actor.Pos.Y, actor.Pos.Z
+		
+		local distToRun = actor._runAwayDist
+		
+		if not distToRun then distToRun =  7 end
+		
+		for i=0,5 do    
+			
+			-- calculate run dir
+			local vdir = Vector:New( apx - x , apy - y, apz - z)
+			vdir:Normalize()
+			local ang = (45*math.pi/180) * FRand(-1,1)
+			vdir:Rotate(0,ang,0)
+			
+			-- calculate dir point	
+			local ax,ay,az = apx, apy,apz
+			local dist = distToRun*FRand(0.9,1.1)
+			ax = ax + vdir.X*dist
+			ay = ay + vdir.Y*dist
+			az = az + vdir.Z*dist
+			
+			-- check for obstacle		
+			local b,d = WORLD.LineTrace(actor._groundx,actor._groundy + 1,actor._groundz,actor._groundx + vdir.X*(dist + actor._SphereSize * 1.3333),actor._groundy + 1,actor._groundz + vdir.Z*(dist + actor._SphereSize * 1.3333))                        
+			if not b then                     
+				local brain = actor._AIBrain
+				
+				local wpnZone,wpnIdx = WPT.GetClosest(ax,ay,az)        				
+				local wx,wy,wz = WPT.GetPos(wpnIdx)
+				
+--				local path_dist = WPT.GetLength( apx, apy,apz, wx,wy,wz )
+				
+--				Game:Print("Dist to WP = "..path_dist)
+				
+				--if path_dist < dist * 1.3 then
+				
+					actor:Stop()    
+					
+					if wx and  brain._isInCover then brain:GetOutOfCover() end
+					
+					actor:WalkTo(wx,wy,wz,true)
+					actor._runAwayRequestedPos = nil
+					
+					return 1
+				--end
+				
+			end
+			
+		end
+	
+	end
+	
+	return 0
+end

@@ -1,0 +1,22 @@
+o.BaseObj = "FireGiant.CActor"
+
+-- Add Your variable's here --
+
+--===================================
+function o:CustomOnHit()
+	self._disableHits = true
+
+	if self._firstflame then
+		 PARTICLE.Die(self._firstflame)
+		 PARTICLE.Die(self._sflame)
+		 PARTICLE.Die(self._tflame)
+		 self._tflame=nil
+		 self._sflame=nil
+		 self._firstflame=nil
+	end
+end
+
+--- Log --
+-- _disableHits is enabled by default in the function OnInitTemplate(), but dies in a giant fireball attack (Throw()). 
+-- I could not find a reason for this, so just prescribe you want us to function in CustomOnHit() and each blow to the giant will be re-include it.
+-- You can delete my log after reading.

@@ -1,0 +1,27 @@
+o.Mesh = "rock_03_mesh"
+o.Pack = "rock_03.dat"
+o.DestroyPack = "rock_03_broken.dat"
+o.Health = 1000
+o.Scale = 0.3
+o.Pinned = true
+o.Mass = 45000
+o.Immortal = true
+o.Create_PO = true
+o.NotCountable = true
+
+o.Destroy.ExplosionStrength = 170 		--SILA WYBUCHU GEOMETRII
+o.Destroy.ExplosionDamage = 1 			--SILA WYBUCHU NA POSTACIE
+o.Destroy.ExplosionRadius = 1 			--ODLEGLOSC RAZENIA POSTACI
+o.Destroy.AverageDelay = 1
+o.Destroy.AverageVariation = nil
+o.Destroy.Strength = 140			--ZAKRES WYWALENIA SZCZATEK
+o.Destroy.MinSpeedOnCollision = 13
+o.Destroy.LifetimeAfterExplosion = 100  		--SZCZATKI PO WYBUCHU
+o.Destroy.Effect = "stone_crash_point"
+o.Destroy.EffectScale = 5
+
+o.SoundHitByBulletMiniGunOnly = true
+
+
+
+

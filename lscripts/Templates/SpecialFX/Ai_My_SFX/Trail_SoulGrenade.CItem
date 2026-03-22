@@ -1,0 +1,19 @@
+Trail_SoulGrenade.Mesh = "pSphereShape1"
+Trail_SoulGrenade.Pack = "Kamyk.dat"
+Trail_SoulGrenade.Scale = 0.000002
+Trail_SoulGrenade.Restitution = 0.8 -- sprezystosc
+Trail_SoulGrenade.LinearDamping = 0.8  -- tlumienie liniowe
+
+function Trail_SoulGrenade:OnPrecache()
+    Cache:PrecacheParticleFX("Ai_RadiactiveBall_PFX")
+end
+
+function Trail_SoulGrenade:OnCreateEntity()
+    
+    	self:PO_Create(BodyTypes.Sphere,nil, ECollisionGroups.RagdollSpecial)
+    ENTITY.RemoveFromIntersectionSolver(self._Entity)
+    ENTITY.PO_SetMovedByExplosions(self._Entity, false)
+
+    local pfx = AddPFX('Ai_RadiactiveBall_PFX',0.6)
+    ENTITY.RegisterChild(self._Entity,pfx)    
+end

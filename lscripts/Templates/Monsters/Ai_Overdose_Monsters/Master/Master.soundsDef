@@ -1,0 +1,79 @@
+o.s_SubClass.SoundsDefinitions = {
+
+ step1 = {
+		samples = {'master_krok1','master_krok3'},
+		dist1 = 10,
+		dist2 = 40,
+	},
+ step2 = {
+		samples = {'master_krok2','master_krok3'},
+		dist1 = 10,
+		dist2 = 40,
+	},
+
+ idle = {
+		samples = {'master_idle1','master_idle2','master_idle3',},
+		dist1 = 10,
+		dist2 = 40,
+		playChance = 0.1,
+},
+damage = {
+		samples = {'master_hero_hit'},
+		dist1 = 10,
+		dist2 = 40,
+},
+
+master_disappear = {
+		samples = {'master_disappear'},
+		dist1 = 10,
+		dist2 = 40,
+},
+
+
+ hit = {
+		samples = {'master_hit1','master_hit2','master_hit3','master_hit4','master_hit5','master_hit6'},
+		dist1 = 10,
+		dist2 = 40,
+	},
+
+	atak1 = {
+		samples = {'master_at1','master_at2','master_at3','master_at4','master_at5','master_at6','master_at7','master_at8'},
+		dist1 = 10,
+		dist2 = 60,
+	},
+	atak_suicide = {
+		samples = {'master_suicide'},
+		dist1 = 10,
+		dist2 = 60,
+	},
+
+ death = {
+		samples = {'master_death1','master_death2','master_death3','master_death4','master_death5','master_death6',},
+		dist1 = 10,
+		dist2 = 60,
+	},
+
+bodyfalls = {
+		samples = {'master_bodyfalls'},
+		dist1 = 10,
+		dist2 = 30,
+	},
+
+flus = {
+		samples = {'master_flus'},
+		dist1 = 10,
+		dist2 = 50,
+	},
+
+swish1 = {
+		samples = {'master_swish1'},
+		dist1 = 10,
+		dist2 = 30,
+	},
+swish2 = {
+		samples = {'master_swish1'},
+		dist1 = 10,
+		dist2 = 30,
+	},
+        
+}

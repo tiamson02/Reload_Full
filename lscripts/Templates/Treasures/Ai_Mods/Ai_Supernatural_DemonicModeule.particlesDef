@@ -1,0 +1,3 @@
+	o.s_SubClass.bindFX =	{
+				{"priestcloud", 1.1, "joint1", {0,0,0}, {0,0,0} },
+			}

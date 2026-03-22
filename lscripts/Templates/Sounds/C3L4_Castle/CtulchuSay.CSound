@@ -1,0 +1,6 @@
+o.Sound = "c3l4_castle/clulh1;c3l4_castle/clulh2;c3l4_castle/clulh3"
+o.Falloff.Start = 10
+o.Falloff.End = 17
+o.Interval = 5
+o.BaseObj = "fire_loop2.CSound"
+o.Pos = Vector:New(2.319580078125,14.830078125,-399.65173339844)

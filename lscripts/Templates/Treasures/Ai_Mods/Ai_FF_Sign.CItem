@@ -1,0 +1,14 @@
+o.Mesh = "Ai_FF_Sign_shape"
+o.Pack = "Ai_Mod_FF_Sign.dat"
+o.Scale = 0.025
+
+o.BaseObj = "CItem"
+o.DisableLights = false
+o.takeDistance = 1.6
+
+o.force = {20,160,20}
+o.rotate = {10,80,10}
+o.angularDamping = 0.5
+o.Friction = 2.5
+o.Frozen = false
+o.NoRotate = false

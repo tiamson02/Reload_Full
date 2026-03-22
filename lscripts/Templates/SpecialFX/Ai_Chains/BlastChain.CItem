@@ -1,0 +1,17 @@
+o.Mesh = "sik_Shape"
+o.Pack = "sik.dat"
+o.Scale = 0.00001
+o.DisableVisOptimalization = true
+o.Range = 10
+
+o.Speed = 1000
+o.HitAction = 
+{
+	{"L:p.NoBTD_whenActordeath = true"},
+	{"Damage:p, 30, AttackTypes.BulletTimeCombo"},
+	{"PFX:'Ai_Explo',0.7,px,py,pz"},
+    	{"PSnd:{'Atmosphere/Glass/glass_break_2'},10,30"},
+	{"EarthQuake:0.25,0.1,0.25,0.25"},
+	{"TLight:'Vampire_artifact_Blast',px,py+1,pz, 0.2, 0.3, 0.4, true, nil, nil, nil, 15, 4"},
+	{"L:p.NoBTD_whenActordeath = nil"},
+}

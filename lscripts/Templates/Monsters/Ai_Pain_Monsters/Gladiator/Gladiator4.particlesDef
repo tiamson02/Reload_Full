@@ -1,0 +1,6 @@
+o.s_SubClass.ParticlesDefinitions = {
+    hands = {
+        pfx = "stone_crash_nawa_test",
+        scale = 1,
+    }
+}

@@ -1,0 +1,4 @@
+o.Mesh = "floating_island_Shape"
+o.Pack = "floating_island.dat"
+o.Pinned = true
+o.Scale = 0.1

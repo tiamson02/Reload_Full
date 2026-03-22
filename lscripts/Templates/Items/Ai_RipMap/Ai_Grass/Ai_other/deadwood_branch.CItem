@@ -1,0 +1,5 @@
+o.Mesh = "polysurface98_trans_2sided"
+o.Pack = "Ai_deadwood.DAT"
+o.Scale = 0.3
+o.Pinned = true
+o.OnInitTemplate = CItem.StdOnInitTemplate

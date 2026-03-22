@@ -1,0 +1,8 @@
+o.Mesh = "doors_13_base_Shape"
+o.Pack = "doors_13_base.dat"
+ 
+o.Scale = 0.3 --WIELKOSC
+o.TestDeathZone = true
+o.Pinned = true
+
+o.SoundHitByBulletMiniGunOnly = true

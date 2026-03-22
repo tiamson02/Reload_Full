@@ -1,0 +1,183 @@
+o.Model = "Demon02"
+o.Scale = 1
+o.Health = 360
+o.FlySpeed = 4.0
+o.WalkSpeed = 16.0
+o.RunSpeed =20.0
+o.CreatePO = true
+o.RotateSpeed = 34
+o._DontCheckFloors = true
+
+o.DisiableVisTestWhenDead = true
+o.checkColInFlight = 0.3
+o.enableGibWhenHPBelow = 0.1
+o.AlwaysGib = true
+o.stakeCanHitNotLinkedJoint = true
+o.minimumTimeBetweenHitAnimation = 3
+
+o.FiraballRange = 130
+o.FireballDelay = 150 -- 30 = sek, randomowane +/- 20% 
+
+o.DemonBurnEffect = "Demon1_explo"
+o.DemonBurnEffectScale = 0.7
+
+o.DeathFx = 'Demon02_explo'
+o.DeathFxScale = 0.7
+
+o.flameDamage = 2
+
+o.s_Physics = {
+    BodyType = BodyTypes.Sphere,
+--    BodyScale = 1.4,
+    Mass     = 120,
+    --Friction = 0.9,
+}
+
+o.smoothFly = 12.8		-- dobrac
+
+o.s_SubClass = {
+	--rotateHead = 0.2,
+	--rotateHeadBone = "joint5",
+	--rotateHeadMaxSpeed = 0.5,
+    SoundDir = "Demon02",	
+    Animations =  {
+        idle   = {2.0, false,{{0.0,'PlaySound',"idle"},},0.2},
+
+	    fire_attack   = {1.0, false,{ 
+				{0.0,'PlaySound',"fireattack"},
+				{0.2, "StartFlame"},
+				},0.2},
+
+	    far_attack   = {1.0, false,{
+				{0.0,'PlaySound',"farattack"},
+                        	{0.2,'ThrowImmid',nil,true},
+				},0.2},
+
+        hit1		=	{1.0, false,{{0.0,'PlaySound',"hit"},},0.2},
+
+        strafe_left	=	{1.0, false, { },0.2},
+        strafe_right	=	{1.0, false, { }, 0.2},	
+				
+	
+    },
+	Ambients = 		{"idle"},
+
+    flyWalk = "idle",			-- potrzebne? tak :)
+    flyRun = "idle",
+
+    DeathJoints = {
+        'p_wing2','l_wing2','r_p_lokiec','r_l_lokiec','joint11', 'p_wing1','l_wing1','n_kolano', 'p_wing2_end','l_wing2_end'
+    },
+    RagdollCollisions = {
+        MinStren = 2.0,
+        MinTime = 0.7,
+        Bones = {
+				{"root", {"$/impacts/meat-splash5"}, true},		-- joint, {sounds}, blood
+			},
+    },
+    
+    GibExplosionStrength = 7000,
+    GibExplosionRange = 5.0,
+	GibExplosionDeltaY = -1.5,
+	gibFX = "gibExplosion",
+	GibEmitters = {
+		{"root","FX_gib_blood",4},
+                {"stom","FX_gib_blood",4},
+                {"stom1","FX_gib_blood",4},
+                {"stom2","FX_gib_blood",4},
+                {"stom3","FX_gib_blood",4},
+                {"root1","FX_gib_blood",4},
+                {"l_wing1","FX_gib_blood",4},
+                {"l_wing0","FX_gib_blood",4},
+                {"p_wing1","FX_gib_blood",4},
+                {"p_wing0","FX_gib_blood",4},
+                {"r_p_bark","FX_gib_blood",4},
+                {"l_p_bark","FX_gib_blood",4},
+                {"k_szyja","FX_gib_blood",4},
+                {"frd02_0","FX_gib_blood",4},
+                {"frd03_0","FX_gib_blood",4},
+                {"frd00_0","FX_gib_blood",4},
+                {"n_kolano","FX_gib_blood",4},
+                {"p_arm","FX_gib_blood",4},
+                {"k_zebra","FX_gib_blood",4},
+
+	},
+	gibShader = "palskinned_bloody",
+    
+	RagdollCollisionsGib = {
+        	MinStren = 6.0,
+	        MinTime = 0.8,
+	        Bones = {
+		{"root", "bodyfalls", true},		-- joint, {sound}, blood
+
+                {"joint1","gibSplash", true},
+                {"joint6","gibSplash", true},
+                {"joint8","gibSplash", true},
+            },
+	    },
+    
+    Hits = {"hit1"},
+    flyWalk = {"idle","strafe_left","strafe_right"},		-- potrzebne?
+    flyRun = {"idle","strafe_left","strafe_right"},
+}
+
+o.DeathTimer = 4
+
+o.flamerFX = "demon2rflamethr"	
+o.flamerFXScale = 0.25
+
+
+o.AiParams = {}
+o.AiParams.aiGoals = {"DemonIdle","DemonAtak"}
+--o.AiParams.GuardStill = false
+
+o.AiParams.viewDistance = 100
+o.AiParams.viewAngle = 360
+o.AiParams.viewDistance360 = 100
+    
+o.AiParams.maxDeltaY = 4
+o.AiParams.attackRange = 6.5
+
+o.AiParams.attackRangeAcid = 5.0
+o.AiParams.weaponDamage = 45
+--o.AiParams.hearing = 1.0
+--o.AiParams.perception = 1.0
+--o.AiParams.walkStep = 6.0
+
+--o.AiParams.guardRange = 30				-- wyszukuje punkty do ladowania w tym obszarze i generalnie stara sie latac tym w okregu 
+--o.AiParams.walkArea = "Raven00"			-- punkty do ladowania
+--o.AiParams.flyFactor = 0.7				-- im wiekszy, tym mniej chectnie bedzie ladowal
+--o.AiParams.minDistToPoint = 15			-- min. dyst. do punktu branego pod uwage przy ladowaniu
+--o.AiParams.traceSpeed1 = 4				-- co ile 1/30 ma traceowac, gdy lata, przeszkody i miejsca do ladowania
+--o.AiParams.traceSpeed2 = 1				-- co ile 1/30 ma traceowac, czy stoi na ziemi
+--o.AiParams.ambientAnimationFreq = 0.012	-- szansa, gdy stoi, na odpalenie animacji 
+--o.AiParams.distWhenAlwaysEscape = 3.0		-- odleglosc od gracza, przy ktorej zawsze od niego ucieka
+--o.AiParams.distIgnoreSteps = 15			-- nie ucieka po uslyszeniu krokow z odleglosci wiekszej niz ta (tylko sie obraca w tamta strone)
+--o.AiParams.guardRange = -1
+--o.AiParams.guardRangeCalcFloor = false	-- true, to gdy zostanie przekroczony zakres guard, to nowy liczy trace-ujac w dol, przydatne, gdy np. w miedzyczasie cos sie zapadnie nizej
+
+--o.AiParams.flyUp = 0.5
+--o.AiParams.flyDown = 0.65
+--o.AiParams.walkOnTheGroundFreq = 0.015
+o.AiParams.updateSpeed = 0.2
+o.AiParams.soundAmbientDelay = 4.5
+
+o.AiParams.throwAcid = false
+
+o.AiParams.alwaysSee = true
+o.AiParams.moveDelays = {8,14}
+o.AiParams.moveUpRange = 1
+
+o.AiParams.keepMinHeight = 1.0
+
+o.AiParams.strafeDist = 2
+
+o.AiParams.ThrowableItem = "Demon02_fireball.CItem"
+o.AiParams.throwItemBindTo = "head"
+o.AiParams.weaponBindPos = o.AiParams.throwItemBindTo
+o.AiParams.throwItemBindToOffset = Vector:New(0.0,0.0,0.0)
+o.AiParams.weaponBindPosShift = o.AiParams.throwItemBindToOffset
+o.AiParams.throwVelocity = 20
+o.AiParams.throwMaxAnglePitchDiff = 60
+o.AiParams.throwMaxAngleYawDiff = 40
+o.AiParams.throwDeltaY = 1.5		-- domyslnie jest 1.2

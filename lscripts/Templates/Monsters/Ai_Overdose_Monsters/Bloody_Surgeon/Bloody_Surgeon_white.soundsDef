@@ -1,0 +1,84 @@
+o.s_SubClass.SoundsDefinitions = {
+	surgeon_run = {
+		samples = {"surgeon_run1_1","surgeon_run2_1"},
+		dist1 = 5,
+		dist2 = 30,
+	},
+	surgeon_voice = {
+		samples = {"surgeon_hit1","surgeon_hit2","surgeon_hit3"},
+		dist1 = 3,
+		dist2 = 20,
+	},
+	surgeon_swish = {
+		samples = {"surgeon_swish"},
+		dist1 = 8,
+		dist2 = 30,
+	},
+	surgeon_attack1a = {
+		samples = {"surgeon_attack1a"},
+		dist1 = 2,
+		dist2 = 10,
+	},
+	surgeon_attack1b = {
+		samples = {"surgeon_attack1b"},
+		dist1 = 2,
+		dist2 = 10,
+	},
+	shield = {
+	path = "actor/zombie",
+		samples = {"zombie_shieldhit"},
+		dist1 = 8,
+		dist2 = 30,
+	},
+	step1 = {
+	path = "actor/zombie",
+		samples = {'zombs_krok1',},
+		dist1 = 3,
+		dist2 = 20,
+	},
+	step2 = {
+	path = "actor/zombie",
+		samples = {'zombs_krok2',},
+		dist1 = 3,
+		dist2 = 20,
+	},
+	bodyfalls = {
+	path = "actor/zombie",
+		samples = {"zombs_bodyfalls1","zombs_bodyfalls2",},
+		dist1 = 16,
+		dist2 = 60,
+	},
+	shoot = {
+		samples = {'Templar_shoot',},
+		dist1 = 16,
+		dist2 = 60,
+	},
+	atak = {
+		samples = {'Templar-at1','Templar-at2'},
+		dist1 = 10,
+		dist2 = 30,
+		disablePitch = true,
+		playChance = 0.25,
+	},	
+	onAttackOnce = {
+		samples = {"templ-halt1", "templ-halt2", "templ-halt3"},
+		dist1 = 20,
+		dist2 = 50,
+	},
+	hit = {
+		samples = {'templ-hit1','templ-hit2','templ-hit3',},
+		dist1 = 30,
+		dist2 = 70,
+	},
+	weaponlost = {
+		samples = {"templ-weapon-lost1","templ-weapon-lost2","templ-weapon-lost3",},
+		dist1 = 16,
+		dist2 = 60,
+	},
+	death = {
+		samples= {"templ-death1","templ-death2","templ-death3",},
+		dist1 = 16,
+		dist2 = 60,
+	},
+
+}

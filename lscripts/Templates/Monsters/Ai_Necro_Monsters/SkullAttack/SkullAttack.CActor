@@ -1,0 +1,102 @@
+o.Model = "skullAttack"
+o.Scale = 3.0
+o.Health = 85
+o.FlySpeed = 15
+o.CreatePO = true
+o.RotateSpeed = 34
+o._DontCheckFloors = true
+o.DeathTimer = 120
+o.checkColInFlight = 0.3
+o.Immortal = true
+o.NotCountable = true
+o.disableNoAnimDetection = true
+
+o.SearchTimer = 2
+o.AttackDelay = 2
+o.Range = 40
+o.Dmg = 60 -- damage of attack on other actors
+o.Rand = 2.0-- rozproszenie podczas ataku
+
+o.LifeTime = 15
+
+o.s_Physics = {
+    BodyType = BodyTypes.Simple,
+    BodyScale = 0.5,
+    Mass     = 20,
+    --Friction = 0.9,
+}
+
+o.smoothFly = 12.8		-- dobrac
+
+o.s_SubClass = {
+flyWalk ="fly",
+	--rotateHead = 0.2,
+	--rotateHeadBone = "joint5",
+	--rotateHeadMaxSpeed = 0.5,
+    SoundDir = "SkullAttack",	
+    Animations =  {	
+
+		idle    = {1.0, false,{   
+			{0.0,'PlaySound',"SkullAttack" },
+			}},
+            
+		fly    = {1.0, false,{   
+			{0.0,'PlaySound',"SkullAttack" },
+			}},            
+
+		attack    = {1.0, false,{   
+			{0.0,'PlaySound',"SkullAttack" },
+			}},
+
+		death    = {0.5, false,{   
+			{0.0,'PlaySound',"SkullAttack" },
+			}},
+    },
+
+
+    RagdollCollisions = {
+        MinStren = 2.0,
+        MinTime = 0.7,
+        Bones = {
+			},
+    },
+
+    GibExplosionRange = 5.0,
+	GibExplosionDeltaY = -0.5,
+	gibFX = "gibExplosion",
+	GibEmitters = {
+
+	},
+	gibShader = "palskinned_bloody",
+    
+	RagdollCollisionsGib = {
+        	MinStren = 6.0,
+	        MinTime = 0.8,
+	        Bones = {
+            },
+	    },
+}
+
+o.airwarpFX = "SkullPx"
+
+o.AiParams = {}
+o.AiParams.aiGoals = {"DemonIdle","DemonHunt","DemonAtak"}
+
+o.AiParams.viewDistance = 140
+o.AiParams.viewAngle = 360
+o.AiParams.viewDistance360 = 140
+    
+o.AiParams.attackRange = 5.0
+o.AiParams.attackRangeAcid = 5.0
+o.AiParams.weaponDamage = 5
+
+o.AiParams.updateSpeed = 0.3
+o.AiParams.soundAmbientDelay = 4.5
+
+o.AiParams.alwaysSee = true
+o.AiParams.moveDelays = {8,14}
+o.AiParams.moveUpRange = 1
+
+o.AiParams.keepMinHeight = 1.0
+
+o.AiParams.strafeDist = 2

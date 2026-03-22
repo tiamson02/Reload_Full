@@ -1,0 +1,8 @@
+o.Model = "checkpoint"
+o.Scale = 0.8
+o.Frozen = false
+o.takeDistance = 2.4
+o.delay = 1.2
+o.SoundTake = { "misc/checkpoint" }
+o.HealthAdd = 20
+o.bindLight = "Ordeal_checkpoint_Light.CLight"

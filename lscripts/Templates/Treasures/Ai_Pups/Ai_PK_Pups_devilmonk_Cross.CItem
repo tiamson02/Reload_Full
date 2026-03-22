@@ -1,0 +1,34 @@
+o.Mesh = "Monk_s_krestom_2sided"
+o.Pack = "Ai_PK_Pups_devilmonk_Cross.dat"
+
+o.Scale = 0.02
+
+o.Value = 120
+o.takeDistance = 1.0
+o._DetectHolyitem = 0.7
+o.Pinned = true
+o.isHolyItem = true
+o.DisableLights = false
+
+o.s_SubClass.bindFX = {
+        {"flarka_kielich", 0.25, nil, {0.045, 0.13, 0.07}, {0, 0, 0}},
+        {"FLARA_HOSTIE", 1.3, nil, {0,0,0}, {0.2, 0, 0.2}},
+	{"ai_egyrt_treaschure_FX", 0.5, nil, {0, 0, 0}, {0, 0, 0}},
+}
+
+--============================================================================
+function o:OnCreateEntity()
+	self:PO_Create(BodyTypes.FromMesh,nil,ECollisionGroups.InsideItems)
+    ENTITY.PO_SetMovedByExplosions(self._Entity, false)
+    ENTITY.RemoveFromIntersectionSolver(self._Entity) 
+end
+--============================================================================
+function o:OnTake(player)	
+	self.Client_OnTake(player.ClientID,player._Entity,self._Entity,"Ai_PK_Pups_devilmonk_Cross")
+	player:PickupFX("gold")
+
+	Player.BelialHand:StartFuck("DevilMonk")
+
+	Game:GetProfile().Check_when_Player_Find_Devilmonk_Pups = true
+end
+--============================================================================

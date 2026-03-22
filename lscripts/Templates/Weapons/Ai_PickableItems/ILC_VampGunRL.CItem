@@ -1,0 +1,39 @@
+o.Model = "VampGunRL_item"
+o.Scale = 0.4
+o.DisabledInVoosh = true
+o.RespawnTime = Cfg.WeaponRespawnTime
+o.Pinned = false
+o.SlotIndex = 11
+o.DisablePrecacheObject = true
+o.Ammo = 
+{
+    Grenades = 8,
+}
+
+o.CollisionDetect = 
+ { 
+  MinTime = 0.3, 
+  MinStren = 3.0,
+ } 
+
+o.Restitution = FRand(1.0,1.5)	-- прыгучесть на земле
+
+o.s_SubClass.SoundsDefinitions = 
+{
+    path  = "weapons/Necro_Weapons/shotgunM97",
+    disablePitch = true,
+    pickup = 
+    {
+        samples = {"take-shootgun"},
+        dist1 = 15,
+        dist2 = 50,
+    },
+
+	collisiondetect = { 
+		path = "weapons/Ai_Drops", 
+		samples = {"Weapon_Drops_1","Weapon_Drops_2","Weapon_Drops_3","Weapon_Drops_4","Weapon_Drops_5","Weapon_Drops_6","Weapon_Drops_7","Weapon_Drops_8","Weapon_Drops_9","Weapon_Drops_10","Weapon_Drops_11","Weapon_Drops_12","Weapon_Drops_13","Weapon_Drops_14","Weapon_Drops_15","Weapon_Drops_16","Weapon_Drops_17","Weapon_Drops_18","Weapon_Drops_19","Weapon_Drops_20"}, 
+			disablePitch = true, 
+			dist1 = 16, 
+			dist2 = 40, 
+	}, 
+}

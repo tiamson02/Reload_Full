@@ -1,0 +1,55 @@
+o.s_SubClass.SoundsDefinitions = {
+	steps = {
+		samples = {'bones_krok1','bones_krok2','bones_krok3'},
+		dist1 = 10,
+		dist2 = 30,
+	},
+	onAttackOnce = {
+		samples = {"bones_halt1", "bones_halt2"},
+		dist1 = 30,
+		dist2 = 80,
+	},
+	atak = {
+		samples = {'bones_atack2-1','bones_atack2-2'},
+		dist1 = 10,
+		dist2 = 20,
+	},
+	atak3 = {
+		samples = {'bones_death1','bones_death2','bones_death3'},
+		dist1 = 10,
+		dist2 = 20,
+	},
+	
+	swish1 = {
+   		path = "weapons/hellblade",
+		samples = {'hellblase_throwswish1',},
+		dist1 = 10,
+		dist2 = 20,
+	},
+	swish2 = {
+		samples = {'bones-throwhead-swish'},
+		dist1 = 10,
+		dist2 = 20,
+	},
+	bodyfalls = {
+		samples = {'bones_onebone1','bones_onebone2'},
+		dist1 = 20,
+		dist2 = 80,
+	},
+
+    death = {
+		samples = {'bones_death1','bones_death2','bones_death3'},
+		dist1 = 30,
+		dist2 = 80,
+	},
+
+    damage = {
+		samples = {"bones_attack-hit"},
+	},
+
+	hurt = {
+		samples = {"bones_hit","bones_hit2","bones_hit3"},
+		dist1 = 20,
+		dist2 = 80,
+	},
+}

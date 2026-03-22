@@ -1,0 +1,31 @@
+o.Mesh = "bags_Shape"
+o.Pack = "bags.dat"
+
+o.DestroyPack = "bags_broken.dat"
+o.Health = 30 --WYTRZYMALOSC NA STRZAL
+o.Scale = 0.3 --WIELKOSC
+o.TestDeathZone = true
+o.Pinned = true
+
+o.Mass =  130
+o.OnlyExplisionDestroys = true
+
+o.Destroy.ExplosionStrength = 170 --SILA WYBUCHU GEOMETRII
+
+o.Destroy.ExplosionDamage = 1 --SILA WYBUCHU NA POSTACIE
+o.Destroy.ExplosionRadius = 1 --ODLEGLOSC RAZENIA POSTACI
+
+o.Destroy.AverageDelay = 1
+o.Destroy.AverageVariation = nil
+
+o.Destroy.Strength = 70 --ZAKRES WYWALENIA SZCZATEK
+o.Destroy.Radius = 10
+
+o.Destroy.MinSpeedOnCollision = 13
+o.Destroy.ExplosionShift = 5 	-- PRZESUNIECIE EKPLOZJI W KIERUNKUI PRZECIWNYM DO STRZALU - TYLKOA DLA EKSPLOZJI !!!!
+o.Destroy.LifetimeAfterExplosion = 3  --SZCZATKI PO WYBUCHU
+
+o.SoundHitByBulletMiniGunOnly = true
+
+o.Destroy.Effect = "explo_drewno"
+o.Destroy.EffectScale = 4

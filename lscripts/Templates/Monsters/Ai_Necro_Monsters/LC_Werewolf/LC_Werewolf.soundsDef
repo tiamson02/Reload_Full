@@ -1,0 +1,148 @@
+o.s_SubClass.SoundsDefinitions = {
+
+
+	atakvoice = {
+		samples = {'LC_Warewolf_long1_voice','LC_Warewolf_long2_voice','LC_Warewolf_long3_voice','LC_Warewolf_long4_voice',},
+		playChance = 0.5,
+		dist1 = 30,
+		dist2 = 70,
+	},
+
+	onAttackOnce = {
+		samples = {'LC_Warewolf_long1_voice','LC_Warewolf_long2_voice','LC_Warewolf_long3_voice','LC_Warewolf_long4_voice',},
+		playChance = 0.5,
+		dist1 = 30,
+		dist2 = 70,
+	},
+
+	onAttack = {
+		samples = {'LC_Warewolf_long1_voice','LC_Warewolf_long2_voice','LC_Warewolf_long3_voice','LC_Warewolf_long4_voice',},
+		playChance = 0.5,
+	    dist1 = 30,
+		dist2 = 70,
+	},
+
+	attackAmbient= {
+		samples = {'LC_Warewolf_long1_voice','LC_Warewolf_long2_voice','LC_Warewolf_long3_voice','LC_Warewolf_long4_voice',},
+		playChance = 0.5,
+	        dist1 = 30,
+		dist2 = 70,
+	},
+
+
+
+	voice = {
+		samples = {'LC_Warewolf_voice1','LC_Warewolf_voice2','LC_Warewolf_voice3','LC_Warewolf_voice4','LC_Warewolf_voice5','LC_Warewolf_voice6',},
+		dist1 = 30,
+		dist2 = 70,
+	},
+
+	warewolf_hit = {
+		samples = {'LC_Warewolf_hit1','LC_Warewolf_hit2','LC_Warewolf_hit3','LC_Warewolf_hit4',},
+		dist1 = 30,
+		dist2 = 70,
+	},
+
+	attack1 = {
+		samples = {'LC_Warewolf_attack1',},
+		dist1 = 30,
+		dist2 = 70,
+	},
+
+	attack1_voice = {
+		samples = {'LC_Warewolf_attack1_voice',},
+		playChance = 0.5,
+		dist1 = 30,
+		dist2 = 70,
+	},
+
+	attack2_1 = {
+		samples = {'LC_Warewolf_attack2_1',},
+		dist1 = 30,
+		dist2 = 70,
+	},
+
+	attack2_2 = {
+		samples = {'LC_Warewolf_attack2_2',},
+		dist1 = 30,
+		dist2 = 70,
+	},
+
+	attack2_1_voice = {
+		samples = {'LC_Warewolf_attack2_1_voice',},
+		playChance = 0.5,
+		dist1 = 30,
+		dist2 = 70,
+	},
+
+	attack2_2_voice = {
+		samples = {'LC_Warewolf_attack2_2_voice',},
+		playChance = 0.5,
+		dist1 = 30,
+		dist2 = 70,
+	},
+
+	attack3 = {
+		samples = {'LC_Warewolf_attack3',},
+		dist1 = 30,
+		dist2 = 70,
+	},
+
+	attack4 = {
+		samples = {'LC_Warewolf_attack4',},
+		dist1 = 30,
+		dist2 = 70,
+	},
+
+	charge1 = {
+		samples = {'LC_Warewolf_charge1',},
+		dist1 = 30,
+		dist2 = 70,
+	},
+
+	charge2 = {
+		samples = {'LC_Warewolf_charge2',},
+		dist1 = 30,
+		dist2 = 70,
+	},
+
+	charge2_voice = {
+		samples = {'LC_Warewolf_charge2_voice','LC_Warewolf_charge2_voice2',},
+		playChance = 0.5,
+		dist1 = 30,
+		dist2 = 70,
+	},
+
+
+
+
+	step_left = {
+		samples = {'LC_Warewolf_step1',},
+		dist1 = 8,
+		dist2 = 25,
+	},
+	step_right = {
+		samples = {'LC_Warewolf_step2',},
+		dist1 = 5,
+		dist2 = 25,
+	},
+
+
+
+
+
+
+	death = {
+		samples = {"LC_Warewolf_death1_voice","LC_Warewolf_death2_voice","LC_Warewolf_death3_voice",},
+		dist1 = 30,
+		dist2 = 70,
+	},
+
+	ambients = {
+		samples = {"Vampire-idle1", "Vampire-idle2"},
+		dist1 = 10,
+		dist2 = 50,
+	},
+
+
+}

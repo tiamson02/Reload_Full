@@ -1,0 +1,10 @@
+o.Mesh = "wooden_barrier_lvl2_v4_Shape"
+o.Pack = "wooden_barrier_lvl2_v4.dat"
+o.DestroyPack = "wooden_barrier_lvl2_v4_broken.dat"
+o.Destroy.Strength = 50
+
+o.Scale = 0.3
+o.Mass = 10000
+o.Health = 90
+o.Pinned = true
+o.Immortal = false

@@ -1,0 +1,5 @@
+o.Color = Color:New(255,255,255,0)
+o.BaseObj = "Torch.CBillboard"
+o.Size = 3
+o.Texture = "flarka_centered"
+o.Pos = Vector:New(-0.63260221481323,1.7629289627075,8.219367980957)

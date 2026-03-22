@@ -1,0 +1,33 @@
+o.s_SubClass.SoundsDefinitions = {
+	hit = {
+		samples = {'Demon02_hit1','Demon02_hit2'},
+		dist1 = 200,
+		dist2 = 200,
+	},
+	death = {
+		samples = {'Demon02_death'},
+		dist1 = 200,
+		dist2 = 200,
+	},
+fireattack= {
+		samples = {'Demon02_fireatack'},
+		dist1 = 200,
+		dist2 = 200,
+	},
+farattack = {
+		samples = {'Demon02_farattack'},
+		dist1 = 200,
+		dist2 = 200,
+	},
+
+idle = {
+		samples = {'Demon02_idle1','Demon02_idle2'},
+		dist1 = 200,
+		dist2 = 200,
+	},
+look = {
+		samples = {'Demon02_look1','Demon02_look2'},
+		dist1 = 200,
+		dist2 = 200,
+	},
+}

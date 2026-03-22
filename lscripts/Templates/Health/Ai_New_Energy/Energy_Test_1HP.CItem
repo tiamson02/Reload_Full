@@ -1,0 +1,23 @@
+o.BaseObj = "Energy.CItem"
+--============================================================================
+function o:OnCreateEntity()
+    self:BindFX("Ai_Dark_Matter_4_FX",0.2,"e1")
+    self:BindFX("Ai_Dark_Matter_4_FX",0.2,"e2")
+    self:BindFX("Ai_Dark_Matter_4_FX",0.2,"e3")
+    self:BindFX("Ai_Dark_Matter_4_FX",0.2,"e4")
+    self:BindFX("Ai_Dark_Matter_4_FX",0.2,"e5")
+    self:BindFX("Ai_Dark_Matter_4_FX",0.2,"e6")
+    self.takeDistance = self.SoulTakeDistance + Game.SoulCatchDistance
+    self._velocity = 0
+end
+--===========================================================================
+function o:OnTake(player)
+    if not player then return end
+
+    player.Health = 1
+    player:PickupFX()
+    Templates["Energy.CItem"]:Snd2D("pickup")
+------------
+	AddAction({{"TLight:'ExplosionLight', PX, PY+2, PZ, 0, 0.1, 0.2, false, nil, nil, nil, 4, 1"}})
+------------
+end

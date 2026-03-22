@@ -1,0 +1,14 @@
+-- from water an enter animation
+o.Sequence = {
+    {"Object:'FX_SpawnMarshWater.CActor',false,px,py-1,pz,p.angle"},
+    {"L:p._disableHits = true"},
+    {'AI:p,false'},
+    {"PSnd:'specials/respawns/water',20,30"},
+    {'EnablePO:p,false'},
+    {'Anim:p,"enter",false,0'},
+    {'EnableDraw:p,true'},
+    {"WaitForAnim:p"},
+    {'AI:p,true'},
+    {"L:p._disableHits = nil"},
+    {'EnablePO:p,true'},
+}

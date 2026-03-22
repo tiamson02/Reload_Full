@@ -1,0 +1,63 @@
+o.s_SubClass.SoundsDefinitions = {
+	step1 = {
+		samples = {'geisha_krok1','geisha_krok3'},
+		dist1 = 10,
+		dist2 = 30,
+	},
+	step2 = {
+		samples = {'geisha_krok2','geisha_krok3'},
+		dist1 = 10,
+		dist2 = 30,
+	},
+	swish1 = {
+		samples = {'geisha_swish1'},
+		dist1 = 10,
+		dist2 = 30,
+	},
+	swish2 = {
+		samples = {'geisha_swish2'},
+		dist1 = 10,
+		dist2 = 30,
+	},
+	atak = {
+		samples = {'geisha_at1','geisha_at2','geisha_at3','geisha_at4','geisha_at5','geisha_at6','geisha_at7','geisha_at8','geisha_at9','geisha_at10'},
+		dist1 = 10,
+		dist2 = 40,
+	},
+	suicide = {
+		samples = {'geisha_suicide'},
+		dist1 = 10,
+		dist2 = 30,
+	},
+
+
+	hit = {
+		samples = {'geisha_hit1','geisha_hit2','geisha_hit3','geisha_hit4','geisha_hit5','geisha_hit6',},
+		dist1 = 30,
+		dist2 = 70,
+	},
+	bodyfalls = {
+		samples = {"geisha_bodyfalls"},
+		dist1 = 16,
+		dist2 = 60,
+	},
+	weaponlost = {
+		samples = {"zombie-weapon-lost1","zombie-weapon-lost2","zombie-weapon-lost3",},
+		dist1 = 16,
+		dist2 = 60,
+	},
+
+	attackAmbient = {
+		samples = {'geisha_at1','geisha_at2','geisha_at3','geisha_at4','geisha_at5','geisha_at6','geisha_at7','geisha_at8','geisha_at9','geisha_at10','geisha_at11','geisha_at12','geisha_at13',},
+		dist1 = 16,
+		dist2 = 60,
+	},
+    death = {
+		samples = {"geisha_death1","geisha_death2","geisha_death3",},
+		dist1 = 16,
+		dist2 = 60,
+	},
+    damage = {
+		samples = {"zombie_hits_hero"},
+    },
+}

@@ -1,0 +1,7 @@
+o.Mesh = "kolumienka_lvl6_Shape"
+o.Pack = "kolumienka_lvl6.dat"
+o.Scale = 0.7
+o.Mass = 10000
+o.Health = 10000
+o.Pinned = true
+o.Immortal = true

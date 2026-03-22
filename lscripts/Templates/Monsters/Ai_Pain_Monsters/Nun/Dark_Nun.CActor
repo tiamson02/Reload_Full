@@ -1,0 +1,63 @@
+o.BaseObj = "Nun2.CActor"
+
+o.Health = 200
+
+o.WalkSpeed = 2.5
+o.RunSpeed = 2.5
+o.RotateSpeed = 9
+
+o.AiParams.viewDistance = 60
+o.AiParams.attackRange = 2.8
+o.AiParams.hearing = 60.0
+
+o.AiParams.chanceOfEscapeAfterFire = 0.04
+o.AiParams.alwaysSee = true
+o.AiParams.huntPlayer = true
+
+o.s_SubClass.Animations.atakczar = {1.0, false, {
+				{0.7,'PlaySound',"swish"},
+				{0.90,'ThrowImmid',nil,true,"d_l_4_3",-5,-2,-2,-2},
+				{0.96,'ThrowImmid',nil,true},
+				{1.02,'ThrowImmid',nil,true,"d_l_4_3", 5,2,2,2},
+					}}
+
+o.s_SubClass.xchgTextures = {
+		{"nuntexture2","nuntexture2a"},
+		{"nuntexture2_add","nuntexture2a_add"},
+		{"NUNtexture3","NUNtexture3a"},
+		{"nuntexture3_add","nuntexture3a_add"},
+		{"NUNtexture4","NUNtexture4a"},
+		{"kosanuna","kosanuna_a"},
+	}
+
+o.s_SubClass.bindFX = {
+		{"Nun_fx_red", 0.2, "szmata_back_5",0,0,0},
+		{"Nun_fx_red", 0.2, "szmata_p_5",0,0,0},
+		{"Nun_fx_red", 0.2, "szmata_front_5",0,0,0},
+		{"Nun_fx_red", 0.2, "szmata_l_5",0,0,0},
+	}
+
+o.s_SubClass.gibFX = "helldemon_redFX2"
+o.s_SubClass.GibEmitters = {
+				{"root","Nun_fx_red",1,0.2},
+				{"k_zebra","FX_gib_blood",-1},
+				{"r_l_bark","FX_gib_blood",-1},
+				{"r_p_bark","FX_gib_blood",1},
+				{"r_l_bark_root","FX_gib_blood",-1},
+				{"k_szyja","FX_gib_blood",-1},
+	}
+
+o.AiParams.aiGoals = {"idle","attack", "hunt", "flee", "hear", "throw"}
+
+o.AiParams.throwAmmo = 100
+
+o.AiParams.ThrowTab =
+{
+    {
+        "NunSpell.CItem","atakczar","d_l_4_3",0,0,Vector:New(0.0,0.0,-0.3)
+    },
+
+    {
+        "NunFireBall.CItem","atakczar","d_l_srodek",30.0,45.0,Vector:New(0.0,0.0,-0.3)
+    },
+}

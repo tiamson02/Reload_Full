@@ -1,0 +1,19 @@
+-- No "enter" Animation and "wakeup" goal
+o.BaseObj = "Bones.CActor"
+o.Animation = "idle"
+o.AnimationLoop = nil
+o.AiParams.aiGoals = {"idle","attack", "hunt", "hear","flee", "ABbones"}
+
+--========================================================================
+function o:OnCreateEntity()
+	self:BindFX("glow")
+end
+--========================================================================
+function o:OnInitTemplate()
+    self:SetAIBrain()
+	--Game:Print("I'm Bones, James Bones")
+	self._AIBrain._ready = true
+end
+--========================================================================
+function o:OnApply()
+end

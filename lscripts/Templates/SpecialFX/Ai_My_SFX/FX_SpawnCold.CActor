@@ -1,0 +1,29 @@
+EDITOR.AddObjectTemplate("Particles","FX_SpawnCold","FX_SpawnCold.CActor");	
+
+FX_SpawnCold.Model = "spawn"
+FX_SpawnCold.Scale = 4
+FX_SpawnCold.NotCountable = true
+
+FX_SpawnCold.s_SubClass = 
+{
+    Animations = {  
+        idle        = {1.0},
+    },
+}
+
+function FX_SpawnCold:OnPrecache()
+	Cache:PrecacheParticleFX("SpawnCold")
+end
+
+function FX_SpawnCold:OnCreateEntity()
+	self:BindFX("SpawnCold",1,"e1")
+	self:BindFX("SpawnCold",1,"e9")
+end
+
+function FX_SpawnCold:OnFinishAnim(name)
+    ENTITY.UnregisterAllChildren(self._Entity)
+    GObjects:ToKill(self)
+end
+
+
+o.Immortal = true

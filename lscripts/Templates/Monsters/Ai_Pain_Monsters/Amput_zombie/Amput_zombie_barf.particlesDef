@@ -1,0 +1,16 @@
+o.s_SubClass.ParticlesDefinitions = {
+	barf = {
+		pfx = "apoc_womit",
+		scale = 0.3,
+		offset = Vector:New(0,0,0),
+		joint = "k_glowa",
+	},
+
+	death = {
+		pfx = "amputee_blood",
+		scale = 0.9,
+		offset = Vector:New(0,0,0),
+		joint = "szczeka",
+		rotateWithJoint = true,
+	},
+}

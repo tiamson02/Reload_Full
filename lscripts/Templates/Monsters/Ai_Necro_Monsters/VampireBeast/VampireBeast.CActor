@@ -1,0 +1,290 @@
+o.Model = "VampireBeast"
+o.Scale = 1
+o.Health = 1500
+o.CreatePO = true
+o.WalkSpeed = 2.5
+o.RunSpeed = 6
+o.RotateSpeed = 7
+o.DamageToPlayHit = 500
+o._disableHits = true
+-------
+o.NoSlowed = true
+o.disableFreeze = true
+o.NoReincarnation = true
+-------
+o.throwHeart = false
+--o.throwHeart = "red"
+o.UseNormalMap = true
+o.minimumTimeBetweenHitAnimation = 3
+o.SpawnFromCrouch = false
+o.Animation = "idle"
+o._burnBurn = 0
+
+--o.HitAlwaysStop = true
+o.BreakWalkActionWhenNearPlayer = 17 -- odleglosc, przerywa akcje typu Run i atakuje (default 5)
+
+-- ustawienia takow
+o.FarAttackRange = 4.3 -- zasieg dalekiego ataku
+o.AttackRange = 4.3 -- zasieg normalnego ataku
+o.FarAttackSens = 6.0 -- co ile bedzie padal atak zasiegowy
+o.StompDmg = 16 -- dmg stompa
+o.ClawDmg = 40 -- dmg pazura
+o.ClawRange = 2.8 -- zasieg pazurow
+o.NoticeSens = 2.5 --co ile moze robic notica
+o.UpStrength = 4 --sila podrzucania
+
+o.HasKey = false
+
+o.s_Physics = {
+    BodyType = BodyTypes.Sphere,
+    Mass     = 6000,
+}
+
+o.s_SubClass = {
+    --rotateHead = 3.1415 * 0.1,			-- zakres
+    --rotateHeadBone = "k_szyja",
+    --rotateHeadMaxSpeed = 0.2,
+    SoundDir = "VampireBeast",
+
+	Drops =
+    {        
+        {
+            item             = "Orb_Mana",
+            fromJoint        =  "basior",
+            chanse           = 0,
+			number = {5, 10},
+        },  
+        
+        {
+            item             = "Orb_Health",
+            fromJoint        =  "basior",
+            chanse           = 0,
+			number = {5, 10},
+        },   
+    },
+
+	Animations = {
+		idle    = {1.0, false,{{0.0,"PlaySound","idle"},},nil},
+		getup_from_altar    = {1.0, false,{},0.2,false},        
+--		idle    = {1.0, false},
+        fight = {1.0, false},
+		hit1 = {1.0, false},
+		hit2 = {1.0, false},
+		
+		walk    = {0.3, MC.ETransX + MC.ETransZ,{
+                {0.5,"PlaySound","step1"}, 
+                {0.0,"PlaySound","step2"},
+                {0.5,"FootFX","Paluchy_u_giry"},
+                {0.0,"FootFX","Paluchy_u_giry1"},           
+		{0.0,"PlaySound","breath_voice"},		  
+                },0.2,true},
+                notice = {1.0, false,{
+ --             {0.5,"PlaySound","notice"},
+                {0.0,"PlaySound","wallbreaker_voice"},
+                }},
+		run     = {0.3, MC.ETransX + MC.ETransZ,{
+	                {0.5,"PlaySound","step1"},
+	                {0.0,"PlaySound","step2"},
+--		{0.0,"PlaySound","ambient_voice"},	
+	                {0.5,"FootFX","Paluchy_u_giry"},
+	                {0.0,"FootFX","Paluchy_u_giry1"},
+                },0.2,true},
+        attack1= {1.0, false,{
+	                {0.515,"Scratch","paluchy_end1",true},                
+					{0.0,"PlaySound","attack1"},
+	                {0.0,"PlaySound","attack_voice1"},
+                },0.4,true},
+		attack2= {1.0, false,{
+	                {0.8,"Stomp"},
+	                {0.8,"HammerFx","paluchy_end"},
+	                
+			--		{0.5,"PlaySound","hit1"},
+					{0.0,"PlaySound","attack2"},
+					{0.0,"PlaySound","attack_voice2"},
+				},0.4,true},
+                attack3= {1.0, false,{
+					{0.70,"ThrowUp"},
+					{0.0,"PlaySound","attack3"},
+					{0.0,"PlaySound","attack_voice3"},
+                },0.4,true},    
+                hit1= {1.0, false,{
+					{0.0,"PlaySound","hit1_voice"},
+                }},
+                hit2= {1.0, false,{
+					{0.0,"PlaySound","hit2_voice"},
+                }},   
+                death1= {1.0, false, {
+					{0.0,"PlaySound","death_voice"},
+				}}, 
+
+                wallbreaker = {1.0,false,{
+                {0.65,"WallBreaker","paluchy_end"},
+                {1.30,"WallBreaker","paluchy_end1"},
+                {2.3,"WallBreaker","paluchy_end1"},
+                {2.3,"WallBreaker","paluchy_end"},
+                {2.7,"WallBreaker","paluchy_end1"},
+                {2.7,"WallBreaker","paluchy_end"},                
+                {3.1,"WallBreaker","paluchy_end1"},
+                {3.1,"WallBreaker","paluchy_end"},                     
+		{0.3,"PlaySound","wallbreaker"},           
+                {0.0,"PlaySound","wallbreaker_voice"},
+                }},
+    },
+
+	RagdollCollisions = {
+		MinStren = 4.2,
+		MinTime = 0.6,
+		Bones = {
+				{"k_szyja", "bodyfalls", true},		-- joint, {sound}, blood
+				{"gun","weaponlost",false},
+			}
+	},
+--    notBleedingJoints = {
+--		gun = {},
+--    },
+
+	Hits = {"hit1", "hit2"},
+	ragdollJoint = "root",
+	Ambients = {"idle"},
+	walk = {"walk"},
+	NearAttacks = {"hit","kick"},
+    
+	DeathJoints = {
+	    "klata",
+	    "przedramie1",
+	    "przedramie",
+		"w_szmata4",
+	    "paluchy3",
+	    "paluchy1",
+	    "ramie",
+		"klata1",
+		"ROOOT",
+	    "ramie1",
+	    "szczena2",
+	    "Udo1",
+		"Stopa1",
+		"Stopa4",
+		"kciuk1",
+		"kciuk3",
+	    
+	    "Udo",
+		},
+
+    gibFX = "gibExplosion",
+	GibEmitters = {
+				{"Udo1","FX_gib_blood_big",-1},
+				{"Udo","FX_gib_blood",-1},
+				{"w_szmata3","FX_gib_blood",-1},
+				{"w_szmata4","FX_gib_blood",1},
+				{"w_szmata_end","FX_gib_blood",-1},
+				{"P_ramie","FX_gib_blood",1},
+				{"L_obojczyk","FX_gib_blood",-1},
+				{"P_obojczyk","FX_gib_blood",-1},
+				{"P_nadgarstek","FX_gib_blood",1},
+				{"P_lokiec","FX_gib_blood",1},
+    },	
+	gibShader = "palskinned_bloody",
+    	
+	GibExplosionStrength = 7000,
+	GibExplosionRange = 2.0,
+	GibExplosionDeltaY = -1.0,
+	
+    RagdollCollisionsGib = {
+        MinStren = 6.0,
+        MinTime = 0.8,
+        Bones = {
+				{"n_l_biodro", "gibSplash", true},
+				{"n_p_biodro", "gibSplash", true},
+				{"r_l_bark", "gibSplash", true},
+				{"r_p_bark", "gibSplash", true},
+				{"r_p_bark_root", "gibSplash", true},
+				{"r_l_bark_root", "gibSplash", true},
+				{"k_szyja", "gibSplash", true},
+				{"gun","weaponlost",false},
+			},
+    },
+
+}
+
+o.DeathTimer = 150
+o.AiParams = {}
+o.AiParams.aiGoals = {"idle","BeastSeeEnemy","BeastFarAtak","BeastAtak", --[["BeastAngry" --]]}
+o.AiParams.viewDistance = 100			-- zasieg widzenia
+o.AiParams.viewAngle = 90				-- kat widzenia
+o.AiParams.viewDistance360 = 50			-- zasieg widzenia z katem widzenia 360 stopni
+    
+o.AiParams.hearing = 1.0				-- zasieg sluchu
+o.AiParams.perception = 1.0				-- szansa uslyszenia halasu
+o.AiParams.walkStep = 7.0
+
+o.AiParams.GuardStill = false			-- true, nie bedzie sie poruszal w trybie guard
+o.AiParams.guardAngle = {0,0}			-- (min, max) kat o jaki sie nie bedzie sie poruszal w "idle"
+o.AiParams.guardAngleRandom = true
+o.AiParams.guardChangePosition = {30,60}-- (min, max) dlugosc pauzy pomiedzy obrotami
+o.AiParams.guardRange = 30				-- max. zasieg patrolu
+--o.AiParams.useOnlyWaypointsWhenGuard = false	-- wykorzystuje tylko WayPointy przy chodzeniu w trybie guard
+o.AiParams.stopAfterWalking = 1			-- szansa zatrzymania po przejsciu do kolejnego punktu
+o.AiParams.stopAfterWalkingTime = {30,90}	-- (min, max) czas zatrzymania
+
+--o.AiParams.walkArea = ""
+o.AiParams.walkAreaRandom = false
+o.AiParams.WalkAreaWhenAttack = true
+o.AiParams.FinishMovementBeforeAttack = false	-- atakuje dopiero gdy dojdzie do wczesniej zaplanowanego punktu
+
+o.AiParams.changePosAfterFire = 0.84		-- szansa, ze zmieni pozycje po strzale
+o.AiParams.delayBetweenAttacks = 26
+o.AiParams.moveDisplacement = 2.0
+
+o.AiParams.chanceOfEscapeAfterFire = 0.0	-- szansa, ze moster ucieknie po strzale
+o.AiParams.escapeTime = 120			-- typowy czas ucieczki
+
+o.AiParams.updateSpeed = 0.33
+o.AiParams.alwaysSee = false
+o.AiParams.huntPlayer = false
+    
+o.AiParams.doNotRotateWhenShooting = false
+o.AiParams.soundAmbientDelay = 4
+o.AiParams.weapon = {
+		bulletsPerShot = 1,
+		maxDist = 40,
+		minDist = 2.0,
+		spreadAngle = 2.0,
+		damagePerBullet = 5,
+		PO_HitForce = 333,
+		maxYaw = 45,				-- maksymalna odchylka broni lewo/prawo w stos. do kata patrzenia
+		maxPitch = 45,				-- maksymalna odchylka broni gora/dol
+		fireParticle = "shot",	
+		fireParticleSize = 0.2,
+	}
+o.AiParams.weaponBindPos = "gun"					-- skad wylatuja pociski (i Particle)
+o.AiParams.weaponBindPosShift = Vector:New(0,0,1)
+o.AiParams.confused = false                             --czy atakuje wszystkich dookola
+
+
+o.minimumTimeBetweenHitAnimation = 12
+o.shadow = 128
+
+o.AiParams.continousAttack = true
+
+o.burnPFX = "ssburn"
+o.burnPFXSize = 0.15
+
+o.AiParams.hideMesh = nil
+
+o.AiParams.burningWalkSpeedGain = 1.2
+o.AiParams.burningHealthGain = 2
+o.canBurn = true
+
+
+-- bliski atak --
+
+o.AiParams.attackRange = 4.8
+o.AiParams.weaponDamage = 30
+o.AiParams.attackRangeAngle = 80
+
+--
+o.AiParams.findPathSpeed = 0.08      -- domyslnie jest 0.14 (czyli 30 razy na sek. z szansa 0.14 jest wyliczna sciezka do playera)
+
+o.StompTimeOut = 12
+o.StompRange = 30
+o.CameraM = 0.2

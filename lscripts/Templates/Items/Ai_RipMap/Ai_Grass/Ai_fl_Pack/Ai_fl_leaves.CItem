@@ -1,0 +1,6 @@
+o.Mesh = "Ai_fl_leaves_atest_2sided_1"	-- 1-3
+o.Pack = "Ai_PKHD_fl_leaves_pack.DAT"
+o.Available_Meshes = { "Ai_fl_leaves_atest_2sided_1", "Ai_fl_leaves_atest_2sided_2", "Ai_fl_leaves_atest_2sided_3"}
+o.Scale = 0.02
+o.Pinned = true
+o.OnInitTemplate = CItem.StdOnInitTemplate

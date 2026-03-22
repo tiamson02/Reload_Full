@@ -1,0 +1,26 @@
+o.Mesh = "Stone_Column_v1"
+o.Pack = "Stone_Column_v1_stage01.dat"
+o.DestroyPack = "Stone_Column_v1_stage01_broken.dat"
+o.Health = 33
+o.Scale = 0.17
+o.Pinned = true
+o.Mass = 45000
+o.CanBeTaken = true
+o.Immortal = true
+o.Create_PO = true
+o.NotCountable = true
+
+o.Destroy.ExplosionStrength = 40000
+o.Destroy.ExplosionDamage = 1
+o.Destroy.ExplosionRadius = 4
+o.Destroy.AverageDelay = 1
+o.Destroy.AverageVariation = nil
+o.Destroy.Strength = 45000 -- si³a eksplozji
+o.Destroy.MinSpeedOnCollision = 13
+o.Destroy.LifetimeAfterExplosion = 10
+o.Destroy.Effect = "stone_crash_point"
+o.Destroy.EffectScale = 10
+
+o.SoundHitByBulletMiniGunOnly = true
+o.DestroyByTouch = true
+

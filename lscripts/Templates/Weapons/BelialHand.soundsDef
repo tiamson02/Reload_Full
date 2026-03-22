@@ -1,0 +1,22 @@
+o.s_SubClass.SoundsDefinitions = 
+{
+    path = "weapons/BelialHand",
+    dist1   = 15,
+    dist2   = 50,
+    disablePitch = true,
+    BelialHand_cloth_1 = 
+    {
+        samples = {"BelialHand_cloth_1"},
+    },
+    BelialHand_cloth_fast = 
+    {
+        samples = {"BelialHand_cloth_fast"},
+    },
+	
+	oral_melee = {
+	    path = "hero",	
+		samples = {"hero_oral_melee04","hero_oral_melee05","hero_oral_melee07","hero_oral_melee08","hero_oral_melee09","hero_oral_melee10","hero_oral_melee11","hero_oral_melee13",},
+		dist1 = 40,
+		dist2 = 100,
+	},
+}

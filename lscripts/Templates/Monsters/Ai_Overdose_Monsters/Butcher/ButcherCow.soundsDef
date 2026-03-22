@@ -1,0 +1,56 @@
+o.s_SubClass.SoundsDefinitions = {
+	cow = {
+		samples = {"cow0","cow1","cow2","cow3"},
+		dist1 = 15,
+		dist2 = 50,
+		playChance = 0.1,
+	},
+
+	hit = {
+		samples = {"hit1","hit2"},
+		dist1 = 30,
+		dist2 = 70,
+	},
+	stepwalk = {
+		samples = {'butcher_krok1','butcher_krok2','butcher_krok3'},
+		dist1 = 10,
+		dist2 = 30,
+		disablePitch = true,
+	},
+	onAttackOnce = {
+		samples = {'butcher_at4','butcher_at5','butcher_at6'},
+		dist1 = 30,
+		dist2 = 70,
+	},
+	swish0 = {
+		samples = {'butcher_swish0'},
+		dist1 = 6,
+		dist2 = 32,
+	},
+	swish1 = {
+		samples = {'butcher_swish1'},
+		dist1 = 6,
+		dist2 = 32,
+	},
+	swish2 = {
+		samples = {'butcher_swish2'},
+		dist1 = 6,
+		dist2 = 32,
+	},
+	attack = {
+		samples = {'butcher_attack1a','butcher_attack1b'},
+		dist1 = 6,
+		dist2 = 32,
+	},
+	attack_voice = {
+		samples = {'butcher_at4','butcher_at5','butcher_at6'},
+		dist1 = 20,
+		dist2 = 32,
+	},
+	meat = {
+		samples = {'butcher_meat'},
+	},
+	death = {
+		samples = {'death','death2'},
+	},
+}

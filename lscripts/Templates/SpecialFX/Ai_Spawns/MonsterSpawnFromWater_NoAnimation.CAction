@@ -1,0 +1,10 @@
+-- from water 
+o.Sequence = {
+    {"Object:'FX_SpawnMarshWater.CActor',false,px,py-1,pz,p.angle"},
+    {'AI:p,false'},
+    {"PSnd:'specials/respawns/water',20,30"},
+    {'EnableDraw:p,true'},
+    {"Wait:0.5"},
+    {"PlaySpawnSound:p,10,35"},
+    {'AI:p,true'},
+}

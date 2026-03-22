@@ -1,0 +1,63 @@
+o.Pack = "player_health.dat"
+o.Mesh = "lo_chlebak01Shape"
+o.DisabledInVoosh = false
+o.takeDistance = 1.5
+o.RespawnTime = 25
+o.HealthAdd = 25
+o.DisableLights = false
+o.Scale = 0.1
+o.s_SubClass ={}
+--============================================================================
+function Medkit:OnPrecache()
+	Cache:PrecacheParticleFX("energyhealth1")
+	Cache:PrecacheParticleFX("energyhealth")
+end
+--============================================================================
+function Medkit:OnCreateEntity()
+    ENTITY.SetSynchroString(self._Entity,"Medkit.CItem")
+    ENTITY.EnableNetworkSynchronization(self._Entity,true,true)
+    self:Client_OnCreateEntity(self._Entity)
+	
+end
+--============================================================================
+function Medkit:Client_OnCreateEntity(entity)
+
+	if Game.GMode ~= GModes.SingleGame then
+		self._Entity = entity
+	end
+end
+--============================================================================
+function Medkit:OnTake(player)
+    if player.Health < Game.HealthCapacity then
+
+	local multiplay = Game.MultiPlayHPCrit
+	if Game.EnableBerserkMode and multiplay >= 2 and player.Health <= 6 then multiplay = 2 end
+
+        player.Health = player.Health + (self.HealthAdd * multiplay)
+
+        if player.Health > Game.HealthCapacity then player.Health = Game.HealthCapacity end
+        self.TakeFX(player._Entity,player.Health)
+--------------------------------------
+	AddAction({{"Customfade:240,205,130,1,80"},{"TLight:'Health', PX, PY+2, PZ, 0, 0.1, 0.2, false, nil, nil, nil, 4, 1"}})
+--------------------------------------
+    else
+        return true
+    end
+end
+--============================================================================
+function Medkit:TakeFX(pe,health)    
+    local player = EntityToObject[pe]    
+    if player then
+        player.Health = health
+        player._healthDecCnt = 0
+        if player == Player then player:PickupFX() end
+    end    
+    Templates["Medkit.CItem"]:SndEnt("pickup",pe)
+end
+Network:RegisterMethod("Medkit.TakeFX", NCallOn.ServerAndAllClients, NMode.Reliable, "eu")
+--============================================================================
+function Medkit:OnInitTemplate()
+		self._Synchronize = self.Synchronize
+		self.Synchronize = nil
+end
+--============================================================================

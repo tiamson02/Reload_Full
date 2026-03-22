@@ -1,0 +1,18 @@
+o.BaseObj = "HellKing.CActor"
+o.Scale = 5
+o.MaxHealth = 4000
+o.Health = 4000
+o.ChargeHealth = 3000
+o.IsBoss = true
+
+o.enableGibWhenHPBelow = -300
+
+o.WalkSpeed = 1.4
+
+o.s_SubClass.Hits = nil
+o.AiParams.aiGoals = {"idle","attack","hunt","throw","Chargeme"}
+
+o.AiParams.ShockWaweRange = 140
+
+o.NoBodyPartsDamageGlobal = true
+--o.s_SubClass.BodyParts = {Head = {}}

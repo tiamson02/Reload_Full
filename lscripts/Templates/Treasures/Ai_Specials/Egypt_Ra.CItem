@@ -1,0 +1,20 @@
+o.BaseObj = "CItem"
+o.Mesh = "sm_en_treasureegypt_Ra_1" 	-- sm_en_treasureegypt_Canopus_2, sm_en_treasureegypt_Canopus_3, sm_en_treasureegypt_Canopus_4, sm_en_treasureegypt_Canopus_5
+o.Pack = "Ai_Egypt_Ra.dat"
+o.Scale = 0.04
+
+o.UseDistance = 2
+o.takeDistance = 1.8
+o._DetectHolyitem = 0.7
+o.DetailMap.DefaultDetailTex = false
+
+o.Pinned = true
+o.DisableLights = true
+
+o.isHolyItem = true
+o.Value = 100
+
+o.s_SubClass.bindFX = {
+        {"FLARA_HOSTIE", 2, nil, {0, 0, 0}, {0.55, 0.55, 0.55}},
+	{"ai_egyrt_treaschure_FX", 0.5, nil, {0, 0, 0}, {0, 0, 0}},
+}

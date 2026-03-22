@@ -1,0 +1,13 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "impacts/",
+	SoundHitByBullet = {
+		samples = {"bullet-metal1","bullet-metal2","bullet-metal3","bullet-metal4","bullet-metal5","bullet-metal6"},level=300,
+	},
+	SoundImpact = {
+		samples = {"barrel_metal_impact1","barrel_metal_impact2","barrel_metal_impact3","barrel_metal_impact4"},level=300,
+	},
+	DestroySound = {
+		samples = {"stone-crash"},level=300,
+	},
+}
+

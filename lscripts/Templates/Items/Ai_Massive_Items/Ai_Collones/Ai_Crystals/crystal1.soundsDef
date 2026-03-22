@@ -1,0 +1,15 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "impacts/",
+	DestroySound = {
+		samples = {"crystal1","crystal2","crystal3","crystal4",},
+		dist1 = 32,
+		dist2 = 50,
+	},
+	SoundImpact = {
+		samples = {"crystal1","crystal2","crystal3","crystal4",},
+	},
+
+	SoundHitByBullet = {
+		samples = {"crystal1","crystal2","crystal3","crystal4",},
+	},
+}

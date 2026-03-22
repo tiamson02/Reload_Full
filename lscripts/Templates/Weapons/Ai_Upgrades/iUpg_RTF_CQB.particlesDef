@@ -1,0 +1,3 @@
+	o.s_SubClass.bindFX =	{
+            {"Ai_RTF_CQB_FX",0.3,nil, {0, 0, 0}, {0,0,0}},
+			}

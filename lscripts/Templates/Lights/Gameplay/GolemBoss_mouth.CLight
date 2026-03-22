@@ -1,0 +1,11 @@
+o.Color = Color:New(255,128,0,0)
+o.PulseYScale = 1
+o.Intensity = 2
+o.StartFalloff = 0.6
+o.Direction = Vector:New(0,-1,0)
+o.PulseYShift = 0
+o.Pulse = false
+o.TickByEngine = false
+o.BaseObj = "Helldemon_pysk.CLight"
+o.Range = 5.8
+o.Pos = Vector:New(-108.5498046875,97.937255859375,-12.578125)

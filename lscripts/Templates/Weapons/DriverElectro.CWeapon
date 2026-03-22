@@ -1,0 +1,329 @@
+o.Model = "ESL"
+o.Scale = 0.2
+o.Pos = Vector:New(0.13, -0.17, -0.45)
+o.Ang = Vector:New(0.05, -1.55, -0.18)
+o.WidescreenPos = Vector:New(0.14, -0.17, -0.48)
+o.WidescreenAng = Vector:New(0.05, -1.55, -0.18)
+o._ShotNr = 0
+o.ShotCamMove = 0.025
+o.ShotCamRotate = 0.025
+o.SecondaryIdle = true
+o.BoneDelay = "joint35"
+o.upAngleWhenShot = 0.6
+o.backTimeAfterShot = 1.2
+o.maxHorizontalDisplace = 0.01
+o.UpTimeAfterShot = 0.07
+o.s_SubClass = {
+  FireTimeout = 0.1 * 30,
+  AltFireTimeout = 2,
+  ShurikenDamage = 28,
+  ShurikenSpeed = 75,
+  ShurikenExplodeAfterTime = 0.7,
+  ShurikenExplosionDamage = 50,
+  ShurikenExplosionStrength = 500,
+  ShurikenExplosionRange = 3,
+  MinBurst = 3,
+  ElectroDamage = 15,
+  ElectroLength = 20,
+  ElectroCenterSpeed = 10,
+  ElectroCurveMode = 0,
+  ElectroAutoLockTolerance = 0.85,
+  ElectroDiskCost = 63,
+  ElectroDiskDamage = 8,
+  ElectroDiskLifeTime = 2,
+  ElectroDiskPinnedLifeTime = 3,
+  ElectroDiskExplosionDamage = 25,
+  ElectroDiskExplosionStrength = 70,
+  ElectroDiskExplosionRange = 2,
+  EnemyThrowBack = 0,
+  EnemyThrowUp = 0,
+  Animations = {
+    idle = {1, 0.2},
+    idle1 = {
+      0.9,
+      0.15,
+      {
+        {
+          0.1,
+          "Snd2D",
+          "weapon_generic_back"
+        },
+        {
+          5.3,
+          "Snd2D",
+          "weapon_generic_deploy"
+        }
+      }
+    },
+    walk = {1, 0.2},
+    SHshot = {2, 0},
+    DISCshot = {0.5, 0},
+    ELshot = {2, 0},
+    ReloadAmmo_1 = {
+      1,
+      0.2,
+      {
+        {
+          0.1,
+          "Snd2D",
+          "esl_Deploy"
+        },
+        {
+          0.65,
+          "Snd2D",
+          "esl_ra_shurikens_change"
+        },
+        {
+          0.7,
+          "Snd2D",
+          "esl_prepare_suriken"
+        },
+        {
+          1,
+          "Snd2D",
+          "esl_ra_shurikens_back"
+        },
+        {
+          1.15,
+          "Snd2D",
+          "esl_BoltRelease"
+        },
+        {
+          1.1,
+          "Snd2D",
+          "esl_disc_ready"
+        }
+      }
+    },
+    ReloadAmmo_2 = {
+      1,
+      0.2,
+      {
+        {
+          0.1,
+          "Snd2D",
+          "esl_Deploy"
+        },
+        {
+          0.65,
+          "Snd2D",
+          "esl_ra_shurikens_change"
+        },
+        {
+          0.7,
+          "Snd2D",
+          "esl_prepare_suriken"
+        },
+        {
+          1,
+          "Snd2D",
+          "esl_ra_shurikens_back"
+        },
+        {
+          1.15,
+          "Snd2D",
+          "esl_BoltRelease"
+        },
+        {
+          1.1,
+          "Snd2D",
+          "esl_disc_ready"
+        }
+      }
+    },
+    respect = {
+      0.9,
+      0.1,
+      {
+        {
+          0.6,
+          "Snd2D",
+          "esl_Deploy"
+        },
+        {
+          1.5,
+          "Snd2D",
+          "esl_holster"
+        },
+        {
+          2.5,
+          "Snd2D",
+          "esl_disc_cover"
+        },
+        {
+          3.2,
+          "Snd2D",
+          "esl_disc_ready"
+        },
+        {
+          3.4,
+          "Snd2D",
+          "esl_prepare_disc"
+        },
+        {
+          4.2,
+          "Snd2D",
+          "esl_disc_surikens_ready"
+        },
+        {
+          4.5,
+          "Snd2D",
+          "esl_prepare_suriken"
+        },
+        {
+          4.65,
+          "Snd2D",
+          "esl_prepare_suriken"
+        },
+        {
+          4.8,
+          "Snd2D",
+          "esl_prepare_suriken"
+        },
+        {
+          4.95,
+          "Snd2D",
+          "esl_prepare_suriken"
+        },
+        {
+          5.1,
+          "Snd2D",
+          "esl_prepare_suriken"
+        },
+        {
+          5.25,
+          "Snd2D",
+          "esl_prepare_suriken"
+        },
+        {
+          5.4,
+          "Snd2D",
+          "esl_prepare_suriken"
+        },
+        {
+          5.55,
+          "Snd2D",
+          "esl_prepare_suriken"
+        },
+        {
+          5.7,
+          "Snd2D",
+          "esl_prepare_suriken"
+        },
+        {
+          5.85,
+          "Snd2D",
+          "esl_prepare_suriken"
+        },
+        {
+          6,
+          "Snd2D",
+          "esl_prepare_suriken"
+        },
+        {
+          6.2,
+          "Snd2D",
+          "esl_disc_cover_cliptap"
+        },
+        {
+          6.5,
+          "Snd2D",
+          "esl_disc_stop"
+        },
+        {
+          8.3,
+          "Snd2D",
+          "esl_Deploy"
+        },
+        {
+          8.6,
+          "Snd2D",
+          "esl_short_close"
+        },
+        {
+          9.2,
+          "Snd2D",
+          "esl_BoltRelease"
+        },
+        {
+          9.8,
+          "Snd2D",
+          "esl_tilt_rld"
+        }
+      }
+    },
+    respectUpgrade = {
+      0.9,
+      0.1,
+      {
+        {
+          0.4,
+          "Snd2D",
+          "esl_Deploy"
+        },
+        {
+          1.3,
+          "Snd2D",
+          "esl_holster"
+        },
+        {
+          1.5,
+          "Snd2D",
+          "esl_BoltRelease"
+        },
+        {
+          1.7,
+          "Snd2D",
+          "esl_disc_cover"
+        },
+        {
+          1.7,
+          "Snd2D",
+          "esl_flyingDisc_metal"
+        },
+        {
+          2,
+          "Snd2D",
+          "esl_flyingDisc"
+        },
+        {
+          2.6,
+          "Snd2D",
+          "esl_holster"
+        },
+        {
+          2.9,
+          "Snd2D",
+          "esl_disc_cover_cliptap"
+        },
+        {
+          4.2,
+          "Snd2D",
+          "esl_disc_surikens_ready"
+        },
+        {
+          4.5,
+          "Snd2D",
+          "esl_short_close"
+        },
+        {
+          5,
+          "Snd2D",
+          "esl_BoltRelease"
+        },
+        {
+          5.3,
+          "Snd2D",
+          "esl_tilt_rld"
+        }
+      }
+    }
+  },
+  ragdollShockStren = 500,
+  ragdollShockTime = 7,
+  ragdoll_fx = "elektrodeath",
+  ragdoll_fxscale = 0.7,
+  ragdoll_sound = "misc/shockdeadbody",
+  impulseAfterDeathY = 100,
+  impulseAfterDeathXZ = 100
+}

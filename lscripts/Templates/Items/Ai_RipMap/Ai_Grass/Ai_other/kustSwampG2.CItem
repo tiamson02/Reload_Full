@@ -1,0 +1,11 @@
+o.Mesh = "atets_2sided_noclip_kustswampg2"
+o.Pack = "Ai_kustSwampG2.dat"
+o.Scale = 0.1
+o.Pinned = true
+o.DetailMap.DefaultDetailTex = false
+o.DefaultMaterial = "defaultNTUatest2sided"
+o.OnInitTemplate = CItem.StdOnInitTemplate
+--=========================================================================
+function o:RestoreFromSave() 
+	MESH.SetDefaultMaterial(self._Entity,"defaultNTUatest2sided")
+end

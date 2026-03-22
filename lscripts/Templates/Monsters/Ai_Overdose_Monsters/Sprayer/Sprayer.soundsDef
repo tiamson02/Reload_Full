@@ -1,0 +1,60 @@
+o.s_SubClass.SoundsDefinitions = {
+	step1 = {
+		samples = {'sprayer_step1'},
+		dist1 = 3,
+		dist2 = 20,
+	},
+	step2 = {
+		samples = {'sprayer_step2'},
+		dist1 = 3,
+		dist2 = 20,
+	},
+	bodyfalls = {
+		samples = {"sprayer_bodyfalls"},
+		dist1 = 16,
+		dist2 = 60,
+	},
+
+  spraying_1 = {
+		samples = {"sprayer_spray1"},
+		dist1 = 10,
+		dist2 = 45,
+	},
+
+  spraying_2 = {
+		samples = {"sprayer_spray2"},
+		dist1 = 10,
+		dist2 = 45,
+	},
+
+  shooting = {
+		samples = {"sprayer_shot"},
+		dist1 = 16,
+		dist2 = 60,
+	},
+  
+	attack_voice = {
+		samples = {"sprayer_atvoice1","sprayer_atvoice2","sprayer_atvoice3","sprayer_atvoice4","sprayer_atvoice5","sprayer_atvoice6"},
+		dist1 = 16,
+		dist2 = 40,
+	},
+
+	idle_voice = {
+		samples = {"sprayer_atvoice1","sprayer_atvoice2","sprayer_atvoice4","sprayer_atvoice6"},
+		dist1 = 16,
+		dist2 = 40,
+		playChance = 0.2
+	},
+
+
+	hit = {
+		samples = {'sprayer_hit1','sprayer_hit2','sprayer_hit3'},
+		dist1 = 30,
+		dist2 = 70,
+	},
+	death = {
+		samples= {"sprayer_death1","sprayer_death2"},
+		dist1 = 16,
+		dist2 = 60,
+	},
+}

@@ -1,0 +1,13 @@
+o.Mesh = "kolumienka_lvl9_long_Shape"
+o.Pack = "kolumienka_lvl9_long2.dat"
+o.DestroyPack = "kolumienka_lvl9_long2_broken.dat"
+o.Health = 300 --WYTRZYMALOSC NA STRZAL
+o.Scale = 0.3
+o.Mass = 10000
+o.Health = 100000
+o.Pinned = true
+o.Destroy.Effect = "stone_crash"
+o.Destroy.EffectScale = 10
+o.Immortal = true
+o.Create_PO = true
+o.NotCountable = true

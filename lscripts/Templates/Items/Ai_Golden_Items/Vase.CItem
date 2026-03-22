@@ -1,0 +1,18 @@
+o.Mesh = "sm_en_cat_vase_01_01shape"
+o.Pack = "vase_03.dat"
+o.DestroyPack = "vase_03_broken.dat"
+o.Scale = 0.18
+Vase.Health = 2
+Vase.Mass = 60
+Vase.Destroy.ExplosionStrength = 0
+Vase.Destroy.AverageDelay = 0
+Vase.Destroy.AverageVariation = 0
+Vase.Destroy.Strength = 12
+o.Destroy.Effect = "Ai_stone_dust_item_FX"
+o.Destroy.EffectScale = 0.8
+o.Destroy.Treasures = 
+{
+    Coins  = {3, 'g'},
+}
+Vase.Destroy.MinSpeedOnCollision = 10
+o.SoundHitByBulletMiniGunOnly = true

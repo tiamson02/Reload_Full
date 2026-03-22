@@ -1,0 +1,13 @@
+o.Color = Color:New(222,233,255,0)
+o.Range = 1.3
+o.Type = 2
+o.IsDynamic = true
+o.Intensity = 1
+o.StartFalloff = 1
+-- o.CastShadow = true
+
+o.RandMin = 0.7
+o.RandMax = 1.0
+o.UpdateSpeed = 0.015
+o.Pulse = true
+o.TickByEngine = true

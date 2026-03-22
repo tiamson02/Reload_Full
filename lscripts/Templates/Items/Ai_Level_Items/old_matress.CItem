@@ -1,0 +1,9 @@
+o.Mesh = "old_matress_Shape"
+o.Pack = "old_matress.dat"
+o.Destroy.Strength = 50
+o.Scale = 0.3
+o.Mass = 10000
+o.Health = 10000
+o.Pinned = true
+o.Immortal = true
+--o.UseDistance = 3

@@ -1,0 +1,12 @@
+o.Mesh = "keyShape"
+o.Pack = "Key.dat"
+
+o.Scale = 1.0
+o.rotationAngle = Vector:New(1,2,3)
+--o.PickUpFirst = true
+o.UseDistance = 2
+o.takeDistance = 1.3
+o.BaseObj = "CItem"
+
+o.Pinned = false
+o.DisableLights = false

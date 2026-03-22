@@ -1,0 +1,3 @@
+o.Sound = "atmosphere/animals/ambient_insect02;atmosphere/animals/ambient_insect03"
+o.BaseObj = "Frogs.CSound"
+o.Pos = Vector:New(-853.33941650391,-25.017827987671,143.09448242188)

@@ -1,0 +1,27 @@
+o.Pinned = true
+MoleRider3.Model = "MoleRider"
+MoleRider3.Health = 4000
+MoleRider3.Mass = 2000
+MoleRider3.Friction = 0
+MoleRider3.Scale = 12.5
+
+-- special additions
+
+DrezynkaStates =
+{
+    Stopped = 0,
+    Going = 1,
+    GoingFree = 2,
+}
+
+MoleRider3.GoingState = DrezynkaStates.Stopped
+MoleRider3.Go = false
+MoleRider3.Pos = Vector:New(0.0,0.0,0.0)
+MoleRider3.PosStart = Vector:New(0.0,0.0,0.0)
+MoleRider3.DistGoFree = 700
+MoleRider3.Acceleration = 0.05
+MoleRider3.MaxSpeed = 30.0
+MoleRider3.CurSpeed = 0.0
+MoleRider3.SpeedVector = Vector:New(0.0,0.0,1.0)
+
+o.Animation ="opened"

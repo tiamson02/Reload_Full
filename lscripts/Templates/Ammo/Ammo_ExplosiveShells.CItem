@@ -1,0 +1,56 @@
+o.Mesh = "vampirerl_ammo_shape"
+o.Pack = "Ai_VampgunRL_ammo.dat"
+o.Scale = 0.003
+
+o.SingleModeRespawn = false
+o.AmmoAdd = 18
+o.RespawnTime = 15
+o.s_SubClass ={}
+o.takeDistance = 1.8
+o._DetectAmmo = 1
+o.Mass = 100
+o.Pinned = false
+o.DisableLights = false
+
+--============================================================================
+function o:OnInitTemplate()
+    self.CubeMap = nil
+    self.DetailMap = nil
+    self.NormalMap = nil
+    self.Impulse = nil
+end
+--============================================================================
+function o:OnCreateEntity()
+    ENTITY.EnableNetworkSynchronization(self._Entity)
+
+	if self.Pinned then
+	else
+		self:PO_Create(BodyTypes.FromMesh)
+	end
+end
+--============================================================================
+function o:OnTake(player)
+--[[	if Game.Difficulty > 2 then
+    		if player.Ammo.ExplosiveShell >= CPlayer.s_SubClass.TraumaMaxAmmo.ExplosiveShell then return true end
+	else
+    		if player.Ammo.ExplosiveShell >= CPlayer.s_SubClass.MaxAmmo.ExplosiveShell then return true end
+	end]]--
+
+    self.TakeFX(player._Entity, self.AmmoAdd)
+	Game.PlayerAmmoFound = Game.PlayerAmmoFound + 1
+end
+--============================================================================
+function o:TakeFX(pe,add)
+    local player = EntityToObject[pe]
+    
+    if player then
+        player.Ammo.ExplosiveShell  = player.Ammo.ExplosiveShell  + add * AmmoDifficultyModifier[Game.Difficulty] * Game.AmmoFoundFactor 
+
+        player:CheckMaxAmmo()
+        if player == Player then player:PickupFX() end
+    end
+
+    Templates["Ammo_ExplosiveShells.CItem"]:SndEnt("pickup",pe)
+end
+Network:RegisterMethod("Ammo_ExplosiveShells.TakeFX", NCallOn.ServerAndAllClients, NMode.Reliable, "eu")
+--============================================================================

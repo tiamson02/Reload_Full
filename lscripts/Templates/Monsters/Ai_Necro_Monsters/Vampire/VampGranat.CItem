@@ -1,0 +1,31 @@
+o.BaseObj = "CItem"
+o.Pack = "VampGrenade.dat"
+o.Mesh = "kutas"
+
+o.Timeout		= 2*30+5
+o.Scale			= 0.02
+
+o.Mass			= 20
+o.Restitution		= 2.4 -- sprezystosc
+o.Friction		= 0.2 -- tarcie
+o.LinearDamping		= 0.2  -- tlumienie liniowe
+--o.AngularDamping	= 0.25
+--o.Softness		= 1
+
+o.TimeToLive		= 10 * 30
+
+o.ExplosionCamMove	= 0.18
+o.ExplosionCamRotate	= 0.18
+o.ExplosionCamDistance	= 18
+o.TestDeathZone = true
+o.SoundInWater = "impacts/bulletbig-water"
+
+o.ExplodeOnCollision	= false		-- true dla rakiet
+--o.LinearDamping	= 0.0
+o.Damage		= 30
+o.ExplosionStrength	= 3000
+o.ExplosionRange	= 5
+o.AlertRange		= 7
+
+
+o.DisableVisOptimalization = true

@@ -1,0 +1,6 @@
+	o.s_SubClass.bindFX =	{
+
+            {"k_generator_blue",0.5,nil, {0, 0, 0}, {0,0,0}},
+
+            {"LightningBig",0.08,nil, {0, 0, 0}, {0,0,0}},
+			}

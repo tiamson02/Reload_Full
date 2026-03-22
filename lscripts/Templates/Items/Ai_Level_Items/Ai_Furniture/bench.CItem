@@ -1,0 +1,16 @@
+o.Mesh = "bench_Shape"
+o.Pack = "bench.dat"
+o.Scale = 0.3
+o.BaseScale = 0.3
+o.TestDeathZone = true
+o.Pinned = true
+o.Mass = 1000
+
+o.SoundHitByBulletMiniGunOnly = true
+
+
+
+
+
+
+

@@ -1,0 +1,32 @@
+EDITOR.AddObjectTemplate("Particles","FX_SpawnBlood","FX_SpawnBlood.CActor");	
+
+FX_SpawnBlood.Model = "spawn"
+FX_SpawnBlood.Scale = 4
+FX_SpawnBlood.NotCountable = true
+
+FX_SpawnBlood.s_SubClass = 
+{
+    Animations = {  
+        idle        = {1.0},
+    },
+}
+
+function FX_SpawnBlood:OnPrecache()
+	Cache:PrecacheParticleFX("spawnblood")
+end
+
+function FX_SpawnBlood:OnCreateEntity()
+    self:BindFX("gibExplosion2down",0.8,"e4")
+    self:BindFX("gibExplosion2left",0.7,"e5")
+    self:BindFX("gibExplosion2right",0.6,"e7")
+    self:BindFX("gibExplosion",0.5,"e3")
+    self:BindFX("gibExplosion",0.5,"e2")
+end
+
+function FX_SpawnBlood:OnFinishAnim(name)
+    ENTITY.UnregisterAllChildren(self._Entity)
+    GObjects:ToKill(self)
+end
+
+
+o.Immortal = true

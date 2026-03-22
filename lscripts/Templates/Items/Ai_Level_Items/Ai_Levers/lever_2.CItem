@@ -1,0 +1,11 @@
+o.Model = "lever_2"
+o.Scale = 1
+o.Mass = 10000
+o.Health = 10000
+o.Pinned = true
+o.Immortal = true
+
+o.PickUpFirst = true
+
+o.UseDistance = 2.5
+o.UseAngle = 60

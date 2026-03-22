@@ -1,0 +1,28 @@
+o.Mesh = "box_vampire_Shape2"
+o.Pack = "box_vampire_2.dat"
+o.DestroyPack = "box_vampire_2_broken.dat"
+o.Health = 50
+o.Scale = 0.5
+o.TestDeathZone = true
+o.DisableLights = false
+o.ReflectionAmount = 1
+
+o.Destroy.ExplosionStrength = 100
+o.Destroy.ExplosionDamage = 0
+o.Destroy.ExplosionRadius = 0
+o.Destroy.AverageDelay = 45
+o.Destroy.AverageVariation = 15
+o.Destroy.Strength = 150
+o.Destroy.MinSpeedOnCollision = 13
+o.Destroy.Light =  {"ExplosionMediumLight", 0.1, 0.2, 0.8, {0, 4, 0} ,255, 200, 150, 12, 3 }
+
+o.Pinned = false
+
+o.Destroy.MinSpeedOnCollision = 13
+o.Destroy.LifetimeAfterExplosion = 2
+
+o.Destroy.Effect = "explo_crystal"
+o.Destroy.EffectScale = 0.5
+
+o.Destroy.ThrowItem = {"VampireGem_Health.CItem"}
+o.Destroy.ThrowItemCount = 6

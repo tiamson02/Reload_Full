@@ -1,0 +1,8 @@
+o.Color = Color:New(243,170,80)
+o.Priority = 20
+o.Range = 18
+o.Type = 2
+o.IsDynamic = true
+o.Intensity = 3
+o.StartFalloff = 2
+o.CastShadow = true

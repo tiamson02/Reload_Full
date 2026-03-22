@@ -1,0 +1,167 @@
+o.Model = "Rat"
+o.Scale = 1.9
+o.Health = 2
+o.CreatePO = true
+o.WalkSpeed = 0.5
+o.RunSpeed = 3.0
+o.RotateSpeed = 10
+o.throwHeart = false
+
+o.SpawnFromCrouch = false
+o.Animation = "idle"
+
+o.HungryDelay = 3.0 				-- czas po jakim od wystraszenia znow zacznie szukac zwlok do jedzenia ( w sec)
+o.StopDelay = 1.0  				-- minimalny odstep pomiedzy odpoczynkami
+o.StopChance = 10 				-- szansa w %, na zatrzymanie sie
+o.DestroyRange = 400.0 				-- odleglosc od gracza w jakiej szczur znika
+o.BehindDelay = 8.0 				-- czas jaki musi byc za toba szczur aby znikl
+
+-------
+o.NotCountable = true
+o.NoSlowed = true
+o.NoReincarnation = true
+o.BTDChainStopInContact = true
+o.NoBTD_whenActordeath = true
+-------
+o.HitAlwaysStop = true
+o.BreakWalkActionWhenNearPlayer = 0 		-- odleglosc, przerywa akcje typu Run i atakuje (default 5)
+
+o.s_Physics = {
+    BodyType = BodyTypes.Fatter,
+    Mass     = 5,
+}
+
+o.s_SubClass = {
+    rotateHead = 3.1415 * 0.1,			-- zakres
+    rotateHeadBone = "leb",
+    rotateHeadMaxSpeed = 0.2,
+    SoundDir = "Rat",
+	Animations = {
+		idle    = {1.0, false},
+
+        walk 	= {1.5, false},
+
+                run = {3.0, false,{   
+			{0.0,'PlaySound',"rat_amb" },
+			}},
+
+
+                eat = {1.0, false,{   
+			{0.0,'PlaySound',"rat_amb" },
+			}},
+    },
+
+	RagdollCollisions = {
+		MinStren = 4.2,
+		MinTime = 2.0,
+		Bones = {
+		--		{"tulow1", "bodyfalls", true},		-- joint, {sound}, blood
+			}
+	},
+	ragdollJoint = "root",
+	DeathJoints = {
+	    'tulow1','tulow2','ogon1',
+	    'ogon2','ogon3',
+	    'tulow2','leb','LP_lapa1','LP_lapa2',
+	    'LP_lapa_end', 'LT_lapa1','LT_lapa2',
+	    'LT_lapa3',
+            'LP_lapa1','LP_lapa2',
+	    'LP_lapa3', 'LP_lapa4','LP_lapa_end1',
+	    'LP_lapa_end2','LT_lapa4','LT_lapa5','LT_lapa6','LT_lapa_end1',
+	},
+
+    gibFX = "gibExplosion",
+	GibEmitters = {
+				{"tulow1","FX_gib_blood",-1},
+				{"tulow2","FX_gib_blood",-1},
+				{"ogon1","FX_gib_blood",-1},
+				{"ogon2","FX_gib_blood",1},
+				{"ogon3","FX_gib_blood",1},
+				{"tulow2","FX_gib_blood",-1},
+				{"leb","FX_gib_blood",-1},
+    },
+	gibShader = "palskinned_bloody",
+    	
+	GibExplosionStrength = 7000,
+	GibExplosionRange = 2.0,
+	GibExplosionDeltaY = -1.0,
+	
+    RagdollCollisionsGib = {
+        MinStren = 6.0,
+        MinTime = 2.0,
+        Bones = {
+				{"n_l_biodro", "gibSplash", true},
+				{"n_p_biodro", "gibSplash", true},
+				{"r_l_bark", "gibSplash", true},
+				{"r_p_bark", "gibSplash", true},
+				{"r_p_bark_root", "gibSplash", true},
+				{"r_l_bark_root", "gibSplash", true},
+				{"tulow1", "gibSplash", true},
+				{"gun","weaponlost",false},
+			},
+    },
+
+}
+
+o.DeathTimer = 125
+
+
+o.AiParams = {}
+o.AiParams.aiGoals = {"RatIdle","RatRun","RatHungry","RatEating","RatStop"}
+o.AiParams.viewDistance = 20.0			-- zasieg widzenia
+o.AiParams.viewAngle = 90				-- kat widzenia
+o.AiParams.viewDistance360 = 5.0			-- zasieg widzenia z katem widzenia 360 stopni
+    
+o.AiParams.hearing = 10.0				-- zasieg sluchu
+o.AiParams.perception = 1.0				-- szansa uslyszenia halasu
+o.AiParams.walkStep = 2.0
+
+o.AiParams.GuardStill = false			-- true, nie bedzie sie poruszal w trybie guard
+o.AiParams.guardAngle = {0,0}			-- (min, max) kat o jaki sie nie bedzie sie poruszal w "idle"
+o.AiParams.guardAngleRandom = true
+o.AiParams.guardChangePosition = {30,60}-- (min, max) dlugosc pauzy pomiedzy obrotami
+o.AiParams.guardRange = 30				-- max. zasieg patrolu
+--o.AiParams.useOnlyWaypointsWhenGuard = false	-- wykorzystuje tylko WayPointy przy chodzeniu w trybie guard
+o.AiParams.stopAfterWalking = 0.5			-- szansa zatrzymania po przejsciu do kolejnego punktu
+o.AiParams.stopAfterWalkingTime = {30,90}	-- (min, max) czas zatrzymania
+
+o.AiParams.walkAreaRandom = true
+o.AiParams.WalkAreaWhenAttack = true
+o.AiParams.FinishMovementBeforeAttack = false	-- atakuje dopiero gdy dojdzie do wczesniej zaplanowanego punktu
+
+o.AiParams.changePosAfterFire = 0.84		-- szansa, ze zmieni pozycje po strzale
+o.AiParams.delayBetweenAttacks = 26
+o.AiParams.moveDisplacement = 2.0
+
+o.AiParams.chanceOfEscapeAfterFire = 0.0	-- szansa, ze moster ucieknie po strzale
+o.AiParams.escapeTime = 120			-- typowy czas ucieczki
+
+o.AiParams.updateSpeed = 0.33
+o.AiParams.alwaysSee = false
+o.AiParams.huntPlayer = false
+    
+o.AiParams.doNotRotateWhenShooting = false
+o.AiParams.soundAmbientDelay = 4
+o.AiParams.confused = false                             --czy atakuje wszystkich dookola
+
+
+o.minimumTimeBetweenHitAnimation = 12
+o.shadow = 128
+
+o.AiParams.continousAttack = true
+
+o.AiParams.hideMesh = nil
+
+
+-- bliski atak --
+
+o.AiParams.attackRange = 4.8
+o.AiParams.weaponDamage = 25
+o.AiParams.attackRangeAngle = 80
+
+--
+o.AiParams.findPathSpeed = 0.08      -- domyslnie jest 0.14 (czyli 30 razy na sek. z szansa 0.14 jest wyliczna sciezka do playera)
+
+o.StompTimeOut = 12
+o.StompRange = 30
+o.CameraM = 0.2

@@ -1,0 +1,8 @@
+o.Mesh = "barrier_steel_Shape"
+o.Pack = "barrier_steel.dat"
+o.Scale = 0.3
+o.TestDeathZone = true
+o.Pinned = true
+
+
+

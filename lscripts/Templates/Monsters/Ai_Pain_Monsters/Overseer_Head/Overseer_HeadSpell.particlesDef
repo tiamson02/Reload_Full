@@ -1,0 +1,10 @@
+o.s_SubClass.bindFX = {
+		{"SkullPx",1,'joint2', {0,0,0}, {0,0,0} },
+		{"SkullPx",1,'joint3', {0,0,0}, {0,0,0} },
+		{"SkullPx",1,'joint6', {0,0,0}, {0,0,0} },
+		{"SkullPx",1,'joint7', {0,0,0}, {0,0,0} },
+		{"SkullPx",1,'joint8', {0,0,0}, {0,0,0} },
+		{"SkullPx",1,'joint10', {0,0,0}, {0,0,0} },
+		{"SkullPx",1,'joint11', {0,0,0}, {0,0,0} },
+		{"LCfirework",0.8,'ROOT', {0,0,0}, {0,0,0} },
+}

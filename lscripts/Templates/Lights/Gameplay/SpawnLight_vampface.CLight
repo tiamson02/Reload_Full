@@ -1,0 +1,26 @@
+o.Color = Color:New(255,255,153,0)
+o.Range = 20
+o.StartFalloff = 12
+
+o.Priority = 6
+
+o.Intensity = 6
+
+o.Type = 2
+o.IsDynamic = true
+
+o.RandMin = 0.5
+o.RandMax = 1.5
+o.UpdateSpeed = 0.8
+
+function o:OnUpdate()
+	if math.random(100) < self.UpdateSpeed*100 then
+		local rnd = FRand(self.RandMin, self.RandMax )
+
+		LIGHT.SetIntensity(self._Entity, self.Intensity * rnd)
+		local f = self.StartFalloff * rnd
+		local radius = self.Range * rnd
+		--LIGHT.SetFalloff(self._Entity,f,radius)
+	end
+	
+end

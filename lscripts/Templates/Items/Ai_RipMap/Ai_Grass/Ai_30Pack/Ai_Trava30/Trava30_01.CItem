@@ -1,0 +1,6 @@
+--	----------- for 30 meshes, tex
+o.Mesh = "grass_atest_2sided_01"
+o.Pack = "Ai_Trava30.DAT"
+o.Scale = 0.035
+o.Pinned = true
+o.OnInitTemplate = CItem.StdOnInitTemplate

@@ -1,0 +1,7 @@
+o.Mesh = "steel_box_Shape"
+o.Pack = "steel_box.dat"
+o.Scale = 0.3
+o.Immortal = true
+o.Pinned = true
+
+

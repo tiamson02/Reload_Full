@@ -1,0 +1,58 @@
+o.s_SubClass.SoundsDefinitions = {
+	step1 = {
+	path = "actor/mw_cop",
+		samples = {"cop_step1","cop_step2"},
+		dist1 = 6,
+		dist2 = 30,
+	},
+	step2 = {
+	path = "actor/mw_cop",
+		samples = {"cop_step3","cop_step4"},
+		dist1 = 6,
+		dist2 = 30,
+	},
+
+	swish = {
+	path = "actor/mw_cop",
+		samples = {"cop_swish1"},
+		dist1 = 6,
+		dist2 = 30,
+	},
+
+
+	halt = {
+		samples = {"copf_idle1","copf_idle2","copf_idle3"},
+		dist1 = 6,
+		dist2 = 30,
+		playChance = 0.1
+	},
+
+	flamevoice = {
+		samples = {'copf_atvoice1','copf_atvoice2','copf_atvoice3','copf_atvoice4'},
+		dist1 = 12,
+		dist2 = 40,
+		playChance = 0.28,
+	},
+
+	hit = {
+		samples = {'copf_hit1','copf_hit2','copf_hit3','copf_hit4'},
+		dist1 = 20,
+		dist2 = 100,
+	},
+	onAttackOnce = {
+		samples = {"copf_idle1","copf_idle2","copf_idle3"},
+		dist1 = 30,
+		dist2 = 70,
+	},
+	bodyfalls = {
+	path = "actor/mw_cop",
+		samples = {"cop_bodyfalls_temp"},
+		dist1 = 16,
+		dist2 = 60,
+	},
+	death = {
+		samples = {"copf_death1","copf_death2","copf_death3"},
+        dist1 = 16,
+		dist2 = 60,
+	},
+}

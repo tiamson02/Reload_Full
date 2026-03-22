@@ -1,0 +1,231 @@
+CItem.s_Editor = {
+        Model = { "BrowseEdit", {"*.pkmdl", "data\\models\\",false} },
+        Pack  = { "BrowseEdit", {"*.dat", "data\\items\\",false} },
+        ["CubeMap.Tex"]     = { "BrowseEdit", {"*.*", "data\\textures\\",true} },
+        ["DetailMap.Tex"]   = { "BrowseEdit", {"*.*", "data\\textures\\",true} },
+        ["NormalMap.Tex"]   = { "BrowseEdit", {"*.*", "data\\textures\\",true} },
+    }
+--============================================================================
+function CItem:EditRender(delta)
+
+    if debugMarek2 then
+		local sx,sy,sz = R3D.VectorToScreen(self.Pos.X,self.Pos.Y+0.5,self.Pos.Z)
+		if sz<=1 then
+			local m = ENTITY.PO_GetMass(self._Entity)
+			HUD.PrintXY(sx+3,sy, self._Name.."Mass : "..m)
+		end
+	end   
+    
+    if Editor.SelObj == self then 
+	    if self.Model and INP.Key(Keys.T) == 2 then
+        	MDL.DrawJointNames(self._Entity)
+	    end
+--------------------------------------
+		if INP.Key(Keys.Y) == 2 then
+	        	if self._bindedLights then
+				for i,v in self._bindedLights do
+					local x,y,z = ENTITY.GetWorldPosition(v._Entity)
+					R3D.DrawSphere( v.Range,v.Color:Compose(),x,y,z )
+
+	                		local bs = 0.02
+	                		R3D.RenderBox(x-bs,y-bs,z-bs,x+bs,y+bs,z+bs,R3D.RGB(255,255,255),false)
+	                
+				end
+			else
+      				local sx,sy,sz = R3D.VectorToScreen(self.Pos.X,self.Pos.Y,self.Pos.Z)
+          			HUD.PrintXY(sx+3, sy-100, "No Binded Lights fot that Object", "timesbd", 220, 150, 50, 25)
+			end
+		end
+-------------------------------------- -- Rot render
+	if INP.Key(Keys.LeftShift) == 2 and MOUSE.RB() == 2 then
+		R3D.DrawSphere(0.7,Color:New(250,230,170):Compose(),self.Pos.X,self.Pos.Y,self.Pos.Z,true)
+	end
+----------------------------------------- --  Only for selected item
+------------------------- -- Holy Items
+    local ztest = true
+    if self.isHolyItem then
+    	R3D.DrawSphere(self.takeDistance,Color:New(230,180,30):Compose(),self.Pos.X,self.Pos.Y,self.Pos.Z,ztest)
+    end
+------------------------- -- Ammo
+    if (self.AmmoAdd or self.Ammomultiple) or self.SlotIndex then
+    	R3D.DrawSphere(self.takeDistance,Color:New(50,120,240):Compose(),self.Pos.X,self.Pos.Y,self.Pos.Z,ztest)
+    end
+------------------------- -- Explosion Items
+    if self.Destroy and self.Destroy.ExplosionRadius and self.Destroy.ExplosionStrength ~= 0 then
+    	R3D.DrawSphere(self.Destroy.ExplosionRadius,Color:New(230,130,130):Compose(),self.Pos.X,self.Pos.Y,self.Pos.Z,ztest)
+    end
+----------------------------------------- -- End
+
+        if INP.Key(Keys.Q) == 2 and self.Impulse then
+            local x = self.Pos.X + self.Impulse.Pos.X
+            local y = self.Pos.Y + self.Impulse.Pos.Y
+            local z = self.Pos.Z + self.Impulse.Pos.Z
+            local px,py,pz = VectorRotateByQuat(0,0,self.Impulse.Strength/400,self.Impulse.Rot.W,self.Impulse.Rot.X,self.Impulse.Rot.Y,self.Impulse.Rot.Z)
+            R3D.RenderLine(x,y,z,x+px,y+py,z+pz,R3D.RGB(255,255,0))
+            R3D.DrawDirLight(R3D.RGB(255,255,255),x,y,z,px,py,pz)
+
+      				local sx,sy,sz = R3D.VectorToScreen(self.Pos.X,self.Pos.Y,self.Pos.Z)
+          			HUD.PrintXY(sx+3, sy-100, "Impulse Strength = "..self.Impulse.Strength, "timesbd", 220, 50, 50, 40)
+        end
+    end
+
+----------------------------------------- --  For all items by Category
+if INP.Key(Keys.LeftCtrl) == 2 then
+	if Editor.SelObj and (Editor.SelObj.AmmoAdd or Editor.SelObj.Ammomultiple) then
+		ztest = false
+		R3D.DrawSphere(self._DetectAmmo,Color:New(50,120,240):Compose(),self.Pos.X,self.Pos.Y,self.Pos.Z,ztest)
+
+	elseif Editor.SelObj and Editor.SelObj.isHolyItem then
+		ztest = false
+		R3D.DrawSphere(self._DetectHolyitem,Color:New(230,180,30):Compose(),self.Pos.X,self.Pos.Y,self.Pos.Z,ztest) 
+	end
+end
+----------------------------------------- -- End
+end
+--============================================================================
+function CItem:EditTick(delta)
+    if Editor.SelObj == self then
+        if INP.Key(Keys.Q) == 2 then
+            if INP.Key(Keys.E) == 1 then
+                local x,y,z  = ENTITY.GetPosition(self._Entity)        
+                local px,py,pz = x+self.Impulse.Pos.X, y+self.Impulse.Pos.Y, z+self.Impulse.Pos.Z
+                local vx,vy,vz = VectorRotateByQuat(0,0,self.Impulse.Strength,self.Impulse.Rot.W,self.Impulse.Rot.X,self.Impulse.Rot.Y,self.Impulse.Rot.Z)
+                ENTITY.PO_Activate(self._Entity,true)
+                ENTITY.PO_Impulse(self._Entity,px,py,pz,vx,vy,vz)
+                Game:Print("Impulse")
+            end
+            if INP.Key(Keys.NumPlus) == 2 then
+                self.Impulse.Strength = math.ceil(self.Impulse.Strength + 1 * delta)
+            end
+            if INP.Key(Keys.NumMinus) == 2 then
+                self.Impulse.Strength = math.floor(self.Impulse.Strength - 1 * delta)
+            end
+        end
+--------------------------
+        	if INP.Key(Keys.T) == 1 and (Editor.SelObj.AmmoAdd or Editor.SelObj.Ammomultiple) then
+				AddPFX("explo_electrodisk",0.7,Vector:New(self.Pos.X,self.Pos.Y,self.Pos.Z))
+				if Editor.SelObj.Ammomultiple then
+					Editor.SelObj.Ammomultiple = Editor.SelObj.Ammomultiple + 100
+					CONSOLE.AddMessage("Item -- "..Editor.SelObj._Name.." Set "..Editor.SelObj.Ammomultiple.." Ammo Multiplier")
+
+						elseif Editor.SelObj.AmmoAdd then
+							Editor.SelObj.AmmoAdd = Editor.SelObj.AmmoAdd * 2
+							CONSOLE.AddMessage("Item -- "..Editor.SelObj._Name.." Multiplay to "..Editor.SelObj.AmmoAdd.." Ammo")
+				end
+				PlaySound2D("misc/Editor/Editor_moveObj")
+		end
+--------------------------
+		if INP.Key(Keys.T) == 1 and self.Closed == true then
+        		Editor.SelObj:Open()
+			Editor.SelObj.Closed = false
+
+		elseif INP.Key(Keys.T) == 1 and self.Closed == false then
+			Editor.SelObj:Close(999)
+			Editor.SelObj.Closed = true
+		end
+--------------------------
+	if INP.Key(Keys.LeftCtrl) == 2 and INP.Key(Keys.V) == 1 then
+
+		if not self.rotnum then self.rotnum = 0 end
+		self.rotnum = self.rotnum + 1
+
+		if self.rotnum == 1 then
+			self.Rot.X,self.Rot.Y,self.Rot.Z = 0,1,0
+		elseif self.rotnum == 2 then
+			self.Rot.X,self.Rot.Y,self.Rot.Z = 0,360,0
+		elseif self.rotnum == 3 then
+			self.Rot.X,self.Rot.Y,self.Rot.Z = 0,5,5
+		elseif self.rotnum == 4 then
+			self.Rot.X,self.Rot.Y,self.Rot.Z = 0,0,0
+			self.rotnum = 0
+		end
+
+		if Editor.SelObj.Apply then Editor.SelObj:Apply() end
+			PlaySound2D("misc/Editor/Editor_resetAngle")
+			CONSOLE.AddMessage("Item -- "..Editor.SelObj._Name.." Rotation Successful")
+
+	elseif INP.Key(Keys.V) == 1 then
+		self.Rot.X,self.Rot.Y,self.Rot.Z = 0,0,0
+			if not self.rotnum then self.rotnum = 0 end
+			if self.rotnum > 0 then self.rotnum = 0 end
+			if Editor.SelObj.Apply then Editor.SelObj:Apply() end
+				CONSOLE.AddMessage("Item -- "..Editor.SelObj._Name.." Rotation Reset")
+				PlaySound2D("misc/Editor/Editor_resetAngle")
+	end
+--------------------------
+		local iscale = 0.05
+		--if self._DetectAmmo then iscale = 0.005 end
+
+        	if INP.Key(Keys.MouseWheelForward) == 1 then
+			self.Scale = self.Scale + iscale
+				if Editor.SelObj.Apply then Editor.SelObj:Apply() end
+
+		elseif INP.Key(Keys.MouseWheelBack) == 1 and self.Scale >= iscale then
+			self.Scale = self.Scale - iscale
+				if Editor.SelObj.Apply then Editor.SelObj:Apply() end
+       		 end
+--------------------------
+        	if INP.Key(Keys.G) == 1 then
+			self.Pos = OppositeToCamera()
+			if Editor.SelObj.Apply then Editor.SelObj:Apply() end
+			CONSOLE.AddMessage("Item -- "..Editor.SelObj._Name.." Moving Successful")
+			PlaySound2D("misc/Editor/Editor_moveObj")
+       		 end
+--------------------------
+        	if INP.Key(Keys.X) == 1 then
+			LookAtEntity(self._Entity)
+			PlaySound2D("misc/Editor/Editor_lookatObj")
+       		 end
+--------------------------
+			if INP.Key(Keys.LeftCtrl) == 2 and INP.Key(Keys.C) == 1 then
+    					INP.Reset()
+    					Editor.SelObj = Editor:CloneObject(Editor.SelObj,true)
+					--Editor.SelObj:Apply()
+
+					CONSOLE.AddMessage("Item -- "..self._Name.." Clone in Same Place Successful to "..Editor.SelObj._Name)
+					PlaySound2D("misc/Editor/Editor_CloneObj")
+
+			elseif INP.Key(Keys.C) == 1 then
+    					INP.Reset()
+    					Editor.SelObj = Editor:CloneObject(Editor.SelObj,false)
+					Editor.SelObj:Apply()
+
+					CONSOLE.AddMessage("Item -- "..self._Name.." Clone Successful to "..Editor.SelObj._Name)
+					PlaySound2D("misc/Editor/Editor_CloneObj")
+			end
+--------------------------
+        if INP.Key(Keys.R) == 1 then
+			local ipath = "../Data/Levels/"..Lev._Name.."/"..self._Class.."/"..Editor.SelObj._Name.."."..self._Class
+				if not Editor.SelObj == isFile(ipath) then 
+					CONSOLE.AddMessage("Item -- "..Editor.SelObj._Name.." -- Not Saved (not found in level folder)")
+					PlaySound2D("misc/Editor/Editor_ErrorObj")
+				else
+					CONSOLE.AddMessage("Item -- "..Editor.SelObj._Name.." -- Successful Reset")
+					GObjects:ResetObject(Editor.SelObj)
+					PlaySound2D("misc/Editor/Editor_resetObj")
+				end
+        end
+--------------------------
+        	if INP.Key(Keys.S) == 1 then
+			if self.rotnum then self.rotnum = nil end
+			GObjects:SaveToCurrentLevel(Editor.SelObj)
+				CONSOLE.AddMessage("Item -- "..Editor.SelObj._Name.." -- Saved on level -- "..Lev._Name)
+				PlaySound2D("misc/Editor/Editor_saveObj")
+		end
+--------------------------
+        	if INP.Key(Keys.U) == 1 then
+			Editor.SelObj:Apply()
+				CONSOLE.AddMessage("Item -- "..Editor.SelObj._Name.." -- Updated")
+				PlaySound2D("misc/Editor/Editor_moveObj")
+		end
+--------------------------
+   end
+end
+--============================================================================
+function CItem:Rescale(factor)
+    MDL.EnableRagdoll(self._Entity,false)
+    self.Pos.X = self.Pos.X * factor
+    self.Pos.Y = self.Pos.Y * factor
+    self.Pos.Z = self.Pos.Z * factor
+    ENTITY.SetPosition(self._Entity,self.Pos.X,self.Pos.Y,self.Pos.Z)
+end

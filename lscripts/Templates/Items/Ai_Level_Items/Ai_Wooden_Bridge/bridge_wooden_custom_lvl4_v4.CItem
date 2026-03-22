@@ -1,0 +1,31 @@
+o.Mesh = "bridge_wooden_custom_lvl4_v4_Shape"
+o.Pack = "bridge_wooden_custom_lvl4_v4.dat"
+o.DestroyPack = "bridge_wooden_custom_lvl4_v4_broken.dat"
+o.Health = 30 --WYTRZYMALOSC NA STRZAL
+o.Scale = 0.3 --WIELKOSC
+o.TestDeathZone = true
+o.Pinned = true
+o.Immortal = false
+o.NotCountable = true
+o.Destroy.ExplosionStrength = 170 --SILA WYBUCHU GEOMETRII
+
+o.Destroy.ExplosionDamage = 1 --SILA WYBUCHU NA POSTACIE
+o.Destroy.ExplosionRadius = 1 --ODLEGLOSC RAZENIA POSTACI
+
+o.Destroy.AverageDelay = 1
+o.Destroy.AverageVariation = nil
+
+o.Destroy.Strength = 140 --ZAKRES WYWALENIA SZCZATEK
+
+
+o.Destroy.MinSpeedOnCollision = 13
+
+
+o.Destroy.LifetimeAfterExplosion = 3  --SZCZATKI PO WYBUCHU
+
+o.SoundHitByBulletMiniGunOnly = true
+
+o.Destroy.Effect = "explo_drewno"
+o.Destroy.EffectScale = 5
+
+

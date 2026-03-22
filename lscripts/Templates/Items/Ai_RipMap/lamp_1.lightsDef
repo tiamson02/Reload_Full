@@ -1,0 +1,8 @@
+o.s_SubClass.LightDefinitions = {
+	{"Lamp_dynamic_Light.CLight", "joint4_getmass", {-0.2, -0.3 , 0.2}, nil, nil, nil, nil, nil},
+}
+
+o.s_SubClass.LightTemplates = {
+	-- "template",  r,g,b, range, intensity,
+	["hitground"] = {"lamp_1",  225, 160, 100, 5, 5},
+}

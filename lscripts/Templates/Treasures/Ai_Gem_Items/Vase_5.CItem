@@ -1,0 +1,21 @@
+o.Mesh = "vase_5_Shape"
+o.Pack = "vase_5.dat"
+o.DestroyPack = "vase_5_broken.dat"
+o.Pinned = true
+o.Scale = 0.1
+
+o.Destroy.ExplosionStrength = 5
+o.Destroy.ExplosionDamage = 0
+o.Destroy.ExplosionRadius = 0
+o.Destroy.AverageDelay = 0
+o.Destroy.AverageVariation = 10
+o.Destroy.Strength = 120
+
+o.Destroy.Light =  {"ExplosionMediumLight", 0.1, 0.1, 0.8, {0, 4, 0}, 255, 130, 130, 16, 5 }
+o.Health = 28
+o.Immortal = false
+o.Destroy.Effect = "explo_drewno"
+o.Destroy.EffectScale = 0.35
+
+o.Destroy.ThrowItem = {"VampireGem_Health.CItem"}
+o.Destroy.ThrowItemCount = 8

@@ -1,0 +1,18 @@
+PhantomFireball.Mesh = "pSphereShape1"
+PhantomFireball.Pack = "kamyk.dat"
+
+PhantomFireball.Scale = 0.2
+PhantomFireball.Restitution = 0.8		-- sprezystosc
+PhantomFireball.LinearDamping = 0.0		-- tlumienie liniowe
+PhantomFireball.TimeToLive = 30 * 16
+
+PhantomFireball.fx = 'phantom_attack'
+PhantomFireball.fxScale = 2
+PhantomFireball.damage = 50
+PhantomFireball.DamageRange = 6
+PhantomFireball.ExplosionStrength = 100
+
+PhantomFireball.DisableVisOptimalization = true
+
+PhantomFireball.DestroyLight =  {"PhantomFireball_Light", 0.1, 0.3, 0.8, {0, 4, 0}, 0,160,250, 13, 3}
+o.TestDeathZone = true

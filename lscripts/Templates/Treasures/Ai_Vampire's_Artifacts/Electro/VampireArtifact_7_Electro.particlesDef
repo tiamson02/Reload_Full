@@ -1,0 +1,12 @@
+--function CActor:BindFX(name,scale,nil,{ox,oy,oz}, {rx, ry, rz)
+o.s_SubClass.bindFX = {
+            {"VampireArtifact_2_trail",1,"krecisie", {0, 0, 0}, {0,0,0}},
+            {"VampireArtifact_2_flare",0.5,"joint2", {0, 0, 0}, {0,0,0}},
+            {"VampireArtifact_2_flare",0.5,"joint3", {0, 0, 0}, {0,0,0}},
+            {"VampireArtifact_2_trail",1,"joint4", {0, 0, 0}, {0,0,0}},
+            {"lvl4_electro",0.85,"krecisie", {0, 0, 0}, {0,0,0}},
+            {"lvl4_electro",0.85,"joint4", {0, 0, 0}, {0,0,0}},
+            {"lvl4_electro",0.85,"joint5", {0, 0, 0}, {0,0,0}},
+
+            {"LightningBig",0.08,"krecisie", {0, 0, 0}, {0,0,0}},
+}

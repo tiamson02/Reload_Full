@@ -1,0 +1,122 @@
+CSound.s_Editor = {
+        Sound  = { "BrowseEdit", {"*.wav", "data\\sounds\\",true} },
+        Interval  = { "SpinEdit"  , {"%.1f", 0, 999, 1} },
+        RandomShift  = { "SpinEdit"  , {"%.1f", 0, 999, 1} },
+        Volume = { "SpinEdit"  , {"%.0f", 0, 100, 1} },
+        ["Falloff.Start"] = { "SpinEdit", {"%.1f", 0.1, 999, 0.1} },
+        ["Falloff.End"] = { "SpinEdit"  , {"%.1f", 0.1, 999, 0.1} },
+    }    
+--============================================================================
+function CSound:EditTick(delta)    
+    if not Editor.EditSounds then return end    
+
+	if Editor.SelObj == self then
+--------------------------
+        if INP.Key(Keys.X) == 1 then
+		Lev:LookAt(Editor.SelObj)
+		PlaySound2D("misc/Editor/Editor_lookatObj")
+        end
+--------------------------
+        	if INP.Key(Keys.MouseWheelForward) == 1 and INP.Key(Keys.Q) == 2 and self.Volume < 100 then
+			self.Volume = self.Volume + 5
+			if Editor.SelObj.Apply then Editor.SelObj:Apply() end
+
+		elseif INP.Key(Keys.MouseWheelBack) == 1 and INP.Key(Keys.Q) == 2 and self.Volume >= 1 then
+			self.Volume = self.Volume - 5
+			if Editor.SelObj.Apply then Editor.SelObj:Apply() end
+
+		elseif INP.Key(Keys.MouseWheelForward) == 1 and INP.Key(Keys.LeftCtrl) == 2 then
+			self.Falloff.Start = self.Falloff.Start + 5
+			if Editor.SelObj.Apply then Editor.SelObj:Apply() end
+
+		elseif INP.Key(Keys.MouseWheelBack) == 1 and INP.Key(Keys.LeftCtrl) == 2 and self.Falloff.Start >= 5.1 then
+			self.Falloff.Start = self.Falloff.Start - 5
+			if Editor.SelObj.Apply then Editor.SelObj:Apply() end
+
+        	elseif INP.Key(Keys.MouseWheelForward) == 1 then
+			self.Falloff.End = self.Falloff.End + 5
+			if Editor.SelObj.Apply then Editor.SelObj:Apply() end
+
+		elseif INP.Key(Keys.MouseWheelBack) == 1 and self.Falloff.End >= 5.1 then
+			self.Falloff.End = self.Falloff.End - 5
+			if Editor.SelObj.Apply then Editor.SelObj:Apply() end
+		end
+--------------------------
+        	if INP.Key(Keys.T) == 1 then
+			Editor.SelObj:Play()
+				CONSOLE.AddMessage("Sound -- "..Editor.SelObj._Name.." -- Play")
+				PlaySound2D("misc/Editor/Editor_lookatObj")
+		end
+--------------------------
+        	if INP.Key(Keys.G) == 1 then
+			self.Pos = OppositeToCamera()
+			if Editor.SelObj.Apply then Editor.SelObj:Apply() end
+			CONSOLE.AddMessage("Sound -- "..Editor.SelObj._Name.." Moving Successful")
+			PlaySound2D("misc/Editor/Editor_moveObj")
+       		 end
+--------------------------
+		if INP.Key(Keys.C) == 2 and INP.Key(Keys.LeftCtrl) == 2 then
+    				INP.Reset() 
+    				Editor.SelObj = Editor:CloneObject(Editor.SelObj,true)
+
+				CONSOLE.AddMessage("Sound -- "..self._Name.." Clone in Same Place Successful to "..Editor.SelObj._Name)
+				PlaySound2D("misc/Editor/Editor_CloneObj")
+
+		elseif INP.Key(Keys.C) == 2 then
+    				INP.Reset()
+    				Editor.SelObj = Editor:CloneObject(Editor.SelObj,false)
+
+				CONSOLE.AddMessage("Sound -- "..self._Name.." Clone Successful to "..Editor.SelObj._Name)
+				PlaySound2D("misc/Editor/Editor_CloneObj")
+		end
+--------------------------
+        if INP.Key(Keys.R) == 1 then
+			local ipath = "../Data/Levels/"..Lev._Name.."/"..self._Class.."/"..Editor.SelObj._Name.."."..self._Class
+				if not Editor.SelObj == isFile(ipath) then 
+					CONSOLE.AddMessage("Sound -- "..Editor.SelObj._Name.." -- Not Saved")
+					PlaySound2D("misc/Editor/Editor_ErrorObj")
+				else
+					CONSOLE.AddMessage("Sound -- "..Editor.SelObj._Name.." -- Successful Reset")
+					GObjects:ResetObject(Editor.SelObj)
+					PlaySound2D("misc/Editor/Editor_resetObj")
+				end
+        end
+--------------------------
+        	if INP.Key(Keys.S) == 1 then
+			GObjects:SaveToCurrentLevel(Editor.SelObj)
+				CONSOLE.AddMessage("Sound -- "..Editor.SelObj._Name.." -- Saved on level -- "..Lev._Name)
+				PlaySound2D("misc/Editor/Editor_saveObj")
+		end
+--------------------------
+end
+
+    if Editor.SelObj ~= self and MOUSE.LB() == 1 then        
+        -- picking point 
+        local sx,sy,sz = R3D.VectorToScreen(self.Pos:Get())
+        if Dist2D(MX,MY,sx,sy) <  15  then
+            Editor.ObjEdited = true                
+            Editor:SelectObject(self)
+        end    
+    end
+end
+--============================================================================
+function CSound:EditRender(delta)
+    if not Editor.EditSounds then return end    
+    
+    local ztest = true
+    if INP.Key(Keys.LeftCtrl) == 2 then ztest = false end   
+
+    if Editor.SelObj == self then
+----------------------------------	-- Volume
+			if Editor.SelObj == self and INP.Key(Keys.Q) == 2 then
+      				local sx,sy,sz = R3D.VectorToScreen(self.Pos.X,self.Pos.Y,self.Pos.Z)
+          			HUD.PrintXY(sx+3, sy-100, "Volume = "..self.Volume, "timesbd", 50, 220, 50, 50)
+			end
+---------------------------------
+        R3D.DrawSphere(self.Falloff.Start,R3D.RGBA(115,220,190,0),self.Pos.X,self.Pos.Y,self.Pos.Z,ztest)
+        R3D.DrawSphere(self.Falloff.End,R3D.RGBA(25,130,230,0),self.Pos.X,self.Pos.Y,self.Pos.Z,ztest)
+    else
+        R3D.DrawSphere(0.4,R3D.RGBA(85,215,90,0),self.Pos.X,self.Pos.Y,self.Pos.Z,ztest)
+    end
+    R3D.RenderBox(self.Pos.X-0.10,self.Pos.Y-0.10,self.Pos.Z-0.10,self.Pos.X+0.10,self.Pos.Y+0.10,self.Pos.Z+0.10,R3D.RGBA(115,220,190,0),ztest)
+end

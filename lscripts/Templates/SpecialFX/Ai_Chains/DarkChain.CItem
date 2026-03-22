@@ -1,0 +1,17 @@
+o.Mesh = "sik_Shape"
+o.Pack = "sik.dat"
+o.Scale = 0.00001
+o.DisableVisOptimalization = true
+o.Range = 10
+
+o.Speed = 200
+o.HitAction = 
+{
+	{"L:p.NoBTD_whenActordeath = true"},
+	{"Damage:p, 50, AttackTypes.BulletTimeCombo"},
+	{"PFX:'Ai_Dark_Matter_Boost_FX',0.4,px,py,pz"},
+    	{"PSnd:{'impacts/axe-stone1'},10,30"},
+	{"EarthQuake:0.25,0.1,0.25,0.25"},
+	{"TLight:'ExplosionLight',px,py+1,pz, 0.2, 0.3, 0.4, true, nil, nil, nil, 15, 2"},
+	{"L:p.NoBTD_whenActordeath = nil"},
+}

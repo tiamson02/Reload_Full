@@ -1,0 +1,9 @@
+o.Volume = 170
+o.Falloff.Start = 15
+o.Falloff.End = 35
+o.Interval = 2
+o.EnvironmentIntensity = 6
+o.RandomShift = 1
+o.BaseObj = "CSound"
+o.Sound = "atmosphere/animals/flying_bee/ambient_animal_insect_flying_bee_01;atmosphere/animals/flying_bee/ambient_animal_insect_flying_bee_02;;atmosphere/animals/flying_bee/ambient_animal_insect_flying_bee_03;;atmosphere/animals/flying_bee/ambient_animal_insect_flying_bee_04;;atmosphere/animals/flying_bee/ambient_animal_insect_flying_bee_05;;atmosphere/animals/flying_bee/ambient_animal_insect_flying_bee_06;;atmosphere/animals/flying_bee/ambient_animal_insect_flying_bee_07;;atmosphere/animals/flying_bee/ambient_animal_insect_flying_bee_08;;atmosphere/animals/flying_bee/ambient_animal_insect_flying_bee_09"
+o.Pos = Vector:New(24.668743133545,2.4244160652161,140.33030700684)

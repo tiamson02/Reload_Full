@@ -1,0 +1,11 @@
+o.BaseObj = "Zombie.CActor"
+o.Model = "dead_body"
+o.Scale = 1.2
+o.Health = -1
+o.NotCountable = true
+o.enableGibWhenHPBelow = nil
+o._dontPinStake = true
+
+o.s_SubClass.xchgTextures = {
+		{"miecho", "Ai_magmaTexture"},
+	}

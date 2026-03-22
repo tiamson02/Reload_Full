@@ -1,0 +1,24 @@
+o.Mesh = "BECZKA_DUZAShape"
+o.Pack = "cale_przedmioty.dat"
+
+o.DestroyPack = "beczka_duza_zlom.dat"
+o.Health = 40
+o.Mass = 200
+o.Friction = 1
+o.Scale = 0.5
+
+o.Destroy.Strength = 200
+o.Destroy.ExplosionStrength = 100
+o.Destroy.ExplosionDamage = 200
+o.Destroy.ExplosionRadius = 5
+o.Destroy.AverageDelay = 32
+o.Destroy.AverageVariation = 16
+o.Destroy.Effect = "coyotemorph"
+o.Destroy.EffectScale = 0.8
+o.Destroy.BurningParts = false
+o.Destroy.Treasures = 
+{
+    Coins  = {1, 'g'},
+}
+o.Destroy.MinSpeedOnCollision = 18
+

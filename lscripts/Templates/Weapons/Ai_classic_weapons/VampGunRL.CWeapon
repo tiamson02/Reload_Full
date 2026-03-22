@@ -1,0 +1,83 @@
+o.Model = "VampGunRL"
+o.Scale = 0.45
+o.Pos = Vector:New(0.35, -0.3, -1.75)
+o.Ang = Vector:New(-0.05, 0.05, 0)
+o.WidescreenPos = Vector:New(0.4, -0.25, -2)
+o.WidescreenAng = Vector:New(-0.05, 0.05, 0)
+o._ShotNr = 0
+o.Mag_template = "VampGunRL_Magazine.CItem"
+o.AmmoInMagazine = 6
+o.BoneDelay = "ROOT"
+o.DelayStrenght = 500
+o.upAngleWhenShot = 0.12
+o.backTimeAfterShot = 0.3
+o.maxHorizontalDisplace = 0.1
+o.UpTimeAfterShot = 0.12
+o.s_SubClass = {
+  ShotCamMove = 0.15,
+  ShotCamRotate = 0.1,
+  FireTimeout = 40,
+  RocketDamage = 280,
+  RocketSpeed = 65,
+  RocketExplosionStrength = 1200,
+  RocketExplosionRange = 7,
+  EnemyThrowBack = 100,
+  EnemyThrowUp = 100,
+  PhysicsImpulse = 200,
+  Animations = {
+    shot = {
+      0.9,
+      0.15,
+      {
+        {
+          0.2,
+          "Snd2D",
+          "Reload"
+        }
+      }
+    },
+    draw = {
+      1.2,
+      0.2,
+      {
+        {
+          0,
+          "DropMagazine"
+        },
+        {
+          0,
+          "Snd2D",
+          "reload_drop_mag"
+        },
+        {
+          0.05,
+          "Snd2D",
+          "reload_weapon"
+        },
+        {
+          0.05,
+          "Snd2D",
+          "reload_weapon_step2"
+        },
+        {0.2, "ShowShells"}
+      }
+    },
+    showWeapon = {
+      1.2,
+      0.2,
+      {
+        {
+          0.05,
+          "Snd2D",
+          "reload_weapon"
+        }
+      }
+    },
+    hide = {1, 0.2},
+    idle = {1, 0.2},
+    reload = {1, 0},
+    walk = {1, 0.2},
+    run = {1, 0.2},
+    kick = {1, 0.2}
+  }
+}

@@ -1,0 +1,5 @@
+o.Pack = "PillarElectric.dat"
+o.Mesh = "PillarElectric_Shape"
+o.Scale = 0.3
+o.Pinned = true
+

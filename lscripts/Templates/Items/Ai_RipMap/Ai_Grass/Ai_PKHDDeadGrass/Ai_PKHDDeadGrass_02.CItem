@@ -1,0 +1,5 @@
+o.Mesh = "_foliage_atest_noclip_2sided_01"	-- 1-3
+o.Pack = "Ai_PKHD_DeadGrass_02.DAT"
+o.Scale = 0.2
+o.Pinned = true
+o.OnInitTemplate = CItem.StdOnInitTemplate

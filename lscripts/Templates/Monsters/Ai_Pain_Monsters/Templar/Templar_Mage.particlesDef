@@ -1,0 +1,14 @@
+o.s_SubClass.BillBoard = {
+	template = "cop2.CBillboard",
+	joint = "Staff",
+	scale = 0.3
+}
+
+o.s_SubClass.ParticlesDefinitions = {
+	Mag = {
+		pfx = 'generator_blue',
+		scale = 0.4,
+		joint = "Staff",
+		offset = Vector:New(0,0,0)
+	},
+}

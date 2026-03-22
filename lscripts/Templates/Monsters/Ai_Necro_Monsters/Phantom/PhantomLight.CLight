@@ -1,0 +1,34 @@
+o.Color = Color:New(0,128,255,0) --jasnoniebieski
+o.Range1 = 12
+o.Range2 = 25
+o.Priority = 10
+o.Intensity = 5
+o._LightEntity = nil
+
+o.IsDynamic = true
+
+o.RandMin = 0.5
+o.RandMax = 1.5
+o.UpdateSpeed = 0.8
+
+function o:OnUpdate()
+--randomowe zmiany natezenia swiatla
+  if self._LightEntity then
+    if math.random(100) < self.UpdateSpeed*100 then
+	local rnd = math.sin(FRand(self.RandMin, self.RandMax ))
+
+	LIGHT.SetIntensity(self._LightEntity, self.Intensity * rnd)
+	local f = self.StartFalloff * rnd
+	local radius = self.Range * rnd	
+    end 
+  end   
+end
+
+function o:CreateLight(x, y, z)
+  --utworzenie swiatla, wlasciciel odwoluje sie do niego poprzez LightEntity
+  self._LightEntity = CreateLight(x,y,z, self.Color.R, self.Color.G, self.Color.B, self.Range1, self.Range2, self.Intensity)  
+  LIGHT.SetDynamicFlag(self._LightEntity, self.IsDynamic)       
+  LIGHT.SetPriority(self._LightEntity, self.Priority)    
+  -- Wagi komponentow swiatla (diffuse, specular) - tW
+  LIGHT.SetWeights(self._LightEntity, self.Diffuse, self.Specular)
+end

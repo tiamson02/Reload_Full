@@ -1,0 +1,24 @@
+o.Mesh = "sm_en_cem_coffin_02_01shape"
+o.Pack = "coffin02.dat"
+o.DestroyPack = "coffin02_broken.dat"
+o.Scale = 0.47
+o.Health = 30
+o.Destroy.Treasures = 
+{
+    Coins  = {3, 'g'},
+}
+o.Destroy.ExplosionStrength = 0
+o.Destroy.AverageDelay = 1
+o.Destroy.AverageVariation = 0
+o.Destroy.Strength = 500
+o.Destroy.Effect = "explode_dust"
+o.Destroy.EffectScale = 0.6
+o.Destroy.MinSpeedOnCollision = 13
+o.Destroy.ExplosionDamage = 0
+o.Destroy.ExplosionRadius = 0
+o.OnInitTemplate = CItem.StdOnInitTemplate
+o.s_SubClass.SoundsDefinitions = {path = "impacts/",SoundImpact = {samples = {"chest-wood-impact1","chest-wood-impact2","chest-wood-impact3"}},DestroySound = {samples = {"coffin_cover_crash2"}}}
+
+function Coffin2HD:OnCreateEntity()
+self:PO_Create(BodyTypes.FromMesh)
+end

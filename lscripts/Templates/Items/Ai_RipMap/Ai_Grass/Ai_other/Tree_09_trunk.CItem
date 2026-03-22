@@ -1,0 +1,8 @@
+o.Mesh = "trunk"
+o.Pack = "Ai_Tree_09.DAT"
+o.Scale = 0.3
+o.Pinned = true
+o.OnInitTemplate = CItem.StdOnInitTemplate
+function o:OnCreateEntity()
+	self:PO_Create(BodyTypes.FromMeshNonConvex,nil, ECollisionGroups.Fixed)
+end

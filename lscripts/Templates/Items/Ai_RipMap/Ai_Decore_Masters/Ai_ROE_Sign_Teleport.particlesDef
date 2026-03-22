@@ -1,0 +1,8 @@
+--function CActor:BindFX(name,scale,nil,{ox,oy,oz}, {rx, ry, rz)
+o.s_SubClass.bindFX = {
+	{"pentagram_fx1",0.3,"joint1", {0, 0, 0}, {0,0,0}}, 
+	{"pentagram_fx1",0.3,"joint2", {0, 0, 0}, {0,0,0}}, 
+	{"pentagram_fx1",0.3,"joint3", {0, 0, 0}, {0,0,0}}, 
+	{"pentagram_fx1",0.3,"joint4", {0, 0, 0}, {0,0,0}}, 
+	{"pentagram1",0.1,"root", {0, 0, 0}, {0,0,0}}, 
+}

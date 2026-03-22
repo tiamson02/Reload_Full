@@ -1,0 +1,82 @@
+o.s_SubClass.SoundsDefinitions = {
+	at3voice = {
+		samples = {'mummy_voice_at3',},
+		dist1 = 10,
+		dist2 = 30,
+	},
+	mummy_sound = {
+		samples = {'mummy_sound1','mummy_sound2','mummy_sound3'},
+		dist1 = 10,
+		dist2 = 30,
+	},
+
+	walkvoice = {
+		samples = {'mummy_walk-voice1','mummy_walk-voice2','mummy_walk-voice3','mummy_walk-voice4','mummy_walk-voice5','mummy_walk-voice6','mummy_walk-voice7'},
+		dist1 = 10,
+		dist2 = 30,
+	},
+	
+	step1 = {
+		samples = {'mummy_krok1',},
+		dist1 = 10,
+		dist2 = 30,
+	},
+	step2 = {
+		samples = {'mummy_krok1',},
+		dist1 = 10,
+		dist2 = 30,
+	},
+	bodyfalls = {
+		samples = {"mummy_bodyfalls","mummy_bodyfalls1"},
+		dist1 = 16,
+		dist2 = 60,
+	},
+	hit = {
+		samples = {'mummy_hit1','mummy_hit2','mummy_hit3',},
+		dist1 = 30,
+		dist2 = 70,
+	},
+	weaponlost = {
+		samples = {"mummy_weapon-lost1","mummy_weapon-lost2","mummy_weapon-lost3"},
+		dist1 = 10,
+		dist2 = 40,
+	},
+	onAttackOnce = {
+		samples = {"mummy_halt1", "mummy_halt2", "mummy_halt3", "mummy_halt4",},
+		playChance = 0.5,
+		dist1 = 30,
+		dist2 = 70,
+	},
+	atak = {
+		samples = {'mummy_attack1','mummy_attack2','mummy_attack3','mummy_attack4',},
+		dist1 = 10,
+		dist2 = 20,
+	},
+	swish1 = {
+   		path = "weapons/hellblade",
+		samples = {'hellblase_throwswish1',},
+		dist1 = 12,
+		dist2 = 48,
+	},
+	swish2 = {
+		samples = {'mummy_swish2'},
+		dist1 = 12,
+		dist2 = 48,
+	},
+	flame_swish = {
+		samples = {'mummy_flame_at'},
+		dist1 = 12,
+		dist2 = 48,
+	},
+
+
+	death = {
+		samples = {"mummy_death1","mummy_death2"},
+		dist1 = 12,
+		dist2 = 42,
+	},
+
+	damage = {
+		samples = {"mummy_fire-hit"},
+	},
+}

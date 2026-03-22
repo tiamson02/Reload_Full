@@ -1,0 +1,28 @@
+EDITOR.AddObjectTemplate("Particles","FX_explo_drone","FX_explo_drone.CActor");	
+
+o.Model = "Energy"
+o.Scale = 1.4
+o.NotCountable = true
+
+o.s_SubClass = 
+{
+    Animations = {  
+        idle        = {1.0},
+    },
+}
+
+function o:OnPrecache()
+	Cache:PrecacheParticleFX("explo_drone")
+end
+
+function o:OnCreateEntity()
+    self:BindFX("explo_drone",0.8,"e1")
+end
+
+function o:OnFinishAnim(name)
+    ENTITY.UnregisterAllChildren(self._Entity)
+    GObjects:ToKill(self)
+end
+
+
+o.Immortal = true

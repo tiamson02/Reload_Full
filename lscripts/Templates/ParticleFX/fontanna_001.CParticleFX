@@ -1,0 +1,5 @@
+o.Scale = 1
+o.Rot = Quaternion:New(0.985184,0,-0.171503,0)
+o.BaseObj = "fontanna.CParticleFX"
+o.Effect = "camrain3"
+o.Pos = Vector:New(-144.116,23.8274,206.211)

@@ -1,0 +1,11 @@
+o.Mesh = "table_3_Shape"
+o.Pack = "Table_3.dat"
+o.Health = 666
+o.Immortal = true
+o.Scale = 0.0745
+o.Pinned = true
+o.TestDeathZone = true
+o.SoundHitByBulletMiniGunOnly = true
+
+
+

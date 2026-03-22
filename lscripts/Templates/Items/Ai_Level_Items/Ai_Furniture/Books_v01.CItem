@@ -1,0 +1,27 @@
+o.Mesh = "Books_v01_Shape"
+o.Pack = "Books_v01.dat"
+o.DestroyPack = "Books_v01_broken.dat"
+o.Health = 110
+o.Scale = 0.3
+o.Pinned = true
+o.Mass = 50
+
+o.Destroy.ExplosionStrength = 5	 		-- SILA WYBUCHU GEOMETRII
+o.Destroy.ExplosionDamage = 1 			-- SILA WYBUCHU NA POSTACIE
+o.Destroy.ExplosionRadius = 1 			-- ODLEGLOSC RAZENIA POSTACI
+o.Destroy.AverageDelay = 1
+o.Destroy.AverageVariation = nil
+o.Destroy.Strength = 30 			-- ZAKRES WYWALENIA SZCZATEK
+o.Destroy.MinSpeedOnCollision = 13
+o.Destroy.LifetimeAfterExplosion = 6  		-- SZCZATKI PO WYBUCHU
+o.Destroy.Effect = "explo_drewno"
+o.Destroy.EffectScale = 0.6
+
+o.SoundHitByBulletMiniGunOnly = true
+
+o.PhysicsEnabled = true
+o.OnInitTemplate = CItem.StdOnInitTemplate
+
+function o:OnCreateEntity()
+	self:PO_Create(BodyTypes.FromMesh)
+end

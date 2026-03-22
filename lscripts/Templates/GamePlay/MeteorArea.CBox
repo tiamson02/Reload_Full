@@ -1,0 +1,60 @@
+o.MeteorCount = 99
+o.Frozen = false
+o.MeteorTemplate = "GStoneMeteo.CItem"
+o.MeteorScale = { 1, 1 }
+o.NextMeteorTime = { 100,150}
+o.ActiveWhenPlayerInside = true
+------------
+o.ABoxColor = Color:New(190,0,0,0)
+o.ABoxLineColor = Color:New(128,0,0,0)
+------------
+--===========================================================
+function MeteorArea:OnApply()     	    
+    self._meteoDelay =  0
+end
+--===========================================================
+function MeteorArea:OnLaunch(b)
+    self._launched = b 
+end
+--===========================================================
+function MeteorArea:Update()
+    
+    if self.MeteorCount <= 0 then 
+        GObjects:ToKill(self)
+        return 
+    end
+    
+    if (not self.Frozen and self.ActiveWhenPlayerInside and self:IsInside(PX,PY,PZ) )  or self._launched then
+        if self._meteoDelay <= 0 then
+            -- LaunchMeteor
+            self.MeteorCount = self.MeteorCount - 1
+            local w,h,d = self.Size.Width/2, self.Size.Height/2, self.Size.Depth/2
+            
+            local v = Vector:New( self.Pos.X+FRand(-w,w), self.Pos.Y+h, self.Pos.Z+FRand(-d,d) )
+            
+			local obj = GObjects:Add( TempObjName(),CloneTemplate(self.MeteorTemplate) )
+			obj.Pos = Clone(v)
+			obj.Scale = 0.2
+			obj:Apply()
+            
+			obj.soundBindPosY = 200
+			obj.mode = 4
+            
+            self._meteoDelay = math.random( self.NextMeteorTime[1], self.NextMeteorTime[2] )
+        else
+            self._meteoDelay = self._meteoDelay -1
+        end
+        
+    end
+    
+end
+--===========================================================
+function MeteorArea:FillItems()  
+    tmp_tab = {}  
+    local tab = FS.FindFiles("../Data/LScripts/Templates/Items/*.CItem",1,0)     
+    
+    for i,v in tab do      
+      table.insert( tmp_tab, v )      
+    end  
+end
+--===========================================================

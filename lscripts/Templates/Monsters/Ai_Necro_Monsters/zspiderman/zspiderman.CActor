@@ -1,0 +1,246 @@
+o.Model = "zspiderman"
+o.Scale = 1
+o.Health = 400
+o.CreatePO = true
+o.WalkSpeed = 1
+o.RunSpeed = 2
+o.RotateSpeed = 70
+o.enableGibWhenHPBelow = -40
+o.Zspiderman_ressurect = true
+o.throwHeart = false
+o._dontPinStake = true
+o.SpawnFromCrouch = false
+o.DamageToPlayHit = 400
+-------
+o.NoReincarnation = true
+-------
+o.HitAlwaysStop = true
+o.BreakWalkActionWhenNearPlayer = 15 -- odleglosc, przerywa akcje typu Run i atakuje (default 5)
+--========================= Edit Actor Meshes ===========
+------------- Body
+o.OtherMeshes.flesh_down 		= false	-- Meat
+o.OtherMeshes.flesh_up	 		= false	-- Simple Mesh
+o.OtherMeshes.zspiderman_cielsko	= true	-- Body
+o.OtherMeshes.zspiderman_cielsko1 	= true	-- Leg 1
+o.OtherMeshes.zspiderman_cielsko2 	= true	-- Leg 2
+o.OtherMeshes.zspiderman_cielsko3	= true	-- Leg 3
+o.OtherMeshes.zspiderman_cielsko4 	= true	-- Leg 4
+o.OtherMeshes.zspiderman_cielsko5	= true	-- Hand 1
+o.OtherMeshes.zspiderman_cielsko6	= true	-- Hand 2
+o.OtherMeshes.zspiderman_lepetyna	= true	-- Head
+------------- Other Body
+o.OtherMeshes.zspiderman_maly 		= false	-- Body
+o.OtherMeshes.zspiderman_maly1 		= false	-- Leg 1
+o.OtherMeshes.zspiderman_maly2 		= false	-- Leg 2
+o.OtherMeshes.zspiderman_maly3 		= false	-- Hand 1
+o.OtherMeshes.zspiderman_maly4 		= false	-- Leg 3
+o.OtherMeshes.zspiderman_maly5		= false	-- Leg 4
+o.OtherMeshes.zspiderman_maly6 		= false	-- Hand 2
+--=======================================================
+o.s_Physics = {
+    BodyType = BodyTypes.Fatter,
+    Mass     = 150,
+}
+
+o.s_SubClass = {
+    rotateHead = 3.1415 * 0.1,			-- zakres
+    rotateHeadBone = "k_szyja",
+    rotateHeadMaxSpeed = 0.2,
+    SoundDir = "zspiderman",
+    
+    	Drops =
+    {        
+        {
+            item             = "Orb_Health",
+            fromJoint        =  "root",
+            chanse           = 60,
+			number = {1, 3},
+        },  
+    },
+    
+	Animations = {
+		idle    = {1.2, false,{{0.0,"PlaySound","idle"},},nil},
+
+		hit    = {1.2, false, {
+						{0.1,'PlaySoundHit',"hit" },
+					}},
+
+		walk    = {1.4, false, {
+
+					}},
+ 
+        sciana_w_prawo = {1.2, MC.ETransX + MC.ETransZ, {{0.1,'PlaySound',"run"},},0.2,true},
+        sciana_w_lewo   = {1.2, MC.ETransX + MC.ETransZ, {{0.1,'PlaySound',"run"},},0.2,true},
+        skok_sciana_right = {1.2, MC.ETransX + MC.ETransZ, {{0.1,'PlaySound',"run"},},0.2,true},        
+        skok_sciana_left = {1.2, MC.ETransX + MC.ETransZ, {{0.1,'PlaySound',"run"},},0.2,true}, 
+        sufit_run = {1.2, MC.ETransX + MC.ETransZ, {{0.1,'PlaySound',"run"},},0.2,true},            
+        sufit_jump = {1.2, MC.ETransX + MC.ETransZ, {{0.1,'PlaySound',"run"},},0.2,true},            
+        sciana_w_dol = {1.2, MC.ETransX + MC.ETransZ, {{0.1,'PlaySound',"run"},},0.2,true},
+ 
+        run = {1.2, MC.ETransX + MC.ETransZ, {{0.1,'PlaySound',"run"},},0.2,true},
+
+        jump = {1.2, MC.ETransX + MC.ETransZ, {{0.0,'PlaySound',"jump" },{0.0,'PlaySound',"jump_voice" },},0.2,true},
+					
+		attack = {1.5, false, {
+						{0.0,'PlaySound',"attack"},						--						{0.0,'PlaySound',"attack_voice"},
+						{0.6,'damage'},
+						{0.9,'damage'},
+					}},
+}, 
+-------------------------------------
+    	NoDamageToBodyPartsAttacks = {
+        { BodyParts.AllParts , { AttackTypes.FlameThrower, AttackTypes.Fire, AttackTypes.PlasmaFire,
+				AttackTypes.Physics, AttackTypes.Demon, 
+				AttackTypes.Heads, AttackTypes.BulletTimeCombo, } },   
+    },
+-------------------------------------
+GibBodyPartsAI = 
+    {
+        -- body part = { accumulate damage, AI_Template, switchMeshes, meshes_to_show, meshes_to_hide }        
+        { BodyParts.Head , o.Health/5.5, nil, false, 
+                                {"zspiderman_head","head"}, 
+                                {"gibExplosion", 0.4, "head" }, 
+                                {"flesh_up", "zspiderman_lepetyna"--[["trans_2sided_wire5", "trans_2sided_wire6", "trans_2sided_wire7", "trans_2sided_wire9" --]]} ,
+                                {
+                                    {"Wait:0.6" },
+                                    {"Damage:p"},
+                                },
+        },
+           
+}, 
+        
+	RagdollCollisions = {
+		MinStren = 4.2,
+		MinTime = 0.6,
+		Bones = {
+				{"k_szyja", "bodyfalls", true},		-- joint, {sound}, blood
+				{"gun","weaponlost",false},
+			}
+	},
+    notBleedingJoints = {
+		gun = {},
+    },
+
+--	Falling = {"hit"},
+	Hits = {"hit"},
+	ragdollJoint = "root",
+	Ambients = {"idle"},
+	walk = {"run"},
+	NearAttacks = {"attack"},
+	--BreakableJoints = {},
+	DeathJoints = {
+	    'k_szyja','k_zebra','n_l_biodroa',
+
+	},
+
+    gibFX = "gibExplosion",
+	GibEmitters = {
+				{"l_bark","FX_gib_blood",-1},
+				{"n_l_biodrob","FX_gib_blood",-1},
+				{"n_l_biodroa","FX_gib_blood",-1},
+				{"r_p_arm","FX_gib_blood",1},
+				{"n_l_biodroa","FX_gib_blood",1},
+				{"k_rzeb2","FX_gib_blood",-1},
+				{"k_szyja","FX_gib_blood",-1},
+    },
+    
+            BodyParts = {
+        Head = {"k_szyja","head"},
+    
+    },
+
+	gibShader = "palskinned_bloody",
+    	
+	GibExplosionStrength = 14000,
+	GibExplosionRange = 4.0,
+	GibExplosionDeltaY = -1.0,
+	
+    RagdollCollisionsGib = {
+        MinStren = 6.0,
+        MinTime = 0.8,
+        Bones = {
+				{"k_zebra", "gibSplash", true},
+				{"nroot", "gibSplash", true},
+				{"k_rzeb2", "gibSplash", true},
+				{"r_p_arm", "gibSplash", true},
+				{"n_l_biodroa", "gibSplash", true},
+				{"n_l_biodrob", "gibSplash", true},
+				{"k_szyja", "gibSplash", true},
+				{"l_bark", "gibSplash", true},
+			},
+    },
+
+}
+
+o.DeathTimer = 150
+o.PinAfterdeathTime = 600
+
+o.AiParams = {}
+
+--o.AiParams.aiGoals = {"idle","attack", "FarAttack", "closeAttack",  "hunt" , "hear", "flee"}
+o.AiParams.aiGoals = {"idle", "closeAttack", "hunt", "attack" }
+--o.AiParams.aiGoalsWhenBurn = {"idle","attack", "hunt", }
+o.AiParams.viewDistance = 70			-- zasieg widzenia
+o.AiParams.viewAngle = 150				-- kat widzenia
+o.AiParams.viewDistance360 = 70			-- zasieg widzenia z katem widzenia 360 stopni
+    
+o.AiParams.hearing = 1.0				-- zasieg sluchu
+o.AiParams.perception = 1.0				-- szansa uslyszenia halasu
+o.AiParams.walkStep = 7.0
+
+o.AiParams.GuardStill = false			-- true, nie bedzie sie poruszal w trybie guard
+o.AiParams.guardAngle = {0,0}			-- (min, max) kat o jaki sie nie bedzie sie poruszal w "idle"
+o.AiParams.guardAngleRandom = true
+o.AiParams.guardChangePosition = {30,60}-- (min, max) dlugosc pauzy pomiedzy obrotami
+o.AiParams.guardRange = 30				-- max. zasieg patrolu
+--o.AiParams.useOnlyWaypointsWhenGuard = false	-- wykorzystuje tylko WayPointy przy chodzeniu w trybie guard
+o.AiParams.stopAfterWalking = 1			-- szansa zatrzymania po przejsciu do kolejnego punktu
+o.AiParams.stopAfterWalkingTime = {30,90}	-- (min, max) czas zatrzymania
+o.AiParams.walkAreaOnce = false			-- nie biega w kolko po sciezce 
+
+--o.AiParams.walkArea = ""
+o.AiParams.walkAreaRandom = false
+o.AiParams.WalkAreaWhenAttack = true
+o.AiParams.FinishMovementBeforeAttack = false	-- atakuje dopiero gdy dojdzie do wczesniej zaplanowanego punktu
+
+o.AiParams.changePosAfterFire = 0.84		-- szansa, ze zmieni pozycje po strzale
+o.AiParams.delayBetweenAttacks = 26
+o.AiParams.moveDisplacement = 2.0
+
+o.AiParams.chanceOfEscapeAfterFire = 0.0	-- szansa, ze moster ucieknie po strzale
+o.AiParams.escapeTime = 120			-- typowy czas ucieczki
+
+o.AiParams.updateSpeed = 0.33
+o.AiParams.alwaysSee = true
+o.AiParams.huntPlayer = true
+    
+o.AiParams.doNotRotateWhenShooting = false
+o.AiParams.soundAmbientDelay = 4
+
+--o.AiParams.weaponBindPos = "gun"					-- skad wylatuja pociski (i Particle)
+--o.AiParams.weaponBindPosShift = Vector:New(0,0,1)
+
+
+o.minimumTimeBetweenHitAnimation = 12
+o.shadow = 128
+
+
+o.burnPFX = "ssburn"
+o.burnPFXSize = 0.15
+
+
+o.AiParams.hideMesh = nil
+
+o.AiParams.burningWalkSpeedGain = 1.2
+o.AiParams.burningHealthGain = 2
+o.canBurn = true
+
+
+-- bliski atak --
+
+o.AiParams.attackRange = 3.0
+o.AiParams.weaponDamage = 15
+o.AiParams.attackRangeAngle = 55
+
+--
+o.AiParams.findPathSpeed = 0.08      -- domyslnie jest 0.14 (czyli 30 razy na sek. z szansa 0.14 jest wyliczna sciezka do playera)

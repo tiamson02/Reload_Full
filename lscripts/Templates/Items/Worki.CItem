@@ -1,0 +1,29 @@
+o.Mesh = "scianka_z_workowShape"
+o.Pack = "worki.dat"
+
+o.DestroyPack = "worki.dat"
+o.Immortal = true --WYTRZYMALOSC NA STRZAL
+o.Scale = 0.35 --WIELKOSC
+o.TestDeathZone = true
+o.OnInitTemplate = CItem.StdOnInitTemplate
+o.Pinned = true
+
+o.Destroy.ExplosionDamage = 1 --SILA WYBUCHU NA POSTACIE
+o.Destroy.ExplosionRadius = 1 --ODLEGLOSC RAZENIA POSTACI
+
+o.Destroy.AverageDelay = 1
+o.Destroy.AverageVariation = nil
+
+o.Destroy.Strength = 120 --ZAKRES WYWALENIA SZCZATEK
+
+
+o.Destroy.MinSpeedOnCollision = 13
+
+
+o.Destroy.LifetimeAfterExplosion = 7  --SZCZATKI PO WYBUCHU
+
+o.SoundHitByBulletMiniGunOnly = true
+
+o.Destroy.Effect = "explo_drewno"
+o.Destroy.EffectScale = 2
+

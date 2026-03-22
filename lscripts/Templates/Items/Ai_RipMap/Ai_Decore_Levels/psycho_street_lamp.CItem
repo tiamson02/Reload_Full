@@ -1,0 +1,9 @@
+o.Mesh = "psycho_lamp"
+o.Pack = "Ai_lamp_item.DAT"
+o.Scale = 0.3
+o.Pinned = true
+o.OnInitTemplate = CItem.StdOnInitTemplate
+
+function o:OnCreateEntity()
+	self:PO_Create(BodyTypes.FromMeshNonConvex,nil, ECollisionGroups.Fixed)
+end

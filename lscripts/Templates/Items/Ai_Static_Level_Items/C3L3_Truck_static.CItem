@@ -1,0 +1,11 @@
+o.Model = "C3L3_Truck"
+o.Health = 4000
+o.Mass = 20000
+o.Pinned = true
+o.Scale = 3
+o.NoGrenadeCollision = true
+
+function o:OnCreateEntity()
+	self:PO_Create(BodyTypes.FromRagdoll,nil, ECollisionGroups.Fixed)
+    MDL.SetAnimTimeScale(self._Entity, self._CurAnimIndex, 0 )
+end

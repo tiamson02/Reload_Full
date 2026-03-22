@@ -1,0 +1,357 @@
+----------------------------------------------------------------------------------
+-- Biegnie na playera - zawsze go widzi, jesli jest w zasiegu, to odpala animacje
+----------------------------------------------------------------------------------
+AiStates.runToPlayerVamp = {
+	name = "runToPlayerVamp",
+    lastTimeOnAttackAmbient = 0,
+}
+
+
+function AiStates.runToPlayerVamp:OnInit(brain)
+    local actor = brain._Objactor
+    local aiParams = actor.AiParams
+    
+	if not self.firstTime then
+		if actor.s_SubClass.SoundsDefinitions.onAttackOnce then
+			actor:PlaySoundAndStopLast("onAttackOnce", nil, nil, true)
+		end
+        self.firstTime = true
+    end
+    
+    if not brain._enemyLastSeenShootTarget then
+        brain._enemyLastSeenShootTarget = Vector:New(0,0,0)
+    end
+    
+    self.delay = aiParams.delayBetweenFarAttacks * FRand(0.7, 1.3) + 2
+    
+    self.active = true
+    self.state = 0
+    if aiParams.ZombieWalkRange then
+        self._ZombieWalkRange = aiParams.ZombieWalkRange * FRand(0.6, 1.4)
+    end
+end
+
+function AiStates.runToPlayerVamp:OnUpdate(brain)
+	local actor = brain._Objactor
+	local aiParams = actor.AiParams
+
+	if self.state == 0 then
+
+        if brain.r_closestEnemy then
+            if not actor._isWalking then
+                 
+                    if self._ZombieWalkRange and brain._distToNearestEnemy > self._ZombieWalkRange and not actor._alerted then
+                        local vdir = Vector:New( brain.r_closestEnemy._groundx - actor.Pos.X, brain.r_closestEnemy._groundy - actor.Pos.Y, brain.r_closestEnemy._groundz - actor.Pos.Z )
+                        vdir:Normalize()
+                        local ang = (70*math.pi/180) * FRand(-1,1)
+                        vdir:Rotate(0,ang,0)
+                        local x,y,z = actor.Pos.X, actor.Pos.Y, actor.Pos.Z
+                        local dist = aiParams.ZombieWalkMaxDist*FRand(0.7,1.3)
+                        x = x + vdir.X*dist
+                        y = y + vdir.Y*dist
+                        z = z + vdir.Z*dist
+                        --Game:Print("check dist = "..dist)
+                        local b,d = WORLD.LineTrace(actor._groundx,actor._groundy + 1,actor._groundz,actor._groundx + vdir.X*(dist + actor._SphereSize * 1.3333),actor._groundy + 1,actor._groundz + vdir.Z*(dist + actor._SphereSize * 1.3333))                        
+                        if b then 
+                            --Game:Print("KOLZIJA")
+                            return
+                        else
+                            --Game:Print("OK")
+                            actor:WalkTo(x, y, z, false)
+                        end
+                    else
+                            actor:WalkTo(brain.r_closestEnemy._groundx, brain.r_closestEnemy._groundy, brain.r_closestEnemy._groundz, aiParams.runToPlayerRun)
+                    end
+                                        
+
+            elseif math.random(100) < 5 then
+                if self._ZombieWalkRange then
+                    if brain._distToNearestEnemy < self._ZombieWalkRange*0.3 then
+                        actor:Stop()
+                        actor:WalkTo(brain.r_closestEnemy._groundx, brain.r_closestEnemy._groundy, brain.r_closestEnemy._groundz,true)
+                    end
+                else
+                    actor:Stop()
+                    actor:WalkTo(brain.r_closestEnemy._groundx, brain.r_closestEnemy._groundy, brain.r_closestEnemy._groundz,aiParams.runToPlayerRun)                
+                end
+            end
+        
+
+        local dist = Dist3D(actor._groundx, actor._groundy, actor._groundz, brain.r_closestEnemy._groundx, brain.r_closestEnemy._groundy, brain.r_closestEnemy._groundz)
+
+        if dist < aiParams.actionDistance then        
+            -- prawdopodbienswto ataku z biegu
+                local cx,cy,cz = actor._groundx, actor._groundy + 1 , actor._groundz
+                local v = Vector:New( math.sin(actor.angle),0, math.cos(actor.angle) )
+                v:Normalize()
+                local b,d,x,y,z,nx,ny,nz,he,e = WORLD.LineTrace(cx,cy,cz,cx + v.X*aiParams.actionDistance,cy, cz + v.Z*aiParams.actionDistance)
+                
+                local atack = false
+                
+                if not b then                
+--                    Game:Print(actor._Name.." TRACE TO nothhing")
+                    attack = true
+                else
+                    if e then
+                        local obj = EntityToObject[e]
+                        
+                        if obj and obj == Player then
+                            attack = true
+--                            Game:Print(actor._Name.." TRACE TO player")
+                        else
+--                            Game:Print(actor._Name.." TRACE TO SOMETHING")
+                        end
+                        
+                    end
+                end
+                
+                if attack then
+                    local attacks = {}
+                    
+                    if aiParams.attackDist then
+                        for i,v in aiParams.attackDist do
+                            if dist > v[1] and dist < v[2] then
+                                table.insert(attacks,i)
+                            end
+                        end
+                        
+                    end
+                
+                    actor:Stop()
+                    
+                    if table.getn(attacks) > 0 then
+                        self._attackAnim = attacks[ math.random( 1, table.getn(attacks)) ]
+                    else
+                        if actor._customHungerAnims then
+							self._attackAnim = actor._customHungerAnims[ math.random( 1, table.getn(actor._customHungerAnims)) ]
+						else
+							self._attackAnim = aiParams.collisionAnim[ math.random( 1, table.getn(aiParams.collisionAnim)) ]
+						end
+						
+                    end
+                    
+                    self._attackAnim = aiParams.collisionAnim[ math.random( 1, table.getn(aiParams.collisionAnim)) ]
+                    actor:SetAnim( self._attackAnim , false)
+                    self.state = 10                 
+                end
+        else
+            if not aiParams.DontShoot and self.delay and brain.r_closestEnemy then
+                self.delay = self.delay - 1
+                
+                if self.delay <= 0 then
+                    self.state = 100
+                end
+            end            
+
+        end
+    
+        end
+    elseif self.state == 10 then
+        if not actor._isAnimating or self._attackAnim ~= actor.Animation then
+            self.active = false
+            self.state = 0
+            return
+        else
+            if brain.r_closestEnemy then
+                actor:RotateToVector(brain.r_closestEnemy._groundx, brain.r_closestEnemy._groundy, brain.r_closestEnemy._groundz)
+            end
+        end
+    end
+    
+    
+--======= FAR ATTACK
+--------------------
+	if brain.r_closestEnemy then
+------ w zasiegu broni ---------
+			
+			if self.state == 100 then				----- start ataku, obrot w kierunku gracza -----
+                actor:RotateToVector(brain.r_closestEnemy._groundx, brain.r_closestEnemy._groundy, brain.r_closestEnemy._groundz)
+				if aiParams.animPrepareAttack then
+					self.state = 100			-- animacja prepare attack
+					actor:SetAnim(aiParams.animPrepareAttack, false)
+				else
+					self.state = 200
+				end
+				return
+			end
+	
+			if self.state == 100 and not actor._isRotating then
+				if not actor._isAnimating then
+					--Game:Print("koniec animacji prepare")
+					self.state = 200
+				else
+					if not aiParams.doNotRotateWhenShooting then
+						if math.random(100) < 20 then
+							actor:RotateToVector(brain.r_closestEnemy._groundx, brain.r_closestEnemy._groundy, brain.r_closestEnemy._groundz)
+							brain._enemyLastSeenShootTarget.X = brain.r_closestEnemy._groundx
+							brain._enemyLastSeenShootTarget.Y = brain.r_closestEnemy._groundy + 1.7
+							brain._enemyLastSeenShootTarget.Z = brain.r_closestEnemy._groundz
+						end
+					end
+				end
+				if actor.Animation ~= aiParams.animPrepareAttack then
+					--Game:Print("koniec animacji prepare - przerwana przez : "..actor.Animation)
+					self.state = 0
+					return
+				end
+			end
+
+			if self.state == 200 and (not actor._isRotating or aiParams.dontCareAboutOrientationDuringAttack) then
+				self.state = 300				------- tu rozpoczyna sie atak -----
+				actor._state = "ATTACKING"
+				local ok = false
+				if aiParams.weaponAmmo and aiParams.weaponAmmo <= 0 then
+					Game:Print("NO AMMO")
+					brain.FarAttack_Prio = 0.0
+					aiParams.FarAttack_Priority = 0.0
+					aiParams.FarAttacks = nil
+					return
+				end
+				-- lock target
+				if brain.r_closestEnemy._velocity > 1 and not aiParams.continousAttack then
+					----- predict player position ----
+					--if debugMarek then Game:Print("targeting with vel") end
+						local time = FRand(0.3, 0.8)
+						brain._enemyLastSeenShootTarget.X = brain.r_closestEnemy._groundx + brain.r_closestEnemy._velocityx * time
+						brain._enemyLastSeenShootTarget.Y = brain.r_closestEnemy._groundy + 1.7 + brain.r_closestEnemy._velocityy * time
+						brain._enemyLastSeenShootTarget.Z = brain.r_closestEnemy._groundz + brain.r_closestEnemy._velocityz * time
+				else
+					--if debugMarek then Game:Print("targeting normal") end
+					brain._enemyLastSeenShootTarget.X = brain.r_closestEnemy._groundx
+					brain._enemyLastSeenShootTarget.Y = brain.r_closestEnemy._groundy + 1.7
+					brain._enemyLastSeenShootTarget.Z = brain.r_closestEnemy._groundz
+				end
+
+				local ax,ay,az = 0,0,0
+				local Joint
+				if brain._useSecondWeapon then
+					Joint = MDL.GetJointIndex(actor._Entity, aiParams.secondWeaponBindPos)
+					if aiParams.secondWeaponBindPosShift then
+						ax,ay,az = aiParams.secondWeaponBindPosShift.X, aiParams.secondWeaponBindPosShift.Y, aiParams.secondWeaponBindPosShift.Z
+					end
+				else
+					Joint = MDL.GetJointIndex(actor._Entity, aiParams.weaponBindPos)
+					if aiParams.weaponBindPosShift then
+						ax,ay,az = aiParams.weaponBindPosShift.X, aiParams.weaponBindPosShift.Y, aiParams.weaponBindPosShift.Z
+					end
+				end
+
+				if debugMarek and Joint < 0 then
+					Game:Print(actor._Name.." aiParams.weaponBindPosShift is NOT DEFINED")
+				end
+				
+				local srcx,srcy,srcz = MDL.TransformPointByJoint(actor._Entity, Joint, ax,ay,az)
+
+				local x = brain._enemyLastSeenShootTarget.X - srcx
+				local z = brain._enemyLastSeenShootTarget.Z - srcz
+				local d = math.sqrt(x*x + z*z)
+				local pitch = math.atan2(brain._enemyLastSeenShootTarget.Y - srcy, d) * 180/math.pi
+				local yaw = math.atan2(x, z)
+				
+				local distPitch = pitch
+				local distYaw = AngDist(actor.angle, yaw) * 180/math.pi
+				
+				local maxPitch = 60
+				local maxYaw = 60
+				if aiParams.weapon.maxPitch then
+					maxPitch = aiParams.weapon.maxPitch
+				end
+				if aiParams.weapon.maxYaw then
+					maxYaw = aiParams.weapon.maxYaw
+				end
+
+				if distPitch > maxPitch or distPitch < -maxPitch then
+					if debugmgc then Game:Print(actor._Name.." za duzy pitch "..pitch) end
+					actor:SetIdle()
+					self.state = 0
+					return
+				end
+				
+				if distYaw > maxYaw or distYaw < -maxYaw then
+					if debugMarek then Game:Print(actor._Name.." za duzy yaw "..yaw) end
+					actor:SetIdle()
+					self.state = 0
+					return
+				end
+				
+				if aiParams.FarAttacks then
+					local animName = aiParams.FarAttacks[math.random(1,table.getn(aiParams.FarAttacks))]	
+					actor:SetAnim(animName, aiParams.continousAttack)
+				end
+									
+				return
+			end
+			
+			if self.state == 300 then            
+				-- attack
+				if not aiParams.doNotRotateWhenShooting then
+					if math.random(100) < 20 then
+						actor:RotateToVector(brain.r_closestEnemy._groundx, brain.r_closestEnemy._groundy, brain.r_closestEnemy._groundz)
+						brain._enemyLastSeenShootTarget.X = brain.r_closestEnemy._groundx
+						brain._enemyLastSeenShootTarget.Y = brain.r_closestEnemy._groundy + 1.7
+						brain._enemyLastSeenShootTarget.Z = brain.r_closestEnemy._groundz
+					end
+				end
+                
+				if (not actor._isAnimating or actor._state ~= "ATTACKING") then
+					self.state = 400			-- zakoczyla sie animacja ataku
+					actor._state = "IDLE"
+					Game:Print("koniec animacji ataku")
+				end
+			end
+			if self.state == 400 then
+
+                self.delay = aiParams.delayBetweenFarAttacks * FRand(0.7, 1.5) + 2
+                self.state = 0                
+			end            
+
+	else
+        if (not actor._isWalking and actor._state ~= "ATTACKING") or not actor._isAnimating then
+            actor._state = "IDLE"
+			--Game:Print(actor._Name.." before hunt end, bo walk")
+		end
+		
+		if aiParams.continousAttack then
+			actor._state = "IDLE"
+			--if brain._delayToHunt < 4 then
+			--	brain._delayToHunt = math.random(4,6)
+			--end
+		end
+		self.state = 0
+		self.delay = nil
+	end
+--=============================    
+    
+    if actor.s_SubClass.SoundsDefinitions.attackAmbient then
+        if self.lastTimeOnAttackAmbient + aiParams.soundAmbientDelay < brain._currentTime and math.random(100) < 3 then
+            self._lastAttackAmbient = actor:PlaySoundHit("attackAmbient")
+            if self._lastAttackAmbient then
+                self.lastTimeOnAttackAmbient = brain._currentTime
+            end
+        end
+    end
+end
+
+function AiStates.runToPlayerVamp:OnRelease(brain)
+	Game:Print("RUN TO ON RELEASE")
+	--Game.freezeUpdate = true
+end
+
+function AiStates.runToPlayerVamp:Evaluate(brain)
+	local actor = brain._Objactor
+    local aiParams = actor.AiParams
+
+    if actor._enabledRD then
+        return 0.0
+    end    
+	
+    if self.active then
+        return 0.6
+    end
+    
+    if ( brain.r_closestEnemy and brain.r_closestEnemy == Player ) and brain._distToNearestEnemy >= aiParams.runDistance and (brain.r_closestEnemy or actor.Animation == aiParams.collisionAnim ) then    
+		return 0.6
+	end
+    
+	return 0.0
+end

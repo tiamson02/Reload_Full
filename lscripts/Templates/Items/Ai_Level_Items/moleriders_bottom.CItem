@@ -1,0 +1,7 @@
+o.Mesh = "moleriders_bottom_Shape"
+o.Pack = "moleriders_bottom.dat"
+o.Scale = 0.1
+o.Mass = 10000
+o.Health = 10000
+o.Pinned = true
+o.Immortal = true

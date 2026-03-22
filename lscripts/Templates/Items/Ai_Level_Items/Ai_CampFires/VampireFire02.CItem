@@ -1,0 +1,4 @@
+o.BaseObj = "VampireFire01.CItem"
+
+o.Pack = "VampireFire02.dat"
+o.Mesh = "VampireFire02_Shape"

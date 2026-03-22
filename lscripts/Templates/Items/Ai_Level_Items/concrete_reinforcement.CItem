@@ -1,0 +1,7 @@
+o.Mesh = "concrete_reinforcement_Shape"
+o.Pack = "concrete_reinforcement.dat"
+o.Scale = 0.1
+o.Mass = 10000
+o.Health = 10000
+o.Pinned = true
+o.Immortal = true

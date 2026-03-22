@@ -1,0 +1,7 @@
+o.Corona.FadeOutTime = 0.2
+o.Corona.FadeInTime = 0.4
+o.Texture = "sflare1"
+o.Color = Color:New(255,128,64,0)
+o.BaseObj = "yello.CBillboard"
+o.Size = 10
+o.Pos = Vector:New(473.16180419922,-0.61318558454514,284.69378662109)

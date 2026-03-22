@@ -1,0 +1,36 @@
+o.BaseObj = "Demon02.CActor"
+
+o.AiParams.ThrowableItem = "Demon02_fireball_blue.CItem"
+o.AiParams.throwVelocity = 60
+o.AiParams.throwMaxAnglePitchDiff = 60
+o.AiParams.throwMaxAngleYawDiff = 40
+o.AiParams.throwDeltaY = 1.5
+o.AiParams.attackRange = 20
+o.AiParams.maxDeltaY = 18
+o.DropSoul = false
+
+o.flamerFX = "demon2_BlueFlameAttack"
+o.flamerFXScale = 1.0	
+
+o.DemonBurnEffect = "demon2_BlueDeathExplo1"
+o.DemonBurnEffectScale = 0.7
+
+o.DeathFx = 'demon2_BlueDeathExplo2'
+o.DeathFxScale = 1.0
+
+o.FlySpeed = 25.0
+o.Health = 400
+--o.Scale = 2.5
+
+o.Drops =
+    {        
+        
+        {
+            item      = "Orb_Stamina",
+            fromJoint = "ROOOT",
+            chanse    = 0,
+	    KillAfter = 0,
+			number = {2, 6},
+        },  
+ 
+    }

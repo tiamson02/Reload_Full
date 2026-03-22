@@ -1,0 +1,13 @@
+o.Mesh = "breakable_door_Shape"
+o.Pack = "breakable_door.dat"
+o.DestroyPack = "breakable_door_broken.dat"
+
+o.Destroy.Strength = 50
+o.Scale = 0.3
+o.Mass = 10000
+o.Health = 90
+o.Pinned = true
+o.Immortal = false
+
+o.DetailMap.Tex = "items/brama_katakumby_02"
+o.DetailMap.DefaultDetailTex = false

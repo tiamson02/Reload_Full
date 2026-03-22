@@ -1,0 +1,35 @@
+o.BaseObj = "zspiderman.CActor"
+
+o.Scale = 0.6
+o.Health = 65
+o.WalkSpeed = 1.5
+o.Zspiderman_ressurect = false
+
+o.OtherMeshes.flesh_up = true
+o.OtherMeshes.zspiderman_cielsko2 = false
+o.OtherMeshes.zspiderman_maly1 = true
+o.OtherMeshes.zspiderman_cielsko4 = false
+o.OtherMeshes.zspiderman_maly = true
+o.OtherMeshes.zspiderman_cielsko6 = false
+o.OtherMeshes.zspiderman_maly3 = true
+o.OtherMeshes.zspiderman_maly6 = true
+o.OtherMeshes.zspiderman_cielsko5 = false
+o.OtherMeshes.zspiderman_maly5 = true
+o.OtherMeshes.zspiderman_cielsko3 = false
+o.OtherMeshes.zspiderman_maly4 = true
+o.OtherMeshes.zspiderman_maly2 = true
+o.OtherMeshes.zspiderman_cielsko = false
+o.OtherMeshes.zspiderman_cielsko1 = false
+
+o.AiParams.alwaysSee = true
+o.AiParams.seeThruWalls = true
+
+o.s_SubClass.GibBodyPartsAI = 
+    {
+
+           
+}
+
+o.AiParams.attackRange = 2.2
+o.AiParams.weaponDamage = 15
+o.AiParams.attackRangeAngle = 70

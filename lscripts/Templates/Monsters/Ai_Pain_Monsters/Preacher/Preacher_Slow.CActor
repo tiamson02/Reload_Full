@@ -1,0 +1,7 @@
+o.BaseObj = "Preacher.CActor"
+o.AiParams.immortalBodiesCounter = 29
+o.AiParams.alwaysSee = true
+o.AiParams.huntPlayer = true
+o.Scale = 1.0
+o.WalkSpeed = 1.5
+--o.NeverRun = true

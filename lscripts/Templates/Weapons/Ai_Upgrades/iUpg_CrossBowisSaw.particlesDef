@@ -1,0 +1,6 @@
+	o.s_SubClass.bindFX =	{
+
+            {"Fireplace_fullFastkill",0.9,nil, {0, 0, 0}, {0,0,0}},
+
+            {"LCnosffireball",0.2,nil, {0, 0, 0}, {0,0,0}},
+			}

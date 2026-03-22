@@ -1,0 +1,108 @@
+EDITOR.AddObjectTemplate("Particles","FX_Quad_FF","FX_Quad_FF.CActor");	
+
+FX_Quad_FF.Model = "quad"
+FX_Quad_FF.Health = 3000
+FX_Quad_FF.Scale = 1.5
+FX_Quad_FF.Pinned = true
+FX_Quad_FF.disableFreeze = true
+FX_Quad_FF.IsBoss = true
+FX_Quad_FF.s_SubClass = {}
+FX_Quad_FF.s_SubClass.Animations = {}
+FX_Quad_FF.s_SubClass.Animations.idle = {1.5}
+
+FX_Quad_FF.s_SubClass.Sounds =  {
+	damage = {"bullet-body2",},
+        hurt = {"vamp-hit1","vamp-hit2","vamp-hit3","vamp-hit4","vamp-hit5",},
+        death =  {"vamp-death",},
+    }
+FX_Quad_FF.s_SubClass.BodyType = BodyTypes.Fatter
+FX_Quad_FF.s_SubClass.BodyScale = -1
+FX_Quad_FF.DeathTimer = 60
+FX_Quad_FF.AiParams = {
+	updateSpeed = 0.1,
+}
+
+
+function FX_Quad_FF:OnFinishAnim(name)
+    --self:UnregisterAllChildren()
+end
+
+function FX_Quad_FF:OnCreateEntity()
+	self:PO_Create(BodyTypes.Simple)
+	
+    ENTITY.PO_SetPinned(self._Entity,true) 
+    ENTITY.PO_Activate(self._Entity,true)
+
+	ENTITY.PO_SetCollisionGroup(self._Entity,ECollisionGroups.Fixed)
+	ENTITY.PO_SetMovedByExplosions(self._Entity,false)
+	ENTITY.PO_EnableGravity(self._Entity,false)
+	Hud.MegaBossHealthMax = self.Health
+	Hud.MegaBossHealth = self.Health
+	self:BindFX("quad3",0.3,"fd")
+	self:BindFX("quad3",0.3,"dd")
+	self:BindFX("quadhead",0.1,"e1")
+	self:BindFX("quad1",0.08,"e2")
+	self:BindFX("quad1",0.08,"e3")
+
+    AddPFX("Grenade",0.8,self.Pos)            
+    SOUND.Play3D("weapon_grenade_explosion",self.Pos.X,self.Pos.Y,self.Pos.Z,20)
+end
+
+function FX_Quad_FF:OnDamage(damage, obj, type, x, y, z )			-- +pos
+	if not self._died then
+		self.Health =  self.Health - damage
+		if self.Health <= 0 then
+			self._deathTimer = self.DeathTimer
+			Game.BodyCountTotal = Game.BodyCountTotal + 1
+			ENTITY.PO_EnableGravity(self._Entity,true)
+            self._died = true
+                        
+            self:BindFX("Grenade",0.6,"e2")
+            self:BindFX("Grenade",0.6,"e3")
+            self:BindFX("Grenade",0.6,"e4")
+            self:BindFX("Grenade",0.6,"e5")
+            self:BindFX("Grenade",0.6,"e6")
+            self:BindFX("Grenade",0.6,"e7")            
+            self:EnableRagdoll(true,true)
+            -- physical parts
+            local x,y,z = ENTITY.GetPosition(self._Entity)    
+            for i = 1, 30 do
+                local scale = FRand(0.5,0.8) -- size (min,max)
+                local ke = AddItem("KamykWybuch.CItem",scale,Vector:New(x,y+0.5+i/10,z))
+                local vx = FRand(-27,37) -- velocity x
+                local vy = FRand(22,34)  -- velocity y
+                local vz = FRand(-27,37) -- velocity z
+                ENTITY.SetVelocity(ke,vx,vy,vz)
+                ENTITY.SetTimeToDie(ke,FRand(1,2)) -- lifetime (min,max)
+            end
+            
+            GObjects:ToKill(quad3)              
+        end
+        if self.s_SubClass.Sounds and self.s_SubClass.Sounds.hurt then
+            local name = self.s_SubClass.Sounds.hurt[math.random(1, table.getn(self.s_SubClass.Sounds.hurt))]
+            PlaySound3D("actor/"..self.Model.."/"..name,self.Pos.X,self.Pos.Y,self.Pos.Z,50,70,self)
+        end
+	end
+end
+
+function FX_Quad_FF:OnDeathUpdate()
+	if self._deathTimer then
+		self._deathTimer = self._deathTimer - 1
+		if self._deathTimer < 0 then
+		ENTITY.SetPosition(Player._Entity,PX,PY+1.5,PZ)
+	        local p = GObjects:Add(TempObjName(),CloneTemplate("EndLevel.CProcess"))
+	        GObjects:ToKill(self)
+			self._deathTimer = nil
+		end
+	end
+end
+
+function FX_Quad_FF:Update()
+	if self._died then
+		self:OnDeathUpdate()
+	else
+		if math.random(100) < 30 then
+			self:RotateToVector(Player.Pos.X, Player.Pos.Y, Player.Pos.Z)
+		end
+	end
+end

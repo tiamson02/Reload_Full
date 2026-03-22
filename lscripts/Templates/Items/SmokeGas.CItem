@@ -1,0 +1,17 @@
+SmokeGas.Mesh = "pSphereShape1"
+SmokeGas.Pack = "kamyk.dat"
+
+SmokeGas.Scale = 11
+SmokeGas.Restitution = 0.08 -- sprezystosc
+SmokeGas.LinearDamping = 0.2  -- tlumienie liniowe
+SmokeGas.slowDown = 0.4
+SmokeGas.TimeToLive = 30 * 4
+SmokeGas.Mass = 70
+SmokeGas.HPDrainDistance = 7
+SmokeGas.HPDrain = 8
+
+SmokeGas.GasFX = "deadly_Gas"
+SmokeGas.GasFxScale = 0.5
+
+SmokeGas.DisableVisOptimalization = true
+o.TestDeathZone = true

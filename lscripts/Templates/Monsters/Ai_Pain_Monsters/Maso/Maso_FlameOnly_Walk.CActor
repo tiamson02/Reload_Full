@@ -1,0 +1,5 @@
+o.BaseObj = "Maso.CActor"
+o.NeverRun = true
+
+
+o.AiParams.aiGoals = {"idle","attack", "hunt", "hear","flee", "burnSkeleton",}

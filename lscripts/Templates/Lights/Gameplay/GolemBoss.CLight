@@ -1,0 +1,8 @@
+o.Priority = 20
+o.Intensity = 2
+o.Range = 9.7510426962981
+o.Direction = Vector:New(0.16417194902897,-0.9933140873909,-0.0067895650863647)
+o.Color = Color:New(222,208,160,0)
+o.BaseObj = "CLight"
+o.Type = 2
+o.Pos = Vector:New(-117.072265625,101.146484375,-13.27685546875)

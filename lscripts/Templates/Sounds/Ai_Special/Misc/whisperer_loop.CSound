@@ -1,0 +1,10 @@
+o.Volume = 50
+o.Interval = 0
+o.RandomShift = 0
+o.Falloff =
+{
+  Start = 6,
+  End = 30
+}
+o.Sound ="Atmosphere/SW2_Content/whisperer_loop"
+

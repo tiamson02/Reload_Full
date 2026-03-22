@@ -1,0 +1,4 @@
+o.s_SubClass.LightDefinitions = {
+	-- "template, "joint", {x,y,z}, r,g,b, range, intensity
+	{"BlinkLight.CLight", nil,{0,1.5,}, 255, 150, 100, 2.5, 1},
+}

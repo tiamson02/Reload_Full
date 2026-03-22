@@ -1,0 +1,19 @@
+o.s_SubClass.SoundsDefinitions = 
+{
+    path  = "items/soul",
+    disablePitch = true,
+    pickup = 
+    {    
+        samples = {"item-soul-take", "item-soul-take1","item-soul-take2","item-soul-take3","item-soul-take4"},
+        dist1 = 15,
+        dist2 = 50,
+    },
+
+    pickup_e = 
+    {
+    	path  = "Atmosphere/Electro",
+        samples = {"ExplosionElectrical01","ExplosionElectrical02"},
+        dist1 = 10,
+        dist2 = 35,
+    },
+}

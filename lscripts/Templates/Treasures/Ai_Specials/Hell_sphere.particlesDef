@@ -1,0 +1,7 @@
+	o.s_SubClass.bindFX =	{
+				{"MantaSuicide", 0.6, "joint1", {0,0,0}, {-0.4,-0.4,-0.4} },	--HB_lampka_burn_low
+				{"truckdestroy", 0.3, "joint1", {0,0,0}, {-0.4,-0.4,-0.4} },
+				{"Blooddrops", 0.5, "joint1", {0,0,0}, {0,0,0} },
+				{"Blooddrops", 0.5, "joint1", {0.3,0,0}, {0,0,0} },
+				{"Blooddrops", 0.5, "joint1", {-0.3,0,0}, {0,0,0} },
+			}

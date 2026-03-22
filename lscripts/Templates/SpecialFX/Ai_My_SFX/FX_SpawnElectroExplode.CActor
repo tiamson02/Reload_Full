@@ -1,0 +1,28 @@
+EDITOR.AddObjectTemplate("Particles","FX_SpawnElectroExplode","FX_SpawnElectroExplode.CActor");	
+
+FX_SpawnElectroExplode.Model = "spawn"
+FX_SpawnElectroExplode.Scale = 4
+FX_SpawnElectroExplode.NotCountable = true
+
+FX_SpawnElectroExplode.s_SubClass = 
+{
+    Animations = {  
+        idle        = {1.0},
+    },
+}
+
+function FX_SpawnElectroExplode:OnPrecache()
+	Cache:PrecacheParticleFX("SpawnElectroExplode")
+end
+
+function FX_SpawnElectroExplode:OnCreateEntity()
+    self:BindFX("SpawnElectroExplode",0.7,"e9")
+end
+
+function FX_SpawnElectroExplode:OnFinishAnim(name)
+    ENTITY.UnregisterAllChildren(self._Entity)
+    GObjects:ToKill(self)
+end
+
+
+o.Immortal = true

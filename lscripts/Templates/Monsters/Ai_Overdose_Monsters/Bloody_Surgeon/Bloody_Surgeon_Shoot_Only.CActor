@@ -1,0 +1,9 @@
+o.BaseObj = "Bloody_Surgeon_green.CActor"
+
+o.NeverMove = true
+
+o.AiParams.aiGoals = {"idle","hunt","hear","throw"}
+
+o.s_SubClass.xchgTextures = {
+		{"bloody_surgeon", "bloody_surgeon"},
+	}

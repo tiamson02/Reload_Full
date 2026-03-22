@@ -1,0 +1,302 @@
+o.Model = "Demon01"
+o.Scale = 1
+o.Health = 750
+o.CreatePO = true
+o.WalkSpeed = 1.5
+o.RunSpeed = 6
+o.RotateSpeed = 12
+o.throwHeart = false
+-------
+o.NoSlowed = true
+o.disableFreeze = true
+o.NoReincarnation = true
+o._dontPinStake = true
+-------
+o.SpawnFromCrouch = false
+o.Animation = "idle"
+o.DamageToPlayHit = 100
+o.MeleeAlwaysHit = true
+o.UseNormalMap = true
+o.HitAlwaysStop = true
+o.BreakWalkActionWhenNearPlayer = 17 -- odleglosc, przerywa akcje typu Run i atakuje (default 5)
+
+o.EnableSpecularMap = false
+
+o.s_Physics = {
+    BodyType = BodyTypes.Fatter,
+    Mass     = 400,
+}
+
+o.s_SubClass = {
+    rotateHead = 3.1415 * 0.1,			-- zakres
+    rotateHeadBone = "k_szyja",
+    rotateHeadMaxSpeed = 0.2,
+    SoundDir = "Demon01",
+    
+        Drops =
+    {        
+        {
+            item             = "Orb_Mana",
+            fromJoint        =  "root",
+            chanse           = 70,
+			number = {1, 3},
+        },  
+        
+        {
+            item             = "Orb_Health",
+            fromJoint        =  "root",
+            chanse           = 60,
+			number = {1, 3},
+        },  
+    },
+
+	Animations = {
+		idle    = {1.0, false, {{0.0,'PlaySound',"run"},}},
+		walk    = {1.0, false, {{0.0,'PlaySound',"run"},
+					},0.2,false},
+		run     = {1.0, false, {{0.0,'PlaySound',"run"},
+					},0.2,false},
+		CloseAttack = {1.4, false, {
+                        {0.6,'damage'},{0.0,'PlaySound',"CloseAttack"},
+					},0.2,false},
+                    
+		attack_left = {1.0, false, {
+                        {0.3,'damage'},{0.0,'PlaySound',"CloseAttack"},
+					},0.2,false},                    
+                    
+		attack_right = {1.0, false, {
+                        {0.2,'damage'},{0.0,'PlaySound',"CloseAttack"},
+					},0.2,false},                     
+                    
+                    tail_attack = {1.0, false, {
+                        {0.4,'damage'},
+                        { 0.3,'BindFX', 'Demon1_explo',1.0,'j_grzechotka',0,0,0,1,0,0,0},  
+                        {0.0,'PlaySound',"run"},
+					},0.2,false},
+
+        teleport = {2.0, false, {
+                        {1.4,'TeleportFX',},{0.0,'PlaySound',"teleport"},
+					},0.2,false},
+                    
+       pray = {2.0, false, {
+                        {0.0,'PlaySound',"teleport"},
+					},0.2,false},
+                    
+        magic1 = { 5.0,false, {			-- rzut
+					{3.3,'TakeToThrow'},
+					{3.4,'ThrowTaken',nil,true},
+                },0.2,false},
+    },
+
+	RagdollCollisions = {
+		MinStren = 4.2,
+		MinTime = 0.6,
+		Bones = {
+				{"k_szyja", nil, true},		-- joint, {sound}, blood
+				{"gun","weaponlost",false},
+			}
+	},
+
+	Hits = {"hit1", "hit2"},
+	ragdollJoint = "root",
+	Ambients = {"idle"},
+	walk = {"walk"},
+	NearAttacks = {"CloseAttack","tail_attack","attack_left","attack_right"},
+
+	DeathJoints = {
+	    'k_szyja','j_klata','k_ramiona',
+	    'j_ogon_0','j_ogon_3', 'j_p_reka_end', 'j_l_reka_end',
+	'j_ogon_3', 'j_ogon_4', 'j_ogon_5', 'j_ogon_6', 'j_ogon_7', 'j_ogon_8', 'j_ogon_9'
+	},
+
+    gibFX = "BodyBloodgib",
+	GibEmitters = {
+				{"k_szyja","FX_gib_blood",-1},
+				{"j_klata","FX_gib_blood",-1},
+			--	{"k_ramiona","FX_gib_blood",-1},
+				{"j_ogon_0","FX_gib_blood",1},
+				{"j_ogon_3","FX_gib_blood",1},
+
+    },
+	gibShader = "palskinned_bloody",
+    	
+	GibExplosionStrength = 7000,
+	GibExplosionRange = 2.0,
+	GibExplosionDeltaY = -1.0,
+	
+    RagdollCollisionsGib = {
+        MinStren = 6.0,
+        MinTime = 0.8,
+        Bones = {
+				{"n_l_biodro", "gibSplash", true},
+				{"n_p_biodro", "gibSplash", true},
+				{"r_l_bark", "gibSplash", true},
+				{"r_p_bark", "gibSplash", true},
+				{"r_p_bark_root", "gibSplash", true},
+				{"r_l_bark_root", "gibSplash", true},
+				{"k_szyja", "gibSplash", true},
+				{"gun","weaponlost",false},
+			},
+    },
+    
+        GibBodyPartsAI = 
+    {
+        -- body part = { accumulate damage, AI_Template, switchMeshes, meshes_to_show, meshes_to_hide }        
+        { BodyParts.LeftArm , o.Health/4, nil, false, 
+                                {"Demon01_arm","r_l_lokiec",false}, 
+                                {"bloodnew_splat3", 1.2, "r_l_lokiec" }, 
+                                {"lewa_lapa"--[["trans_2sided_wire5", "trans_2sided_wire6", "trans_2sided_wire7", "trans_2sided_wire9" --]]} ,
+                                nil,
+                                {"tail_attack","attack_left"},
+        },
+        
+        { BodyParts.RightArm, o.Health/4, nil, false, 
+                                {"Demon01_arm","r_p_lokiec",false}, 
+                                {"bloodnew_splat3", 1.2, "r_p_lokiec" }, 
+                                {"prawa_lapa" --[["trans_2sided_wire5", "trans_2sided_wire6", "trans_2sided_wire7", "trans_2sided_wire8" --]]} ,
+                                {
+									{"RunFunction:p,'DropTaken'"}
+								},{"tail_attack","attack_right"},
+                               
+        },
+        
+          { BodyParts.Head, o.Health/2.7, nil, false, 
+                                {"Demon01_head","j_glowa",true}, 
+                                {"bloodnew_splat3", 1.2, "j_glowa" }, 
+                                {"leb" --[["trans_2sided_wire5", "trans_2sided_wire6", "trans_2sided_wire7", "trans_2sided_wire8" --]]} ,
+                                {
+					{"Damage:p"}
+							},
+                               
+        },
+        
+    },
+        BodyParts = {
+        Head = {"k_szyja"},
+        Torso = {"j_brzuch"},
+        LeftArm  = { "r_l_lokiec", "r_l_bark" },
+        RightArm = { "r_p_lokiec", "r_p_bark" },
+        
+-------------------------------------
+    	NoDamageToBodyPartsAttacks = {
+        { BodyParts.AllParts , { AttackTypes.FlameThrower, AttackTypes.Fire, AttackTypes.PlasmaFire,
+				AttackTypes.Physics, AttackTypes.Demon, 
+				AttackTypes.Heads, AttackTypes.BulletTimeCombo, } },   
+    },
+-------------------------------------
+
+    },
+}
+-----
+if o.EnableSpecularMap then o.s_SubClass.xchgTextures = {{"Demon01_pb","Demon01_pb_specular"}} end
+-----
+o.DeathTimer = 150
+
+o.AiParams = {}
+
+o.AiParams.aiGoals = {"idle","attack", "closeAttack", "hunt", "throw" ,"teleport"}
+
+--o.AiParams.aiGoals = {"idle",}
+o.AiParams.viewDistance = 100			-- zasieg widzenia
+o.AiParams.viewAngle = 150				-- kat widzenia
+o.AiParams.viewDistance360 = 70			-- zasieg widzenia z katem widzenia 360 stopni
+    
+o.AiParams.hearing = 1.0				-- zasieg sluchu
+o.AiParams.perception = 1.0				-- szansa uslyszenia halasu
+o.AiParams.walkStep = 7.0
+
+o.AiParams.GuardStill = false			-- true, nie bedzie sie poruszal w trybie guard
+o.AiParams.guardAngle = {0,0}			-- (min, max) kat o jaki sie nie bedzie sie poruszal w "idle"
+o.AiParams.guardAngleRandom = true
+o.AiParams.guardChangePosition = {30,60}-- (min, max) dlugosc pauzy pomiedzy obrotami
+o.AiParams.guardRange = 30				-- max. zasieg patrolu
+--o.AiParams.useOnlyWaypointsWhenGuard = false	-- wykorzystuje tylko WayPointy przy chodzeniu w trybie guard
+o.AiParams.stopAfterWalking = 1			-- szansa zatrzymania po przejsciu do kolejnego punktu
+o.AiParams.stopAfterWalkingTime = {30,90}	-- (min, max) czas zatrzymania
+
+--o.AiParams.walkArea = ""
+o.AiParams.walkAreaRandom = false
+o.AiParams.WalkAreaWhenAttack = true
+o.AiParams.FinishMovementBeforeAttack = false	-- atakuje dopiero gdy dojdzie do wczesniej zaplanowanego punktu
+
+o.AiParams.changePosAfterFire = 0.84		-- szansa, ze zmieni pozycje po strzale
+o.AiParams.delayBetweenAttacks = 10
+o.AiParams.moveDisplacement = 2.0
+
+o.AiParams.chanceOfEscapeAfterFire = 0.0	-- szansa, ze moster ucieknie po strzale
+o.AiParams.escapeTime = 120			-- typowy czas ucieczki
+
+o.AiParams.updateSpeed = 0.33
+o.AiParams.alwaysSee = false
+o.AiParams.huntPlayer = false
+    
+o.AiParams.doNotRotateWhenShooting = false
+o.AiParams.soundAmbientDelay = 4
+o.AiParams.weapon = {
+		bulletsPerShot = 1,
+		maxDist = 40,
+		minDist = 2.0,
+		spreadAngle = 2.0,
+		damagePerBullet = 5,
+		PO_HitForce = 333,
+		maxYaw = 45,				-- maksymalna odchylka broni lewo/prawo w stos. do kata patrzenia
+		maxPitch = 45,				-- maksymalna odchylka broni gora/dol
+		fireParticle = "shot",	
+		fireParticleSize = 0.2,
+	}
+o.AiParams.weaponBindPos = "gun"					-- skad wylatuja pociski (i Particle)
+o.AiParams.weaponBindPosShift = Vector:New(0,0,1)
+o.AiParams.confused = false                             --czy atakuje wszystkich dookola
+
+
+o.minimumTimeBetweenHitAnimation = 12
+o.shadow = 128
+
+o.AiParams.continousAttack = true
+
+o.burnPFX = "ssburn"
+o.burnPFXSize = 0.15
+
+o.AiParams.hideMesh = nil
+
+o.AiParams.burningWalkSpeedGain = 1.2
+o.AiParams.burningHealthGain = 2
+o.canBurn = true
+
+
+-- bliski atak --
+
+o.AiParams.attackRange = 3.8
+o.AiParams.weaponDamage = 30
+o.AiParams.attackRangeAngle = 55
+
+--
+o.AiParams.findPathSpeed = 0.08      -- domyslnie jest 0.14 (czyli 30 razy na sek. z szansa 0.14 jest wyliczna sciezka do playera)
+
+o.StompTimeOut = 12
+o.StompRange = 30
+o.CameraM = 0.2
+
+o.AiParams.throwAnim = "magic1"
+o.AiParams.throwAmmo = 99999
+o.AiParams.throwRangeMin = 5
+o.AiParams.throwRangeMax = 45
+o.AiParams.minDelayBetweenThrow = 2
+o.AiParams.ThrowableItem = "Demon01_Fireball.CItem"
+o.AiParams.throwItemBindTo = 'j_p_reka_end'
+o.AiParams.holdJointDisplace = Vector:New(0,0,0)
+o.AiParams.hideMesh = nil
+o.AiParams.throwDistMinus = 0.0
+o.AiParams.throwMaxAngleYawDiff = 2.0
+--o.AiParams.throwAngle = 0
+o.AiParams.throwVelocity = 50
+
+o.AiParams.teleportTime = 2
+o.AiParams.minDelayBetweenTeleport = 2
+o.AiParams.teleportRangeMax = 99
+o.AiParams.tleportRangeMin = 13
+
+o.AiParams.teleportPFX = "Demon1_teleport"
+o.AiParams.teleportShowPFX = "Demon1_teleport2"
+
+o.AiParams.teleportAnim  = "teleport"

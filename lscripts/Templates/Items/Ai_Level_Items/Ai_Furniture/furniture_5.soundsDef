@@ -1,0 +1,13 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "impacts/",
+	DestroySound = {
+		samples = {"wood_box_destroy","falling_bridge"},
+			},
+	SoundImpact = {
+		samples = {"pallet-impact1","pallet-impact2","pallet-impact3"},
+	},
+
+	SoundHitByBullet = {
+		samples = {"chest-wood-impact1","chest-wood-impact2","chest-wood-impact2",},
+	},
+}

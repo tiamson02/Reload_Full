@@ -1,0 +1,4 @@
+o.s_SubClass.LightDefinitions = {       	
+                -- lighting Right Arm	-- {Y,Z,X}
+                {"Demon01Light.CLight", nil, 	            {0,0.5,0},   5,60,225, 6, 1.5,  nil,   false},     
+				}

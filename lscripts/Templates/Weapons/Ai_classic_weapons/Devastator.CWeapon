@@ -1,0 +1,592 @@
+o.Model = "DRG"
+o.Scale = 1
+o.Pos = Vector:New(0.25, -0.4, -0.5)
+o.Ang = Vector:New(0.05, -1.62, -0.12)
+o.WidescreenPos = Vector:New(0.27, -0.4, -0.6)
+o.WidescreenAng = Vector:New(0.1, -1.55, -0.12)
+o.SecondaryIdle = true
+o.randomIdleNum = 2
+o.BoneDelay = "gun_root"
+o.DelayXInvert = -1
+o.upAngleWhenShot = 0.3
+o.backTimeAfterShot = 0.6
+o.maxHorizontalDisplace = 0.01
+o.UpTimeAfterShot = 0.11
+o.s_SubClass = {
+  ShotCamMove = 0.25,
+  ShotCamRotate = 0.25,
+  FireTimeout = 43,
+  AltFireTimeout = 87,
+  Ammolimit = 1,
+  ExplosiveShellDamage = 95,
+  ExplosiveShellSpeed = 5000,
+  ExplosiveShellExplosionStrength = 1800,
+  ExplosiveShellExplosionRange = 6,
+  Slugspeed = 200,
+  SlugDamage = 200,
+  SlugMax = 10,
+  SlugRange = 250,
+  SlugRadius = 10,
+  MaxTraces = 20,
+  EnemyThrowBack = 700,
+  EnemyThrowUp = 0,
+  AltPhysicsImpulse = 3000,
+  Animations = {
+    idle = {0.8, 0.2},
+    idle1 = {
+      1,
+      0.1,
+      {
+        {
+          0.01,
+          "Snd2D",
+          "weapon_generic_Foley"
+        },
+        {
+          0.27,
+          "Snd2D",
+          "reload_p1"
+        },
+        {
+          2.47,
+          "Snd2D",
+          "reload_p2"
+        }
+      }
+    },
+    idle2 = {
+      0.9,
+      0.1,
+      {
+        {
+          0.01,
+          "Snd2D",
+          "weapon_generic_Foley"
+        },
+        {
+          3.2,
+          "Snd2D",
+          "weapon_generic_deploy"
+        },
+        {
+          5.4,
+          "Snd2D",
+          "weapon_generic_back"
+        }
+      }
+    },
+    walk = {0.8, 0.2},
+    shot_0 = {0.9, 0.1},
+    shot_1 = {
+      1.15,
+      0.1,
+      {
+        {
+          0.6,
+          "Snd2D",
+          "reload_p1"
+        },
+        {
+          0.85,
+          "Snd2D",
+          "reload_p2"
+        },
+        {1.1, "DropShell"},
+        {1.15, "DropShell"}
+      }
+    },
+    shot_2 = {
+      1.15,
+      0.1,
+      {
+        {
+          0.6,
+          "Snd2D",
+          "reload_p1"
+        },
+        {
+          0.85,
+          "Snd2D",
+          "reload_p2"
+        },
+        {1.1, "DropShell"},
+        {1.15, "DropShell"}
+      }
+    },
+    shot_3 = {
+      1.15,
+      0.1,
+      {
+        {
+          0.6,
+          "Snd2D",
+          "reload_p1"
+        },
+        {
+          0.85,
+          "Snd2D",
+          "reload_p2"
+        },
+        {1.1, "DropShell"},
+        {1.15, "DropShell"}
+      }
+    },
+    shot_4 = {
+      1.15,
+      0.1,
+      {
+        {
+          0.6,
+          "Snd2D",
+          "reload_p1"
+        },
+        {
+          0.85,
+          "Snd2D",
+          "reload_p2"
+        },
+        {1.1, "DropShell"},
+        {1.15, "DropShell"}
+      }
+    },
+    shot_5 = {
+      1.05,
+      0.1,
+      {
+        {
+          0.6,
+          "Snd2D",
+          "reload_p1"
+        },
+        {
+          0.85,
+          "Snd2D",
+          "reload_p2"
+        },
+        {1.1, "DropShell"},
+        {1.15, "DropShell"}
+      }
+    },
+    shot_6 = {
+      1.05,
+      0.1,
+      {
+        {
+          0.6,
+          "Snd2D",
+          "reload_p1"
+        },
+        {
+          0.85,
+          "Snd2D",
+          "reload_p2"
+        },
+        {1.1, "DropShell"},
+        {1.15, "DropShell"}
+      }
+    },
+    shot_7 = {
+      1.05,
+      0.1,
+      {
+        {
+          0.6,
+          "Snd2D",
+          "reload_p1"
+        },
+        {
+          0.85,
+          "Snd2D",
+          "reload_p2"
+        },
+        {1.1, "DropShell"},
+        {1.15, "DropShell"}
+      }
+    },
+    Reload_1 = {
+      1.05,
+      0.1,
+      {
+        {
+          0.1,
+          "Snd2D",
+          "reload_p1"
+        },
+        {
+          0.35,
+          "Snd2D",
+          "reload_p2"
+        },
+        {0.55, "DropShell"},
+        {0.6, "DropShell"}
+      }
+    },
+    Reload_2 = {
+      1.05,
+      0.1,
+      {
+        {
+          0.1,
+          "Snd2D",
+          "reload_p1"
+        },
+        {
+          0.35,
+          "Snd2D",
+          "reload_p2"
+        },
+        {0.55, "DropShell"},
+        {0.6, "DropShell"}
+      }
+    },
+    Reload_3 = {
+      1.05,
+      0.1,
+      {
+        {
+          0.1,
+          "Snd2D",
+          "reload_p1"
+        },
+        {
+          0.35,
+          "Snd2D",
+          "reload_p2"
+        },
+        {0.55, "DropShell"},
+        {0.6, "DropShell"}
+      }
+    },
+    Reload_4 = {
+      1.05,
+      0.1,
+      {
+        {
+          0.1,
+          "Snd2D",
+          "reload_p1"
+        },
+        {
+          0.35,
+          "Snd2D",
+          "reload_p2"
+        },
+        {0.55, "DropShell"},
+        {0.6, "DropShell"}
+      }
+    },
+    Reload_5 = {
+      1.05,
+      0.1,
+      {
+        {
+          0.1,
+          "Snd2D",
+          "reload_p1"
+        },
+        {
+          0.35,
+          "Snd2D",
+          "reload_p2"
+        },
+        {0.55, "DropShell"},
+        {0.6, "DropShell"}
+      }
+    },
+    Reload_6 = {
+      1.05,
+      0.1,
+      {
+        {
+          0.1,
+          "Snd2D",
+          "reload_p1"
+        },
+        {
+          0.35,
+          "Snd2D",
+          "reload_p2"
+        },
+        {0.55, "DropShell"},
+        {0.6, "DropShell"}
+      }
+    },
+    checkAmmo = {
+      1.05,
+      0.1,
+      {
+        {
+          0.12,
+          "Snd2D",
+          "reload_p1"
+        },
+        {
+          1.3,
+          "Snd2D",
+          "reload_p2"
+        }
+      }
+    },
+    railshot_1 = {
+      1,
+      0.1,
+      {
+        {
+          0.5,
+          "Snd2D",
+          "Railgun_ultra_reload"
+        },
+        {
+          1.05,
+          "Snd2D",
+          "reload_p1"
+        },
+        {
+          1.1,
+          "DropRailShell"
+        },
+        {
+          1.1,
+          "Snd2D",
+          "Railgun_ready_rail"
+        },
+        {
+          0.85,
+          "Snd2D",
+          "Railgun_reload_railbarrel"
+        },
+        {
+          1.7,
+          "Snd2D",
+          "reload_p2"
+        }
+      }
+    },
+    railshot_2 = {
+      1,
+      0.1,
+      {
+        {
+          0.5,
+          "Snd2D",
+          "Railgun_ultra_reload"
+        },
+        {
+          1.05,
+          "Snd2D",
+          "reload_p1"
+        },
+        {
+          1.1,
+          "DropRailShell"
+        },
+        {
+          1.1,
+          "Snd2D",
+          "Railgun_ready_rail"
+        },
+        {
+          0.85,
+          "Snd2D",
+          "Railgun_reload_railbarrel"
+        },
+        {
+          1.7,
+          "Snd2D",
+          "reload_p2"
+        }
+      }
+    },
+    railshot_3 = {
+      1,
+      0.1,
+      {
+        {
+          0.5,
+          "Snd2D",
+          "Railgun_ultra_reload"
+        },
+        {
+          1.05,
+          "Snd2D",
+          "reload_p1"
+        },
+        {
+          1.1,
+          "DropRailShell"
+        },
+        {
+          1.1,
+          "Snd2D",
+          "Railgun_ready_rail"
+        },
+        {
+          0.85,
+          "Snd2D",
+          "Railgun_reload_railbarrel"
+        },
+        {
+          1.7,
+          "Snd2D",
+          "reload_p2"
+        }
+      }
+    },
+    railshot_4 = {
+      1,
+      0.1,
+      {
+        {
+          0.5,
+          "Snd2D",
+          "Railgun_ultra_reload"
+        },
+        {
+          1.05,
+          "Snd2D",
+          "reload_p1"
+        },
+        {
+          1.1,
+          "DropRailShell"
+        },
+        {
+          1.1,
+          "Snd2D",
+          "Railgun_ready_rail"
+        },
+        {
+          0.85,
+          "Snd2D",
+          "Railgun_reload_railbarrel"
+        },
+        {
+          1.7,
+          "Snd2D",
+          "reload_p2"
+        }
+      }
+    },
+    railshot_5 = {
+      1,
+      0.1,
+      {
+        {
+          0.5,
+          "Snd2D",
+          "Railgun_ultra_reload"
+        },
+        {
+          1.05,
+          "Snd2D",
+          "reload_p1"
+        },
+        {
+          1.1,
+          "DropRailShell"
+        },
+        {
+          1.1,
+          "Snd2D",
+          "Railgun_ready_rail"
+        },
+        {
+          0.85,
+          "Snd2D",
+          "Railgun_reload_railbarrel"
+        },
+        {
+          1.4,
+          "Snd2D",
+          "reload_p2"
+        }
+      }
+    },
+    railshot_6 = {
+      1,
+      0.1,
+      {
+        {
+          0.5,
+          "Snd2D",
+          "Railgun_ultra_reload"
+        },
+        {
+          1.05,
+          "Snd2D",
+          "reload_p1"
+        },
+        {
+          1.1,
+          "DropRailShell"
+        },
+        {
+          1.1,
+          "Snd2D",
+          "Railgun_ready_rail"
+        },
+        {
+          0.85,
+          "Snd2D",
+          "Railgun_reload_railbarrel"
+        },
+        {
+          1.4,
+          "Snd2D",
+          "reload_p2"
+        }
+      }
+    },
+    respect = {
+      1,
+      0.1,
+      {
+        {
+          0.1,
+          "Snd2D",
+          "drg_Stretch02"
+        },
+        {
+          0.9,
+          "Snd2D",
+          "drg_rail_start"
+        },
+        {
+          1.3,
+          "Snd2D",
+          "drg_rail_start_add"
+        },
+        {
+          2.8,
+          "Snd2D",
+          "drg_idle_roll"
+        },
+        {
+          3.5,
+          "Snd2D",
+          "drg_Stretch03"
+        },
+        {
+          3.2,
+          "Snd2D",
+          "reload_p1"
+        },
+        {
+          4.2,
+          "Snd2D",
+          "reload_p2"
+        },
+        {
+          5.5,
+          "Snd2D",
+          "drg_Stretch01"
+        },
+        {
+          7,
+          "Snd2D",
+          "Deploy_3"
+        }
+      }
+    }
+  }
+}

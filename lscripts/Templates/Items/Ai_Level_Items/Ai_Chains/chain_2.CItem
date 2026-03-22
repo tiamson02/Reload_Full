@@ -1,0 +1,10 @@
+o.BaseObj = "CItem"
+o.Model = "chain_2"
+o.Scale = 1
+o.RagdollCreakSound = {
+	checkSpeed = 0.5,		-- sec.
+	joint = "joint3_getmass",
+	minVel = 0.4,
+	minDelayBetweenSounds = 0.6,
+}
+

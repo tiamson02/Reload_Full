@@ -1,0 +1,9 @@
+o.Mesh = "pCubeShape1"
+o.Pack = "BOX_health.dat"
+o.Scale = 1
+o.Pinned = true
+o.OnInitTemplate = CItem.StdOnInitTemplate
+
+function o:OnCreateEntity()
+	self:PO_Create(BodyTypes.FromMeshNonConvex,nil, ECollisionGroups.Fixed)
+end

@@ -1,0 +1,8 @@
+o.Mesh = "polySurfaceShape3" --        "pPlaneShape1"
+o.Pack = "Miecho.dat"
+--o.DestroyPack = "Miecho.dat"
+o.Health = 1 				--WYTRZYMALOSC NA STRZAL
+o.Scale = 0.08 				--WIELKOSC
+o.TestDeathZone = true
+o.Timer = 55
+o.NotCountable = true

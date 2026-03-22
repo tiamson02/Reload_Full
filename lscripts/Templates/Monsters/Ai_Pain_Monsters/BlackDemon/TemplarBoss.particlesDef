@@ -1,0 +1,6 @@
+o.s_SubClass.ParticlesDefinitions = {
+    hands = {
+        pfx = "FX_icebullet",
+        scale = 1.5,
+    }
+}

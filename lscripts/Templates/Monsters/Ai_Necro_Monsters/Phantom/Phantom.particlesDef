@@ -1,0 +1,11 @@
+o.s_SubClass.bindFX = {
+	{"glow_phantom",0.2,'Root',0,0,0},{"glow_phantom",0.1,'Neck',0,0,0},
+}
+
+o.s_SubClass.bindFXkeepScale = 0.5
+
+
+o.s_SubClass.Light = {
+    template = "Phantom.CLight",
+    joint = "Jaw_TIP",
+}

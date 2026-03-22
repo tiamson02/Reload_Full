@@ -1,0 +1,4 @@
+o.StartFalloff = 1.5
+o.Color = Color:New(0,0,0,0)
+o.BaseObj = "PickableObject.CLight"
+o.Pos = Vector:New(42.7458,-8.2373,-14.3133)

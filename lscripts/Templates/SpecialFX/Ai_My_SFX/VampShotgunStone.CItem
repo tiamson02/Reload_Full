@@ -1,0 +1,26 @@
+VampShotgunStone.Mesh = "pSphereShape1"
+VampShotgunStone.Pack = "kamyk.dat"
+VampShotgunStone.Scale = 0.05
+VampShotgunStone.shadow = 0
+VampShotgunStone.Restitution = 0.8 -- sprezystosc
+VampShotgunStone.LinearDamping = 0.8  -- tlumienie liniowe
+VampShotgunStone.trail = "trail_sgkamyk"  -- tlumienie liniowe
+o.TestDeathZone = true
+--=======================================================================
+function VampShotgunStone:OnPrecache()
+    Cache:PrecacheParticleFX("VampShotgunItemFX")
+end
+--=======================================================================
+function VampShotgunStone:OnCreateEntity()
+    
+    	self:PO_Create(BodyTypes.Sphere,nil, ECollisionGroups.RagdollSpecial)
+    ENTITY.RemoveFromIntersectionSolver(self._Entity)
+    ENTITY.PO_SetMovedByExplosions(self._Entity, false)
+
+    local pfx = AddPFX('VampShotgunItemFX',1.1) --,nil,r) -- 
+    ENTITY.RegisterChild(self._Entity,pfx)
+end
+--=======================================================================
+function VampShotgunStone:OnInitTemplate()
+    self:ReplaceFunction("Update", nil)
+end

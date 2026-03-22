@@ -1,0 +1,19 @@
+o.s_SubClass.SoundsDefinitions = 
+{
+    path  = "items",
+    disablePitch = true,
+    pickup = 
+    {
+        samples = {"item-shield-vampire"},
+        dist1 = 15,
+        dist2 = 50,
+    },
+
+    ironflesh = 
+    {
+    path  = "Atmosphere/Magic/alteration/ironflesh",
+        samples = {"mag_alteration_ebonyflesh_fire"},
+        dist1 = 15,
+        dist2 = 50,
+    },
+}

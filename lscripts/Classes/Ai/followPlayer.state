@@ -1,0 +1,106 @@
+AiStates.followPlayer = {
+	name = "followPlayer",
+	lastTimeAmbientSound = 0,
+	lastAmbient = -100,
+}
+
+function AiStates.followPlayer:OnInit(brain)
+	local actor = brain._Objactor
+	local aiParams = actor.AiParams
+    
+    aiParams.guardRange = 6
+    
+	if not actor._isWalking then
+		actor:SetIdle()
+	end
+	self.delay = nil
+	self.OLDonlyWPmove = actor.onlyWPmove
+	self.OLDdoNotUseWP = actor.doNotUseWP
+	self.walked = false
+	self.newDestinationX = nil
+end
+
+function AiStates.followPlayer:OnUpdate(brain)
+	local actor = brain._Objactor
+
+	if self.lastTimeAmbientSound + 5 < brain._currentTime then	
+		if actor.s_SubClass.SoundsDefinitions.ambients and math.random(1000) < 4 then
+			self.lastTimeAmbientSound = brain._currentTime
+			actor:PlaySoundHit("ambients",10,25)
+		end 
+	end
+
+	local aiParams = actor.AiParams
+    
+
+		if not actor._isWalking then	
+					if brain._currentTime < actor._lastCantMoveTime + 2/30  then
+						--Game:Print("obstacle detected by followPlayer goal")
+						local ang = math.random(45,60)
+						brain._walkStepLocal = brain._walkStepLocal * 0.65
+						if brain._walkStepLocal < aiParams.walkStep*0.4 then
+							brain._walkStepLocal = aiParams.walkStep*0.4
+						end
+						if math.random(100) < 50 then
+							ang = -ang
+						end
+						if ENTITY.PO_Exist(actor._Entity) then
+							local b = actor:Trace(actor._SphereSize * FRand(1.0, 1.3), ang)
+							if b then
+								actor:Rotate(-ang)
+							else
+								--if debugMarek then Game:Print("followPlayer.state -> normal rot") end
+								actor:Rotate(ang)
+							end
+						end
+					else
+						if aiParams.guardRange > 0 and not self.newDestinationX then
+							if Dist3D(actor._groundx, actor._groundy, actor._groundz, PX, actor._groundy, PZ) > aiParams.guardRange then
+								--Game:Print("GUARD OVER")
+								local rndx = FRand(-aiParams.guardRange, aiParams.guardRange) * 0.5
+								local rndz = FRand(-aiParams.guardRange, aiParams.guardRange) * 0.5
+								self.newDestinationX = PX + rndx
+								self.newDestinationY = actor._groundy
+								self.newDestinationZ = PZ + rndz
+							end
+						end
+
+							brain._walkStepLocal = brain._walkStepLocal * 1.1
+							if brain._walkStepLocal > aiParams.walkStep then
+								brain._walkStepLocal = aiParams.walkStep
+							end
+
+							if self.newDestinationX then
+								--Game:Print("GUARD -> walk to near")
+								actor:WalkTo(self.newDestinationX, self.newDestinationY, self.newDestinationZ)
+								self.newDestinationX = nil
+							else
+								local maxDist
+								if aiParams.guardRange > 0 then
+									maxDist = aiParams.guardRange * 2.0
+								end
+								Patrol(actor, brain, false, true, maxDist)
+							end
+							self.walked = true
+						
+					end
+						
+	end
+end
+
+function AiStates.followPlayer:OnRelease(brain)
+	local actor = brain._Objactor
+
+	actor.onlyWPmove = self.OLDonlyWPmove
+	actor.doNotUseWP = self.OLDdoNotUseWP
+end
+
+function AiStates.followPlayer:Evaluate(brain)
+    local actor = brain._Objactor
+    
+    if actor._Ressed and not brain.r_closestEnemy then        
+	    return 1
+    else
+        return 0
+    end
+end

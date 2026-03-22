@@ -1,0 +1,56 @@
+o.Mesh = [[sm_HolyGranade_01]]
+o.Pack = [[Ai_HolyGrenade.dat]]
+o.Scale = 0.03
+
+o.SingleModeRespawn = false
+o.RespawnTime = 15
+o.AmmoAdd = 1
+o.s_SubClass ={}
+o.takeDistance = 1.8
+o._DetectAmmo = 1
+o.Mass = 10000
+o.Pinned = false
+o.DisableLights = false
+--============================================================================
+function o:OnInitTemplate()
+    self.CubeMap = nil
+    self.DetailMap = nil
+    self.NormalMap = nil
+    self.Impulse = nil
+end
+--============================================================================
+function o:OnCreateEntity()
+    ENTITY.EnableNetworkSynchronization(self._Entity)
+
+	if self.Pinned then
+	else
+		self:PO_Create(BodyTypes.FromMesh)
+	end
+end
+--============================================================================
+function o:OnTake(player)
+--[[	if Game.Difficulty > 2 then
+    		if player.Ammo.TrapMine >= CPlayer.s_SubClass.TraumaMaxAmmo.TrapMine then return true end
+	else
+    		if player.Ammo.TrapMine >= CPlayer.s_SubClass.MaxAmmo.TrapMine then return true end
+	end]]--
+
+    self.TakeFX(player._Entity, self.AmmoAdd)
+	Game.PlayerAmmoFound =  Game.PlayerAmmoFound + 1
+    GObjects:ToKill(self)
+end
+--============================================================================
+function o:TakeFX(pe,add)
+    local player = EntityToObject[pe]
+
+    if player then
+        player.Ammo.TrapMine  = player.Ammo.TrapMine  + add * Game.AmmoFoundFactor 
+
+        player:CheckMaxAmmo()
+        if player == Player then player:PickupFX() end
+    end
+
+    Templates["Ammo_TrapMine.CItem"]:SndEnt("pickup",pe)
+end
+Network:RegisterMethod("Ammo_TrapMine.TakeFX", NCallOn.ServerAndAllClients, NMode.Reliable, "eu")
+--============================================================================

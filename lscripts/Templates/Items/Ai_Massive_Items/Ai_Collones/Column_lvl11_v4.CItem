@@ -1,0 +1,25 @@
+o.Mesh = "column_lvl11_v4_Shape"
+o.Pack = "Column_lvl11_v4.dat"
+o.DestroyPack = "Column_lvl11_v4_broken.dat"
+o.Health = 133
+o.Scale = 0.3
+o.TestDeathZone = true
+o.Pinned = true
+o.Mass = 450
+--o.CanBeTaken = true
+
+o.Destroy.ExplosionStrength = 1700
+o.Destroy.ExplosionDamage = 1
+o.Destroy.ExplosionRadius = 1
+o.Destroy.AverageDelay = 1
+o.Destroy.AverageVariation = nil
+o.Destroy.Strength = 140
+o.Destroy.MinSpeedOnCollision = 13
+o.Destroy.LifetimeAfterExplosion = 100
+o.Destroy.Effect = "stone_crash_pointlvl11"
+o.Destroy.EffectScale = 2
+
+o.SoundHitByBulletMiniGunOnly = true
+--o.DestroyByTouch = true
+
+o.IfEffect = true

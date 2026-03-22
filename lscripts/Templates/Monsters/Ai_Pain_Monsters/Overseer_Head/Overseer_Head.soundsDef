@@ -1,0 +1,20 @@
+o.s_SubClass.SoundsDefinitions = {
+
+	onAttackOnce = {
+		samples = {'OverseerHead_battlecry_start_voice1','OverseerHead_battlecry_start_voice2'},
+		dist1 = 30,
+		dist2 = 70,
+	},
+
+	hurt = {
+		samples = {"OverseerHead_hit1","OverseerHead_hit2","OverseerHead_hit3","OverseerHead_hit4"},
+		dist1 = 50,
+		dist2 = 200,
+	},
+
+    death = {
+		samples = {"OverseerHead_death1","OverseerHead_death2"},
+		dist1 = 16,
+		dist2 = 60,
+	},
+}

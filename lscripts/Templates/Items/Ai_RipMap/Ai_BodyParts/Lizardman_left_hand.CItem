@@ -1,0 +1,9 @@
+o.Mesh = "hand_leftShape"
+o.Pack = "Lizardman_hand_left.dat"
+o.Scale = 0.12
+o.Immortal  = true
+o.Mass = 20
+o.Restitution = 0.25 -- sprezystosc
+o.Friction = 0.5 -- tarcie
+o.LinearDamping = 2.0  -- tlumienie liniowe
+o.AngularDamping = 1.0

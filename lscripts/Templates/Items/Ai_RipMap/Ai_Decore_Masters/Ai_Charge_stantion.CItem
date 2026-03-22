@@ -1,0 +1,6 @@
+o.Mesh = "Charge_stantion_rotator_2sided"		-- Charge_stantion_main, Charge_stantion_rotator_2sided
+o.Pack = "Ai_Charge_stantion.dat"
+o.Pinned = true
+o.Scale = 0.03
+o.RotateSpeed = 0.5
+o.IsRotate = false

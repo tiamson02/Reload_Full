@@ -1,0 +1,31 @@
+o.Model = "BelialLeftHand"
+o.Scale = 0.09                    -- skala broni
+-----------------------
+o.Pos = Vector:New(0.05,0.5,-0.3)
+o.Ang = Vector:New(0.3,3.2,0)
+-----------------------
+o.Animation = ""
+o._CurAnimLength = 0
+o._CurAnimTime = 0
+o._LastAnimTime = -1
+-----------------------
+o.AnimMaxNumber = 2	--  оличество анимаций дл€ поочередного проигрыша
+-----------------------
+o.s_SubClass = {
+     Animations = 
+     {   
+        idle        	= {1.0, 0.2},
+	fuckyourself_1 	= {1.0, 0.2},
+	fuckyourself_2 	= {1.2, 0.2},
+
+	ShowPups_SnowGiant	= {1.0, 0.2},
+	ShowPups_Preacher	= {1.0, 0.2},
+	ShowPups_Sado		= {1.0, 0.2},
+	ShowPups_HellBiker3	= {1.0, 0.2},
+	ShowPups_Frankenstein	= {1.0, 0.2},
+	ShowPups_DevilMonk	= {1.0, 0.2},
+	ShowPups_Master		= {1.0, 0.2},
+
+	--  kick1        	= {1.2, 0.2,nil,true,"melee1",1.5},
+     }
+}

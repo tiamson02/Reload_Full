@@ -1,0 +1,7 @@
+o.RandMin = 0.5
+o.Intensity = 5
+o.RandMax = 1.5
+o.Range = 5
+o.BaseObj = "BlinkLight.CLight"
+o.StartFalloff = 1
+o.Pos = Vector:New(4.205659866333,-1.57958984375,22.12926864624)

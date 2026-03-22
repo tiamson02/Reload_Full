@@ -1,0 +1,11 @@
+--o.Mesh = "detonator"
+--o.Pack = "detonator.dat"
+o.Model= "detonator_1"
+
+o.Scale = 1
+o.Mass = 10000
+o.Health = 10000
+o.Pinned = true
+o.Immortal = true
+o.UseText = TXT.UseDetonator
+o.UseDistance = 2

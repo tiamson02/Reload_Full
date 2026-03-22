@@ -1,0 +1,4 @@
+o.Mesh = "rod_Shape"
+o.Pack = "rod.dat"
+o.Scale = 0.3
+o.Pinned = true

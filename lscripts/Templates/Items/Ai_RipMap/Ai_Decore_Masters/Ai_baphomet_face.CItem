@@ -1,0 +1,14 @@
+o.Mesh = "baphomet_face_shape"
+o.Pack = "Ai_baphomet_face.dat"
+o.Scale = 0.15
+o.Pinned = true
+o.Create_PO = true
+o.OnInitTemplate = CItem.StdOnInitTemplate
+
+function o:OnCreateEntity()
+	if self.Create_PO then
+		self:PO_Create(BodyTypes.FromMesh)
+			else
+		self:PO_Create(BodyTypes.FromMesh, nil, ECollisionGroups.Noncolliding)
+	end
+end

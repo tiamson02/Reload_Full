@@ -1,0 +1,10 @@
+o.Mesh = "torch_7_with_hook_Shape"
+o.Pack = "torch_7_with_hook.dat"
+o.DestroyPack = "torch_7_with_hook_broken.dat"
+o.Health = 100
+o.Scale = 0.25
+o.Pinned = true
+o.Immortal = true
+
+o.DisableLights = false
+o.NotCountable = true

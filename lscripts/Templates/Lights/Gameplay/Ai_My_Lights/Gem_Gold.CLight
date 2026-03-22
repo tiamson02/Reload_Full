@@ -1,0 +1,6 @@
+o.Range = 1.15
+o.Intensity = 3
+o.StartFalloff = 0.591429
+o.Direction = Vector:New(0,-1,5.96046e-008)
+o.Color = Color:New(248,148,24,0)
+o.BaseObj = "Demon02.CLight"

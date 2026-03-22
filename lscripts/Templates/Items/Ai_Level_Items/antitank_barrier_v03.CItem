@@ -1,0 +1,4 @@
+o.BaseObj = "antitank_barrier.CItem"
+
+o.Pack = "antitank_barrier_v03.dat"
+o.Mesh = "antitank_barrier_v03_Shape"

@@ -1,0 +1,5 @@
+o.Mesh = "CrateSnowCap_01"
+o.Pack = "Ai_Crate_SnowCap.dat"
+o.Scale = 0.22
+o.Pinned = true
+o.OnInitTemplate = CItem.StdOnInitTemplate

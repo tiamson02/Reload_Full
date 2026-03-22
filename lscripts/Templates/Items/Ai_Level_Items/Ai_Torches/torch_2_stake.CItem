@@ -1,0 +1,10 @@
+o.Mesh = "torch_2_Shape"
+o.Pack = "torch_2.dat"
+o.DestroyPack = "torch_2_broken.dat"
+o.Health = 100
+o.Scale = 0.25
+o.Pinned = true
+o.Immortal = true
+
+o.DisableLights = false
+o.NotCountable = true

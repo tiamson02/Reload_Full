@@ -1,0 +1,4 @@
+o.s_SubClass.bindFX = {
+		{"LCelectro_barrier",1.5,nil, {0,0,0}, {0,0,0} },
+		{"connector_lvl7",1,nil, {0,0,0}, {0,0,0} },
+}

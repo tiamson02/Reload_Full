@@ -1,0 +1,5 @@
+o.Mesh = "pletuska_atest_2sided_07"
+o.Pack = "Ai_Pletuska.dat"
+o.Scale = 0.03
+o.Pinned = true
+o.OnInitTemplate = CItem.StdOnInitTemplate

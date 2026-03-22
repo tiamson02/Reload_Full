@@ -1,0 +1,10 @@
+CObject.s_Editor = {
+        ["Actions.OnHit.[new]"]    = { "TextEdit" }, 
+        ["Actions.OnPlay.[new]"]   = { "TextEdit" },
+        ["Actions.OnKill.[new]"]   = { "TextEdit" },
+        ["Actions.OnActivate.[new]"] = { "TextEdit" },
+    }
+--============================================================================
+function CObject:Rescale(factor)
+    if self.Pos then self.Pos:MulByFloat(factor) end
+end

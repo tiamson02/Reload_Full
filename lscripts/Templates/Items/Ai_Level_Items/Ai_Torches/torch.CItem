@@ -1,0 +1,22 @@
+o.Mesh = "torch_2_Shape"
+o.Pack = "torch_2.dat"
+o.Scale = 0.3 --WIELKOSC
+o.TestDeathZone = true
+
+o.Destroy.AverageDelay = 1
+o.Destroy.AverageVariation = nil
+
+o.Destroy.Strength = 140 --ZAKRES WYWALENIA SZCZATEK
+
+
+o.Destroy.MinSpeedOnCollision = 13
+
+
+o.Destroy.LifetimeAfterExplosion = 3  --SZCZATKI PO WYBUCHU
+-- template, fadeIn, stay, fadeOut, {shiftX, shiftY, shiftZ}, r,g,b, range, intens
+o.Destroy.Light =  {"ExplosionMediumLight", 0.1, 0.0, 0.8, {0, 2, 0}, nil, nil, nil, 4, 3 }
+
+o.SoundHitByBulletMiniGunOnly = true
+
+o.DisableLights = false
+o.NotCountable = true

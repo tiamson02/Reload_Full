@@ -1,0 +1,11 @@
+o.Mesh = [[sm_HolyGranade_01]]
+o.Pack = [[Ai_HolyGrenade.dat]]
+o.Scale = 0.025
+
+o.Timeout = 1 * 30
+o.Restitution = 1
+o.Mass = 0.001
+o.TestDeathZone = true
+o.SoundInWater = "impacts/bulletbig-water"
+o.SmallWaterSplash = true
+o.ExplosionBloomColor = Color:New(120,150,220)

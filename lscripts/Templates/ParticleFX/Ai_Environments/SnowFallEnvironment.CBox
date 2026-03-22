@@ -1,0 +1,29 @@
+o.BaseObj = "CBox"
+o.ParticleFX = "camsnowfall"
+o._IsPE = true
+o.SoundLoop = "Atmosphere/Wind/amb_windloop_mountains_c_01_lp" 
+------------
+o.ABoxColor = Color:New(255,230,220,0)
+o.ABoxLineColor = Color:New(128,128,255,0)
+------------
+o.EnablePersonalSound = false
+
+
+--=========================================================================
+function o:Update()
+   if self.EnablePersonalSound then
+	if self:IsInside(PX,PY+1,PZ) then
+		if self._chk then
+			if Lev._rain then
+				SOUND2D.SetLoopCount(Lev._rain, 1)
+				SOUND2D.Forget(Lev._rain, 1)
+				SOUND2D.SetVolume(Lev._rain, 0, 1.0)
+			Lev._rain = nil
+		end
+			self._chk = nil
+		end
+			else
+				self._chk = true
+	end
+    end
+end

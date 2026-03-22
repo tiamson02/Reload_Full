@@ -1,0 +1,25 @@
+o.Mesh = "tnt_Shape"
+o.Pack = "tnt.dat"
+o.DestroyPack = "tnt_broken.dat"
+o.Scale = 0.5
+o.Mass = 1000
+o.Health = 20
+o.Pinned = false
+o.Immortal = false
+
+o.Destroy.ExplosionStrength = 200 	--SILA WYBUCHU GEOMETRII
+o.Destroy.ExplosionDamage = 200		--SILA WYBUCHU NA POSTACIE
+o.Destroy.ExplosionRadius = 7 		--ODLEGLOSC RAZENIA POSTACI
+o.Destroy.AverageDelay = 7
+o.Destroy.AverageVariation = 15
+o.Destroy.Strength = 200 		--ZAKRES WYWALENIA SZCZATEK
+o.Destroy.MinSpeedOnCollision = 13
+o.Destroy.Effect = "explo_beczka"
+o.Destroy.EffectScale = 0.4
+o.Destroy.LifetimeAfterExplosion = 20  	--SZCZATKI PO WYBUCHU
+
+-- template, fadeIn, stay, fadeOut, {shiftX, shiftY, shiftZ}, r,g,b, range, intens
+o.Destroy.Light =  {"ExplosionMediumLight", 0.1, 0.1, 0.8, {0, 4, 0}, nil, nil, nil, 18, 5 }
+
+o.OnCollisionDamage = 50     -- Damage given to enemy after collision with moving item
+o.OnCollisionMinVelToDmg = 3    -- Minimum speed of item that gives a damage to enemy after collision

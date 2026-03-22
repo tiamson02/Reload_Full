@@ -1,0 +1,6 @@
+o.Model = "unionsoldier"
+o.BaseObj="Skeleton_Soldier.CActor"
+o.AiParams.aiGoals = {"idle","attack","hunt"}
+o.Scale = 1.1
+o.Health = 50
+o.enableGibWhenHPBelow = -30

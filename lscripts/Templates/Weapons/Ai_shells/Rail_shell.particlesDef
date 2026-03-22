@@ -1,0 +1,12 @@
+o.s_SubClass.bindFX =	{
+				{"Ai_PlasmaRifle_FX",0.1,nil, {0.0,-0.2,0}, {0,0,0} },
+				{"Ai_PlasmaRifle_FX",0.05,nil, {0.0,-0.15,0}, {0,0,0} },
+				{"Ai_PlasmaRifle_FX",0.1,nil, {0.0,-0.1,0}, {0,0,0} },
+				{"Ai_PlasmaRifle_FX",0.05,nil, {0.0,-0.05,0}, {0,0,0} },
+				{"Ai_PlasmaRifle_FX",0.1,nil, {0.0,0.0,0}, {0,0,0} },
+				{"Ai_PlasmaRifle_FX",0.05,nil, {0.0,0.05,0}, {0,0,0} },
+				{"Ai_PlasmaRifle_FX",0.1,nil, {0.0,0.1,0}, {0,0,0} },
+				{"Ai_PlasmaRifle_FX",0.05,nil, {0.0,0.15,0}, {0,0,0} },
+				{"Ai_PlasmaRifle_FX",0.1,nil, {0.0,0.2,0}, {0,0,0} },
+				{"dymm03",0.04,nil, {0.0,0.1,0}, {0,0,0} },
+			}

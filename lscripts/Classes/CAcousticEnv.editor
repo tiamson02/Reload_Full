@@ -1,0 +1,6 @@
+CAcousticEnv.s_Editor = {
+        ["Room.Type"] = { "ComboBox", Acoustics.RoomTypes},
+        ["Player.Ground"] = { "ComboBox", Acoustics.GroundTypes},
+        ["OrientedAngle"]  = { "SpinEdit", {"%.1f", 0.1, 999, 0.1} },
+    }
+

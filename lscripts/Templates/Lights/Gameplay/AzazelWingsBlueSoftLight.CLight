@@ -1,0 +1,7 @@
+o.Intensity = 13
+o.Range = 15
+o.Direction = Vector:New(0,-0.99999994039536,5.9604644775391e-008)
+o.Color = Color:New(62,65,100,0)
+o.BaseObj = "ExplosionMediumLight.CLight"
+o.StartFalloff = 4
+o.Pos = Vector:New(-10.21728515625,27.91015625,28.760803222656)

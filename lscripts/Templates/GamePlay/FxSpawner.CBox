@@ -1,0 +1,66 @@
+FxSpawner.s_Editor = {
+        ["FxTemplate"] = { "ComboBox", "CParticleFX.FillEffectsCombo" }, 
+	["FxSndTemplate"] = { "BrowseEdit", {"*.wav", "data\\sounds\\",true}}
+    }
+
+FxSpawner.Frozen = false
+FxSpawner.FxTemplate = ""
+FxSpawner.FxSndTemplate = ""
+FxSpawner.FxSndDist = { 20,50 }
+FxSpawner.FxScale = { 0.5, 1 }
+FxSpawner.NextFxTime = { 100,150}
+
+FxSpawner.ActiveWhenPlayerInside = true
+FxSpawner.UseLight = true
+FxSpawner.DestroyLight =  {"ExplosionMediumLight", 0.1, 0.2, 0.1, {0, 4, 0}, 52,72,255, 50, 5 }
+--==================================================================================
+function FxSpawner:OnApply()     	    
+    self._fxDelay =  0
+end
+
+function FxSpawner:Update()    
+
+   if not self.Frozen then
+        if self._fxDelay <= 0 then
+            -- LaunchMeteor
+            local w,h,d = self.Size.Width/2, self.Size.Height/2, self.Size.Depth/2
+            
+            local v = Vector:New( self.Pos.X+FRand(-w,w), self.Pos.Y+FRand(-h,h), self.Pos.Z+FRand(-d,d) )
+            
+			if self.UseLight then
+				local light = self.DestroyLight
+				if light and type( light ) == "table" then
+					local tl = light
+					local name = tl[1]
+					local fIn,fStay,fOut = tl[2],tl[3],tl[4]
+										
+					local r,g,b = tl[6],tl[7],tl[8]
+					local range = tl[9]
+					local intes = tl[10]
+					
+					if name and fIn and fStay and fOut then
+						AddAction( {{"TLight:a[1],a[2],a[3],a[4], a[5], a[6], a[7],  false, a[8], a[9], a[10],a[11], a[12]"}},nil,nil,name, v.X, v.Y, v.Z, fIn,fStay,fOut,r,g,b,range,intes  ) 
+					end					
+				end
+			
+				
+			end
+            AddPFX(self.FxTemplate,FRand( self.FxScale[1], self.FxScale[2] ),v)
+		
+            PlaySound3D(self.FxSndTemplate,v.X, v.Y, v.Z,FRand( self.FxSndDist[1], self.FxSndDist[2] ))
+
+            self._fxDelay = math.random( self.NextFxTime[1], self.NextFxTime[2] )
+        else
+            self._fxDelay = self._fxDelay -1
+        end
+    end
+end
+
+function FxSpawner:FillItems()  
+    tmp_tab = {}  
+    local tab = FS.FindFiles("../Data/LScripts/Templates/Items/*.CItem",1,0)     
+    
+    for i,v in tab do      
+      table.insert( tmp_tab, v )      
+    end  
+end

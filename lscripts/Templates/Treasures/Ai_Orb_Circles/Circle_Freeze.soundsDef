@@ -1,0 +1,10 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "items/jewelry",
+
+	SoundTake = {
+		samples = {"Frozen_Sheild_Take_1", "Frozen_Sheild_Take_2", "Frozen_Sheild_Take_3", "Frozen_Sheild_Take_4", "Frozen_Sheild_Take_5"},
+		dist1 = 5,
+		dist2 = 8,
+		disablePitch = true,
+	},
+}

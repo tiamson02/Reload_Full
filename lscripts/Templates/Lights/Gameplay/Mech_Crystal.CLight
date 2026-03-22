@@ -1,0 +1,5 @@
+o.Range = 3
+o.StartFalloff = 0.5
+o.Direction = Vector:New(0,-1,5.96046e-008)
+o.BaseObj = "IceBall.CLight"
+o.Pos = Vector:New(-929.983,306.787,-411.385)

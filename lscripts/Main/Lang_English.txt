@@ -1,0 +1,1843 @@
+iso-8859-1	# encoding - use cp1250 for Windows Central European
+
+# globals
+1: Yes
+2: No
+3: OK
+4: On
+5: Off
+6: None
+7: Game Over
+
+# menu items
+
+8: Back
+9: Apply
+
+# main menu
+10: Sign the Pact
+11: Load/Save
+12: Multiplayer
+13: Options
+14: Secrets
+15: Return
+16: Quit
+17: Are you sure?
+
+# difficulty level
+18: Select difficulty level
+19: Daydream
+20: Insomnia
+21: Nightmare
+22: Trauma
+
+# options menu
+23: Controls
+24: HUD
+25: Sound
+26: Video
+27: Advanced Video
+
+# controls config
+
+28: Weapons
+29: Action
+30: Primary
+31: Alternative
+
+# keys
+32: Move forward
+33: Move backward
+34: Strafe left
+35: Strafe right
+36: Jump
+37: Fire
+38: Alternative Fire
+39: Next Weapon
+40: Previous Weapon
+41: Weapon 1
+42: Weapon 2
+43: Weapon 3
+44: Weapon 4
+45: Weapon 5
+46: BulletTime
+47: Pause
+48: Screenshot
+49: Menu
+50: Scoreboard
+51: Say to all
+52: Say to team
+53: Rocket Jump
+54: Forward Rocket Jump
+55: Fire Switch
+56: Fire Switch Toggle
+57: Select Best Explosive
+58: Select Best Non-Explosive
+59: Select Best Custom
+60: Fire Best Explosive
+61: Fire Best Non-Explosive
+62: Fire Best Custom
+
+# mouse options
+63: Invert Mouse
+64: Smooth Mouse
+65: Mouse sensitivity
+66: Wheel sensitivity
+
+# weapons config
+67: Secondary
+68: Switch
+69: Pickup
+70: Explosives
+71: Non-Explosives
+72: Auto change weapon
+73: Custom
+74: Up
+75: Down
+
+# HUD config
+76: HUD Opacity
+77: HUD Size
+78: Small
+79: Normal
+80: Large
+81: Crosshair
+82: Opacity
+83: Red
+84: Green
+85: Blue
+
+# sound config
+86: Master volume
+87: Music volume
+88: Sound volume
+89: Reverse stereo
+90: Speakers setup
+91: 3D Sound Provider
+92: Two Speakers
+93: Headphones
+94: Surround
+95: Four Speakers
+96: Five-One
+97: Seven-One
+
+# video config
+98: Resolution
+99: Texture quality
+100: Full Screen
+101: Gamma
+102: Brightness
+103: Contrast
+104: Very Low
+105: Low
+106: Medium
+107: High
+108: Architecture
+109: Characters
+110: Skies
+
+# advanced video config
+111: Character shadows
+112: Weather effects
+113: Sky
+114: View weapon
+115: Weapon specular
+116: Weapon normal map
+117: Texture filtering
+118: Multisampling
+119: Decals stay
+120: Dynamic lights
+121: Projectors
+122: Coronas
+123: Decals
+124: Detail Textures
+125: Bilinear
+126: Trilinear
+127: Anisotropic
+
+# multiplayer menu
+
+128: Password
+129: Join Game
+130: Start Game
+131: Player Settings
+
+# join game menu
+132: Internet
+133: LAN
+134: Favorites
+135: Add To Favorites
+136: Remove From Favorites
+137: Refresh
+138: Stop
+139: Join
+140: Server Name
+141: Servers
+142: Players
+143: Map
+144: Game
+145: Ping
+146: Enter IP
+147: Couldn't find a server
+148: Click to select
+149: Updating server list
+150: Update finished
+151: [NONE]
+152: [NO MAP]
+153: Unknown
+
+# start game menu
+154: Server Password
+155: Server port
+156: Mode
+157: Free For All
+158: Team Deathmatch
+159: Voosh
+160: The Light Bearer
+161: People Can Fly
+162: Max players
+163: Max spectators
+164: Frag limit
+165: Time limit
+166: Public server
+167: Team damage
+168: Weapons stay
+169: Powerups
+170: Powerup Drop
+171: Allow Bunnyhopping
+172: Allow Brightskins
+173: Allow Forward Rocket Jump
+174: Brightskin Team
+175: Brightskin Enemy
+176: General
+177: Advanced
+178: Start
+179: Add
+180: Add all
+181: Remove
+182: Remove all
+
+# player settings menu
+183: Name
+184: Team
+185: Connection speed
+186: CD key
+187: Delete
+188: Enter
+
+# menu items' descriptions
+
+189: Return to the previous screen
+190: Apply settings and return to the previous screen
+
+# main menu
+191: Start new single player game
+192: Load a previously saved game or Save your current game
+193: Multiplayer disabled on this mod version
+194: Configure controls, audio, video and other settings of the game
+195: Check out how many game secrets you have already discovered
+196: Return to the game
+197: Immediately exit the game
+
+# difficulty modes
+198: Extremely easy mode for beginners
+199: Recommended standard difficulty
+200: Hard mode for advanced players
+201: Painkiller's true story
+
+# options menu
+202: Configure game controls
+203: Configure HUD
+204: Configure sound and music
+205: Configure graphic options
+206: Additional settings for advanced users
+
+# controls config
+
+207: Go to weapon configuration screen
+208: Left-click on the key to change, then press the new key/button
+
+# mouse options
+209: Flight simulator style mouse control
+210: Eliminate mouse jerkiness
+211: Set your mouse sensitivity
+212: Set your mouse wheel sensitivity
+
+# HUD config
+213: Set the HUD opacity
+214: Set the HUD size
+215: Choose your crosshair
+216: Choose your crosshair's opacity
+217: Choose your crosshair's color
+
+# weapons config
+218: Automatically change weapon
+
+# sound config
+219: Set the main volume
+220: Set the music volume
+221: Set the sound effects volume
+222: Reverse stereo
+223: Choose your speaker setup
+224: Choose your 3D sound provider
+
+# video config
+225: The higher resolutions, the faster PC and 3D card is required
+226: Set to low if you have performance issues
+227: Uncheck if you want to run the game in window mode
+228: Set gamma
+229: Set brightness
+230: Set contrast
+231: Change weapon texture quality,
+232: Change architectural texture quality,
+233: Change enemy texture quality,
+234: Change sky texture quality,
+
+# advanced video config
+235: Set to off if you have performance issues
+236: Set to anisotropic if you have performance issues
+237: Set the multisampling level
+238: Set the time after which decals disappear
+
+# multiplayer menu
+
+239: Enter server password
+240: Search for multiplayer games on the LAN/Internet and join them
+241: Start your own multiplayer LAN/Internet server
+242: Configure multiplayer settings
+
+# join game menu
+243: Search for multiplayer games on the Internet and join them
+244: Search for multiplayer games on your local network and join them
+245: List of your favorite servers
+246: Add selected server to favorites
+247: Remove selected server from favorites
+248: Refresh the list of servers
+249: Stop refreshing the servers list
+250: Join the server and play
+251: Enter server IP
+
+# start game menu
+252: You can name your server here
+253: You can set the password to limit server access
+254: Change server port
+255: Select game mode
+256: Set maximum number of players
+257: Set maximum number of spectators
+258: Number of frags required to end the map, 0 = disabled
+259: Maximum time between map changes, 0 = disabled
+260: Advertise your server on the Internet
+261: Turn friendly fire on/off
+262: Check if weapons should not disappear after pickup
+263: Enable or disable the powerups on the map
+264: Check if the powerup drops when owner is fragged
+265: Check to allow bunnyhopping
+266: Check to allow bright skins
+267: Check to allow forward rocket jump
+268: Select team brightskin color
+269: Select enemies brightskin color
+270: General settings
+271: Advanced settings
+272: Start the server
+
+# list manipulation
+273: Move up
+274: Move down
+275: Add selected item
+276: Add all items
+277: Remove selected item
+278: Remove all items
+
+# player settings menu
+279: Enter your nickname
+280: Select the team for teamplay based games
+281: Select your connection speed
+282: Enter your CD key
+
+# map
+
+# levels
+283: Cemetery
+284: Atrium Complex
+285: Catacombs
+286: Cathedral
+287: Enclave
+288: Prison
+289: Opera House
+290: Asylum
+291: Snowy Bridge
+292: Town
+293: Swamp
+294: Train Station
+295: Abandoned Factory
+296: Military Base
+297: Ruins
+298: Castle
+299: Oriental Castle
+300: Babel
+301: Forest
+302: Alastor's Tower
+303: City On Water
+304: Docks
+305: Old Monastery
+306: Hell
+
+# stats
+307: Cards found
+308: Gold found
+
+# single-player stats
+
+309: YOUR SCORE
+310: Gameplay Time
+311: Monsters Killed
+312: Souls Collected
+313: Gold Found
+314: Holy Items Found
+315: Ammo Found
+316: Objects Destroyed
+317: Secrets Found
+318: Card unlocking status
+319: Status
+320: LOCKED
+321: UNLOCKED
+
+# multi-player messages
+
+322: $PLAYER has entered the arena.
+323: $PLAYER chickened and left the arena.
+324: $KILLER violated $PLAYER with the shotgun.
+325: $KILLER ended $PLAYER's misery.
+326: $KILLER ventilated $PLAYER.
+327: $PLAYER hugged $KILLER's grenade.
+328: $PLAYER rode $KILLER's rocket.
+329: $PLAYER swallowed $KILLER's rocket.
+330: $KILLER crucified $PLAYER.
+331: $KILLER shredded $PLAYER.
+332: $KILLER skillfully telefragged $PLAYER.
+333: $PLAYER fought gravity and lost.
+334: $PLAYER has left the building.
+335: $PLAYER forgot which way the barrel goes.
+336: $PLAYER has proven that life is short.
+337: $PLAYER exploded.
+
+# cards
+338: Speed
+339: Dexterity
+340: Fury
+341: Rising Rage
+342: Confusion
+343: Endurance
+344: Iron Will
+345: Haste
+346: Double Haste
+347: Triple Haste
+348: Time Bonus
+349: Double Time Bonus
+350: Soul Catcher
+351: Soul Keeper
+352: Soul Redeemer
+353: Dark Soul
+354: Blessing
+355: Vitality
+356: Replenish
+357: Greed
+358: Forgiveness
+359: Mercy
+360: Divine Intervention
+361: Last Breath
+
+# cards descriptions
+362: Move faster
+363: Weapons reload 2x faster
+364: Deliver 2x more damage
+365: Deliver 4x more damage
+366: Confuse enemies
+367: Take only half of the damage
+368: Golden armor equate\nany damage to 1 HP
+369: The world moves 2x slower
+370: The world moves 4x slower
+371: The world moves 8x slower
+372: Golden Cards last\n10 seconds longer
+373: Golden Cards last\n20 seconds longer
+374: Leech souls from a distance
+375: Souls stay longer
+376: Souls provide more health
+377: Morph into demon form\nat every 50 souls
+378: Increase the initial\nhealth to 150
+379: Increase base health\ncapacity to 150
+380: Double ammo in\nammo boxes
+381: Double amount\nof relics
+382: You can use Golden Cards\ntwo times per level
+383: You can use Golden Cards\nthree times per level
+384: All Cards can be placed\nfor free
+385: Health regeneration when\nyou're dying
+
+# multi-player stats
+
+386: Player
+387: Frags
+388: Kills
+389: Deaths
+390: Ping
+391: Time
+392: Packet loss
+393: Time left
+
+# messages
+394: Press 'Enter' to continue
+395: Press 'Fire' to continue
+
+# black tarot card unlocking conditions
+396: Finish the level
+397: Destroy all objects
+398: Kill all monsters
+399: Find at least 600 gold
+400: Kill Necrogiant in less than 05:00
+401: Finish the level using only non-explosive weapons
+402: Collect at least 100 souls
+403: Finish the level using only Painkiller weapon
+404: Find every secret place
+405: Finish the level using stakes
+406: Kill Swamp Thing in less than 04:00
+407: Don't collect a single soul
+408: Kill at least 70 enemies in Demon Morph mode
+409: Kill all monsters
+410: Kill Guardian in less than 01:20
+411: Find every Holy Items
+412: Finish the level without any armor
+413: Find all ammo
+414: Finish the level without using the Black Tarot
+415: Kill Alastor in less than 05:00
+416: Find every secret place
+417: Morph into demon at least 3 times
+418: Keep HP above 50
+419: Kill Lucifer
+
+# main menu
+420: Resume Game
+421: Return to Map
+
+# difficulty level
+422: Mode locked: Finish Nightmare to unlock
+
+# map
+423: Chapter
+424: Level
+425: Black Tarot not available in demo version
+426: Black Tarot inactive
+427: Select level
+428: Select chapter
+429: Go to Black Tarot
+430: Go to Main Menu
+431: Play level
+432: Black Tarot inactive when playing the level
+433: Black Tarot not available in Daydream mode
+
+# black tarot
+434: Cost to place
+435: Withdrawal return
+436: Gold after withdrawal
+437: Click "Use Golden Cards" key during the level\nto unleash the power of your Golden Cards set.\nYou can use this set [x] time(s) per level.
+438: Effects of all Silver Cards placed here\nare immediate and last through the whole level.
+439: Not enough gold to place\nthe card.
+440: Your gold
+441: Gold required
+
+# sound options
+442: EAX Acoustics
+443: Check to enable special EAX effects
+444: Battle Music
+445: Ambient Music
+446: Set the battle music volume
+447: Set the ambient music volume
+
+# video options
+448: Particles detail
+
+# controls
+449: Use Golden Cards
+450: Flashlight
+
+# game over
+451: Press 'Fire' to restart or 'Escape' to exit to menu
+
+# scoreboard
+452: Armors Found
+453: FAILED
+454: N/A
+455: You have
+456: unlocked a new
+457: Black Tarot card!
+
+# weapons
+458: Pain
+459: Killer
+460: Shotgun
+461: Freezer
+462: Stakegun
+463: Grenade Launcher
+464: Rocket Launcher
+465: Minigun
+466: Driver/Electro
+467: Shurikens
+
+# warnings
+468: Daydream mode is an extremely easy mode for beginners. In this mode you don't have the access to Black Tarot and some levels.\nAre you sure you want to select this mode?
+469: Are you sure?
+470: Do not show this warning again
+
+471: TEXTURE QUALITY
+
+472: Exit To The Map
+
+473: Secret Area discovered!
+
+474: Difficulty
+
+# create server
+475: Available maps
+476: Server maps
+
+# keys
+477: Unknown Key
+478: Cursor Up
+479: Cursor Down
+480: Cursor Left
+481: Cursor Right
+482: Space
+483: Tab
+484: Backspace
+485: Enter
+486: Pause
+487: Shift
+488: Control
+489: Escape
+490: Page Up
+491: Page Down
+492: End
+493: Home
+494: Insert
+495: Delete
+496: Numpad 0
+497: Numpad 1
+498: Numpad 2
+499: Numpad 3
+500: Numpad 4
+501: Numpad 5
+502: Numpad 6
+503: Numpad 7
+504: Numpad 8
+505: Numpad 9
+506: Numpad *
+507: Numpad +
+508: Numpad -
+509: Numpad .
+510: Numpad /
+511: NumLock
+512: ScrollLock
+513: Left Shift
+514: Right Shift
+515: Left Alt
+516: Right Alt
+517: Left Menu
+518: Right Menu
+519: Far Right Menu
+520: Printscreen
+521: Caps Lock
+522: Numpad Enter
+523: Left Mouse Button
+524: Right Mouse Button
+525: Middle Mouse Button
+526: Mouse Wheel Forward
+527: Mouse Wheel Back
+528: Left Ctrl
+529: Right Ctrl
+
+# video options
+530: Low
+531: High
+
+# weapons config
+532: Pickup priority
+533: Custom 1
+534: Custom 2
+535: Select Best Custom 1
+536: Select Best Custom 2
+537: Fire Best Custom 1
+538: Fire Best Custom 2
+
+# keys
+539: Quick Load
+540: Quick Save
+
+# messages keys
+541: Messages
+542: Configure multiplayer messages
+543: Key
+544: SA
+545: Message
+
+# messages
+546: Get Quad!
+547: Our Quad!
+548: Our Quad Dead
+549: Enemy Quad!
+550: Enemy Quad Dead
+551: Get Invincibility!
+552: Our Invincibility!
+553: Enemy Invincibility!
+554: [custom message/taunt]
+555: [custom message/taunt]
+556: [custom message/taunt]
+557: [custom message/taunt]
+558: [custom message/taunt]
+559: [custom message/taunt]
+560: [custom message/taunt]
+561: [custom message/taunt]
+562: [custom message/taunt]
+563: [custom message/taunt]
+
+# video options
+564: Graphics Settings
+565: Set overall graphics quality
+566: Custom
+567: Fastest
+568: Fast
+569: Standard
+570: Very High
+571: Insane
+
+572: Check which messages you want to say to all players
+573: All players can see this message
+574: Only your team can see this message
+
+575: Clip plane
+576: Set clip plane
+577: Secret multiplayer model unlocked
+578: You are granted unlimited and free Golden Cards usage
+
+# multiplayer error messages
+579: Disconnected on timeout: %d ms
+580: GameSpy timeout error!!!\nDescription: %s
+581: NAT Negotiation: NN server acknowledged your connection request
+582: NAT Negotiation: direct negotiation with the other client has started
+583: NAT Negotiation: unknown negotiate state returned by GameSpy!! State: %d
+584: NAT Negotiation complete! Connecting to %s
+585: NAT Negotiation error: Partner did not register with the NAT Negotiation Server
+586: NAT Negotiation error: Unable to communicate with NAT Negotiation Server
+587: NAT Negotiation error: NAT Negotiation server indicated an unknown error condition
+588: NAT Negotiation succesfull!: Client connecting from %s
+589: NAT Negotiation: Received client cookie: %d
+590: Net Init Error: WSAStartup() failed!! Returned %d
+591: Net Init Error: Windows Sockets implementation too old!
+592: Net Init Error: tried to resolve given interface and failed!
+593: Net Init Error: gethostname() call failed!! Can't find this computer's name! Returned: %d
+594: Net Init Error: failed to resolve our IP with gethostbyname()!!
+595: Net Init Error: Couldn't open listening socket: %s
+596: Net Init Error: Couldn't make socket non-blocking: %s
+597: Net Init Error: Failed to bind socket on port %d
+598: Net Init Error: getsockname on bound socket failed!! Returned: %d
+599: GameSpy Init Error: a DNS lookup (for the master server) failed\nGameSpy inactive!
+600: GameSpy Init Error: no challenge was received from the master - either the master is down, or a firewall is blocking UDP\nGameSpy inactive!
+601: GameSpy Init Error: unknown error value given by GameSpy: %d\nGameSpy inactive!
+602: Net Error: Connection refused by server (port unreachable)
+603: Net Error: Given address does not reply
+604: Net Error: Connection closed from other side (probably other side is down right now)
+605: Net Info: Rejected connect from '%s': using early development client version!
+606: Net Info: Rejected connect from '%s': different client version: %s
+607: Net Info: Rejected connect from '%s': different client scripts
+608: Net Info: Rejected connect from '%s': it tried to answer a challenge I didn't issue
+609: Net Info: Rejected connect from '%s': too many clients trying to connect
+610: Net Info: Rejected connect from '%s': bad password given
+611: Net Info: Rejected connect from '%s': maximal number of clients achieved
+612: Net Info: Rejected connect from '%s': invalid challenge given
+613: Net Info: Rejected connect from '%s': invalid challenge response given
+614: Net Info: Rejected connect from '%s': GameSpy says it has a bad CD key
+615: Net Info: Rejected net open from '%s': it tried to do it without a prior connect
+616: Net Error: trying to connect to host that is not a Painkiller server!!
+617: Net Error: the server is version '%s', we are '%s'.\nCan't connect!! Please upgrade the game.
+618: Net Error: we have different scripts than the server, but the same game version.\nPlease upgrade or reinstall the game.
+619: Net Error: we gave bad password to passworded server!!
+620: Net Error: failed challenge authentication!! A hack job, perhaps?
+621: Network: server challenge timeout...reconnecting
+622: Net Error: No more players allowed on this server
+623: Net Error: the CD Key you entered is incorrect, or there's another player with the same CD Key presently on the Net!\nServer said: %s
+624: Net Error: the client tried to answer a challenge that the server didn't provide!\nServer said: %s
+625: Net Error: the client tried to issue a Net Open command without connecting first!\nServer said: %s
+626: Net Error: unknown error report received!!
+627: Net Error: Write: error in sendto(): %s
+628: Net Error: Read: error in recvfrom(): %s
+629: Net Error: Couldn't resolve address: %s
+
+# maps stats
+630: BEST SCORES
+
+631: HeadBob
+632: Set HeadBob
+633: Ambient sounds
+634: Enable/disable ambient sounds
+
+635: Level not available\non this difficulty\nmode
+636: Do you want to delete all your Black Tarot cards and scores?
+
+637: Save date & time
+638: [NEW SAVE]
+639: Save
+640: Load
+641: Game saved
+642: Game loaded
+643: [Quick]
+644: [Auto]
+645: Are you sure you want to delete this saved game?
+646: Are you sure you want to overwrite this saved game?
+
+647: CHECKPOINT
+648: Saving progress
+
+# cheats
+649: Cheats are active only in Daydream and Insomnia difficulty modes
+650: Full ammo granted
+651: All weapons granted
+652: Full health granted
+653: Full ammo and health granted
+654: God mode on
+655: God mode off
+656: Excessive gibbage on
+657: Excessive gibbage off
+658: Bodies will never disappear
+659: Bodies will disappear
+660: Decals will never disappear
+661: Decals will disappear
+662: All enemies have 1 HP
+663: All enemies have normal HP
+664: granted a lots of gold
+665: Haste on
+666: Haste off
+667: Demon Morph on
+668: Demon Morph off
+669: Weapon Modifier On
+670: Weapon Modifier Off
+671: Unlimited Golden Cards use granted
+672: Access to all levels granted
+673: All Black Tarot cards granted
+
+# connection speed
+674: Modem
+675: ISDN
+676: Cable/ADSL
+677: LAN/T1
+
+678: Saves
+679: AutoSaves
+680: [Checkpoint]
+
+681: Press Fire to load last checkpoint
+682: Press AltFire to load last quicksave
+683: Press Esc to enter the menu
+684: You can only use checkpoints to save the game in Trauma or Painkiller mode
+685: Your health has been fully regenerated
+
+686: This will start a new game: all levels will be locked again. Are you sure you want to exit your current game and start a new game?
+687: Are you sure you want to exit the current level?
+
+688: Playtime
+
+#last minute crap
+689: Unlock 18 Black Tarot cards to activate this mode
+
+#last minute MP crap
+
+690: Appearance
+691: Choose your appearance
+692: Demon
+693: Fallen Angel
+694: Knight
+695: Beast
+696: Painkiller
+
+697: Double-frag!
+698: Triple-frag!
+699: Pentafrag!
+700: OMFG!
+
+701: Additional hunt time granted
+702: $PLAYER is our new Light Bearer.
+703: $PLAYER has lost the Light.
+704: The light was returned to its original place
+
+705: CREDITS
+706: Show credits
+
+707: White
+708: Red
+
+709: PAUSED
+
+710: Press 'Fire' to start
+711: FINAL RESULTS
+
+# electro
+712: $PLAYER was fried by $KILLER.
+# shuriken
+713: $KILLER decorated $PLAYER with the shurikens.
+
+714: Ready
+715: Break
+
+716: Press 'Fire' to ready/unready
+717: Press 'AltFire' to switch teams
+
+# lava
+718: $PLAYER took a hot bath.
+
+# Patch 1
+719: Spectate
+720: Join the server as spectator
+721: Disconnect
+722: Disconnect from the server
+723: SPECTATOR
+724: 'Fire' - to change player
+725: 'AltFire' - to fly
+726: 'Jump' - to join game
+727: Spectators
+728: Spec
+729: minute(s)
+730: Match begins in %d seconds
+731: Waiting for other players
+732: 'Next/prev. Weapon' - to switch view
+733: Prediction (beta)
+734: Warning: this option enables experimental prediction code
+735: Warning: You need to reconnect for the changes to take effect. This experimental beta code requires much more processing power of your PC, turn it off if you experience serious slowdowns. Please read README file for patch 1.15 for more info about the prediction code.
+
+736: Weapon 6
+737: Weapon 7
+738: Weapon 8
+739: Weapon 9
+740: Weapon 10
+
+741: Weapon respawn time
+742: Set weapon respawn time
+743: Server FPS
+744: Set server FPS
+
+745: Please insert Painkiller CD1
+
+746: Prediction
+747: Reduces Internet lag at some additional CPU cost, not recommended for LAN play
+
+748: You must reconnect to the server for this option to take effect
+
+749: Framerate Lock
+750: Framerate Lock description
+751: Off
+752: Server FPS
+753: 2x Server FPS
+754: 3x Server FPS
+
+755: Physics FPS
+756: Set physics FPS
+
+757: Low Quality Multiplayer FX
+758: Use special low quality effects in Multiplayer
+
+759: Capture The Flag
+
+760: Bloom
+761: Enable/disable bloom effect
+
+762: Select game
+763: Painkiller
+764: Battle out of Hell
+
+765: Warp Effects
+766: Enable/disable Warp effects
+
+767: Zoom
+
+# CTF
+
+768: red
+769: blue
+770: $PLAYER has taken the $COLOR flag
+771: $PLAYER scores for the $COLOR team
+772: $COLOR flag returned
+773: $PLAYER has returned the $COLOR flag
+774: $PLAYER dropped the $COLOR flag
+775: $COLOR team wins
+
+# Lighting
+776: Ultra
+
+777: Score
+778: Duel
+779: Last Man Standing
+780: Capture Limit
+781: Number of flag captures required to end the map, 0 = disabled
+
+782: Boltgun - is a great sniper weapon! Use ZOOM key to kill enemies at a distance and try to aim primarily at the head...
+
+# BOOH cards
+783: Weapon Modifier
+784: Magic Gun
+785: Summon Golem
+786: Summon Fighter
+787: Summon Warrior
+788: Health Stealer
+789: Health Regeneration
+790: Paladin
+791: Fear
+792: Number of Beast
+
+# BOOH cards descriptions
+793: Call Weapon Modifier
+794: Haste doesn’t affect weapons
+795: Slow but strong, all enemies\nfocus on it
+796: Fast but weak, enemies\nignore it
+797: Medium, 50% of the enemies\nignore it
+798: 2.5% of the damage to the\nenemy goes to player’s health
+799: Health starts regeneratating\n10 seconds after the last damage
+800: Returns 300% damage\nto melee attacker
+801: All enemies have 90%\nof initial HP
+802: You get double standard\nammo from start of level
+
+# Last man standing
+803: LMS Lives
+804: Number of lives each player has in LMS mode
+805: Lives
+
+# BOOH black tarot card unlocking conditions
+806: Kill no more than 88 enemies
+807: Kill all enemies
+808: Finish level with over 200 health
+809: Morph into demon exactly 5 times
+810: Find every secret place
+811: Finish the level in maximum 20 minutes
+812: Never get hurt
+813: Find every Holy Items
+814: Kill Panzer Spider in no more than 04:00
+815: Kill King Alastor in no more than 04:00
+
+# BOOH level names
+816: Orphanage
+817: Loony Park
+818: Lab
+819: Dead City
+820: Leningrad
+821: Colloseum
+822: Pentagon
+823: Underworld
+824: Stone Pit
+825: Shadowland
+
+# BOOH weapons
+826: Weapon 11
+827: Weapon 12
+828: Bolt Gun
+829: Heater
+830: Rifle
+831: Flame Thrower
+832: Weapon 13
+833: Weapon 14
+
+# Lab new card unlocking conditions
+834: Finish the level using Bolt Gun only
+
+835: Unlock 6 Black Tarot cards to activate this mode
+
+836: Hi-res Weapon Model
+837: Water FX
+
+# magic gun card description
+838: Never waste any ammo
+
+# booh mp models
+839: HellKing
+840: Commando
+
+# changed booh cards
+841: The Sceptre
+842: Morph into Demon
+843: Rebirth
+844: All enemies are weak
+845: Instant Demon Morph
+846: Fully regenerate health\nand armor
+
+# multi-player messages
+
+847: $KILLER pimp-slapped $PLAYER with a burst from the Rifle.
+848: $KILLER bolt-skewered $PLAYER.
+849: $KILLER spammed $PLAYER with the Heater Bomb.
+
+# black edition
+850: Credits
+851: Videos
+852: Making of
+853: XBox trailer
+854: Mech video
+855: Select video
+856: Client Console Lockdown
+857: View videos
+858: Disable client's console
+
+###############################################################################################################################################
+###############################################################################################################################################
+
+# Reload Add-On Additionals
+
+# Games
+859: Other Mods Levels
+860: Additional levels company from other modifications
+861: ???
+862: ???
+
+
+# Misc
+863: Vampire's Artifact was found
+864: You have to withstand against the monsters
+865: Locate and activate three levers
+866: Timer
+867: Find 3 keys in the Swamp, left on the crosses
+868: Activate six crystals and withstand against waves of monsters
+869: Find the key to the lattice
+870: Continue Game
+871: Continue last saved game for this profile
+872: Load last save
+873: ???
+874: ???
+875: Use action key (default is R) to load additional missiles. Missile damage is reduced, but speed and explosion area are increased.
+876: Use action key (default is R) to install suppressor on Rifle. Tactical block will allow rifle to aim. Double click Action key = change rate of fire.
+877: Use action key (default is R) to change Boltgun fire mode. Weapon in this mode require a long charge before each shot.
+878: Use action key (default is R) to change shotgun shooting mode. Doublet shooting requires additional reload time.
+879: Use action key (default is R) to charge a grenade filled with soul energy. Explosion of such a grenade can catch souls of your enemies.
+880: Use action key (default is R) to change Crossbow fire mode. Saws cut through enemies, but can get stuck in their armor or protected body areas.
+
+# EnableExplosionBloom
+881: Color-Coding Image Screen
+
+# Reload Menu
+882: BulletTimeDeath
+883: Slow motion activates, when you killing someone
+884: Show information about all Ammo on the screen
+885: Enable Blood Splats on screen, when player takes damage
+886: Complete game on Nightmare difficulty or above to unlock this element
+887: Disable Death Animations for monsters
+888: Complete the level to use this menu
+
+# hints
+889: Stronger monsters can be killed faster if you shoot them in head. Your agility and reaction - are keys to survival in this world. Plus it helps you save ammo.
+890: Don't forget, most vulnerable spot for stronger enemies - is Head.
+891: In demon form, you can absorb souls at a distance using a demonic scream (Right mouse button by default). After three screams, you will immediately take on your human form.
+892: In addition to weapons, main character is not devoid of magical abilities. But he uses them in conjunction with weapons at random. Find 7 magic artifacts in purgatory to resist army of demons to maximum!
+893: ???
+894: Green artifact has ability to poison and slow down enemies within activation radius. Use Painkiller head, bolts and stakes to use power of this artifact.
+895: Аrtifact of Blood has healing properties. Each use of it recovers 3 HP and additional 1 HP for each blow to enemies, inflicted by bloody cloud. Tear monsters to pieces to use abilities of this artifact.
+896: Artifact of Darkness summons 3 flying skulls for help, which effectively kill enemies and explode after a while. Kill enemies in Demon morph or use a Devastator weapon to use this artifact.
+897: Blast Аrtifact can attack multiple enemies with a continuous shock chain. Use electricity, plasma and minibombs to use this artifact.
+898: An electric artifact attacks several enemies with an Electro chain. Can be accidentally triggered by any of your attacks. Can also accidentally combine with other artifacts.
+899: A fiery artifact causes an explosion in its activation radius and sets nearby enemies on fire. It can even completely burn enemy. Use fire, grenades and rockets to apply this artifact.
+900: Ice Artifact can randomly freeze most of your enemies during activation. Freeze the enemy and finish them off to try to mass freeze.
+
+
+# Weapon Settings and Skins
+901: Choose fire mode for Freezer
+902: Choose Ball for Ectoplasmer
+903: Choose Fire type for HellGun
+904: Choose slug for Devastator
+905: ???
+906: ???
+907: ???
+908: ???
+909: ???
+910: ???
+911: Choose skin for Painkiller
+912: Choose skin for ShotGun
+913: Choose skin for StakeGun
+914: Choose skin for Minigun
+915: Choose skin for DriverElectro
+916: Choose skin for HellGun
+917: Choose skin for Devastator
+
+# Difficulty Description
+918: A true story with survival elements
+919: Mode for those, who don't have enough pain.\n\n-- Increased damage to You and enemies\n-- Player transfers gold, health and ammo to next level\n-- No Crosshair\n-- Tarot cards, that affect health and ammo, will have no effect\n\nSure you want to start the game?
+920: "DayDream" - very easy mode for beginners.\n\n-- Reduced damage\n-- Tarot cards, bonus levels, vampire artifacts and some weapon upgrades will not be available for this difficulty\n\nSure you want to start the game?
+921: "Insomnia" - Standard difficulty for casual players.\n\n-- Bonus levels and some weapon upgrades will not be available for this difficulty\n\nSure you want to start the game?
+922: "Nightmare" - Difficulty level for more or less experienced players.\n\n-- Stronger and tougher enemies\n-- Alternative spawn points for enemies\n-- Less ammo in boxes\n\nSure you want to start the game?
+923: "Trauma" - Mode for veterans of game. Not recommended for beginners.\n\n-- Significantly enhanced enemies\n-- Very few ammo in boxes\n-- Reduced ammo capacity\n-- Altar system for buying items\n-- No souls\n\nSure you want to start the game?
+
+# Fuckyourself Option
+924: Hand gesture
+925: Last selected Weapon
+926: Transaction on altar
+
+# Console comands
+927: Berserk
+928: Multiplier damage, heal and Defense\nup to x2.5 on critical health
+929: Belial's voice was loaded
+930: Daniel's voice was loaded
+931: Simon's voice was loaded
+932: Grayson's Hunt voice was loaded
+933: Lo Wang voice was loaded
+934: ???
+935: ???
+936: ???
+937: Maximum FPS
+938: Set Maximum FPS to the World
+939: Unlimited
+940: Disable Weapon Recoil
+
+
+# levels (All Aditionals)
+941: Unfortunate Abbey
+942: Highway to Hell
+943: Dead Warehouse
+944: Graveyard
+945: Angkor
+946: labyrinth
+947: Drigva
+948: Innsmouth
+949: Innsmouth II
+950: Hellbound Cemetery
+------------------------------------------
+951: PKHD Minigun Skin
+952: Minigun from PKHD unlocked in profile
+
+953: Black Shotgun Skin
+954: Black Shotgun unlocked in profile
+
+955: Improved IceBullets
+956: Improved IceBullets unlocked in profile
+
+957: Dark StakeGun Skin
+958: Dark StakeGun unlocked in profile
+
+959: Painkiller Skin Pack
+960: Painkiller Skins unlocked in profile
+
+961: Hellgun Skin Pack
+962: Hellgun Skins unlocked in profile
+
+963: Hellgun Electro Bola
+964: Electro Bola for Hellgun unlocked in profile
+
+965: Devastator Skin Pack
+966: Devastator Skins unlocked in profile
+
+967: Devastator Fire Rail
+968: Devastator Fire Rail unlocked in profile
+
+969: Fear Factor ESL
+970: Fear Factor skin for Driver unlocked in profile
+------------------------------------------
+# 970 - 990 Свободные линии
+
+976: CONGRATULATIONS!
+977: You unlocked half of all the achievements in game
+978: You receive a special award
+979: Shotgun skin from the upcoming fan remake "Redux"
+980: Shotgun REDUX
+981: This shotgun's damage is increased by 15%
+982: Set a skin in your profile if you have already opened skin changer for shotgun
+
+983: You unlocked every achievement in the game
+984: Additional menu for the altars
+985: Secret weapons ammo trade
+986: Now you can always buy ammo for secret weapons
+
+987: Completed all campaign levels with 5 stars
+988: UNLIMITED GOLDEN CARDS
+989: You can use gold cards unlimitedly
+
+# Options
+991: FOV
+992: Field of view tuning
+993: Menu's music
+994: Set the menu music volume
+995: Language
+996: Set default game language (You need to restart the game)
+997: Russian
+998: English
+999: Hero Comments
+1000: hero's voice volume
+1001: Click on a title to sort all saves in groups
+1002: Quality of the sky
+1003: Display model of the weapon on the screen
+1004: Turn on light reflections on the weapon models
+1005: Water quality
+1006: Special effects quality
+1007: Enable textures detalization
+1008: Fire Mode
+1009: Size of crosshair
+1010: Set Crosshair scale
+1011: Crosshair motion
+1012: Set volume of Crosshair motion or disable it
+1013: Low Ammo Warning
+1014: Warning signal of low amount of ammo
+1015: Polish
+1016: Enable color-coding the image during explosions
+
+
+# black tarot card unlocking conditions
+1017: Chase Swamp Thing less than 20 minutes
+1018: Find all secrets and holy items
+1019: Complete level without using Painkiller weapon
+1020: Collect all Vampire's Artifacts
+1021: Finish level with 5 stars
+1022: Find 22 Cat Shaped Figurine
+1023: Get out of the dungeon
+1024: Do not take the jewelry and Vampire's Artifacts
+1025: Finish the level without killing all enemies
+1026: Rip 133 or more enemies while holding above 40 health
+1027: Recieve 20 BulletTimeDeath slow motion events
+1028: Do not kill enemies in a demon form
+1029: Complete the level in 30 minutes
+
+# Reload Menu Achievements
+1030: Morph into Demon yet
+1031: to unlock Black Shotgun skin
+1032: Kill more than
+1033: frozen enemies to unlock Advanced Freeze Bullets
+1034: Pin more than
+1035: enemies against the walls to unlock a Rusty Skin
+1036: Find more than
+1037: Secrets to Unlock PK: HD Rocket Launcher
+1038: Rip more than
+1039: Enemies to Unlock Painkiller Skin Pack
+1040: Collect more than
+1041: gold to unlock skin from Fear Factor Mod
+1042: Use Gold Cards more than
+1043: times to unlock skin from alpha game version 
+1044: Relics to unlock Electric Bouncing Bullets
+1045: Spend at least more than
+1046: hours in game to unlock Devastator skin pack
+1047: ammo to unlock Railgun fire beam
+1048: ???
+1049: ???
+1050: ???
+1051: ???
+1052: ???
+
+
+# HUD Info
+1053: Favorite Weapon
+1054: All Weapons were deleted
+
+
+# Other mods
+1055: Do not forget to also evaluate Supernatural 2.0 modification itself, which hides quite a few interesting secrets, and defeat hordes of alien invaders))
+1056: Welcome to Alternative Hell by Gatzby) Look back often while playing)
+1057: You are trapped, mortal!
+1058: A separate boiler is destined for tricks in Hell!
+1059: ???
+1060: Time
+
+
+# changed new cards and tasks	-- Is Deleted
+1061: Assault
+1062: Your weapons ignore\nmonsters shields and armor
+1063: Energy burst
+1064: When dying, monsters explode,\ndestroying everything around them
+1065: Рулетка
+1066: Each hit on enemy increase damage\nby 0.1 to x4 and reset if you wounded
+1067: Helish Armor
+1068: Armor absorbs more damage,\nbut has less durability
+1069: Fireworks
+1070: Reduces damage from explosions\nby 75%, Your explosions are 15% higher
+
+
+# Overdose and new weapons
+1071: Crossbow
+1072: Heads
+1073: Bonegun
+1074: Petrify
+1075: Cannongun
+1076: Cannonrifle
+1077: Explode Skulls
+1078: Dark Energy
+1079: Ectoplasm
+1080: Green Goo
+1081: Egg Trigger
+1082: Egg Throw
+1083: Brain Worms
+1084: Broken Souls
+1085: Razors
+1086: Cube
+1087: PlasmaGun
+1088: HolyGrenade
+1089: Devastator
+1090: Railgun
+1091: Proximity Mine
+1092: DeathBall
+1093: Cogwheels
+1094: Crystal Barrier
+
+
+1095: Изменить ёзык игры можно в настройках HUD / You can change language in HUD settings
+1096: After choosing a language, game will close to apply settings
+1097: После выбора ёзыка игра закроетсё длё применениё настроек
+1098: По умолчанию будет установлен "Русский" / Default will be "Russian"
+1099: Выберите ёзык игры / Choose game language
+1100: Пропустить / Skip
+
+
+# For Checkpoint Dif. Insomania and Nightmare
+1101: Health is partially restored
+
+# USP Point
+1102: USP Points are founded
+
+# Modificator Menu
+1103: Modificators Menu
+1104: Allows Driver to throwing away Charged electro disc
+1105: Adds to Minigun charging additional rockets and mines 
+1106: Allows Ectoplasmer to throwing away energy blobs
+1107: Adds Shotgun reinforced ammo firing mode   
+1108: Allows Crossbow to shot Sharpened Saws    
+1109: Allows Stakegun Grenade Launcher to fire soul-infused grenades  
+1110: Allows Boltgun to shoot Electromagnetic Bolts        
+1111: Adds tactical devices to Rifle/FlameThrower  
+1112: ???
+1113: ???
+1114: ???
+1115: FOUND A NEW UPGRADE 
+1116: Electrize Disc
+1117: Heavy Equipment
+1118: DeathBall Attack
+1119: Reinforced Shotgun
+1120: Crossbow SawGun
+1121: Soul Grenade
+1122: Electromagnetic Shotgun
+1123: Tactical Heavy Rifle
+1124: ???
+
+# Special Effects Video options
+1125: Special Effects
+1126: Disable for better performance. Option reduces number of special effects
+1127: Visit to mod page
+1128: Support, help in passing, new updates, report problems and bugs
+
+# Achievements
+1129: "Funeral Service Bureau"
+1130: Finish the first chapter
+1131: "Face in dirt"
+1132: Finish the second chapter
+1133: "Military structuring"
+1134: Finish the third chapter
+1135: "Afterlife tourist"
+1136: Finish the fourth chapter
+1137: "No time to die"
+1138: Finish the main campaign
+1139: "Beyond Hell"
+1140: Finish the BOOH campaign
+1141: "Quite a different story"
+1142: Unlock third campaign
+1143: "Mobius ring"
+1144: Finish the third campaign
+1145: "Barons of Hell"
+1146: Finish off Black Demon and his brothers
+1147: "Polish dream"
+1148: Finish main campaign on Painkiller difficulty
+1149: "Boundaries of reasonable"
+1150: Complete BOOH campaign on Painkiller difficulty
+1151: "Holiday candles"
+1152: Complete third campaign on Painkiller difficulty
+1153: "Pair work"
+1154: Get a shotgun upgrade
+1155: "Mental shock"
+1156: Get a soul grenade for a StakeGun
+1157: "Get down!"
+1158: Get a heavy equipment for a minigun
+1159: "Ray of happiness"
+1160: Get a ElectroDriver upgrade
+1161: "For all occasions"
+1162: Get a tactical rifle upgrade
+1163: "Deja vu"
+1164: Charge Boltgun by repelling an attack under Power Plant
+1165: "Texas Hold'em"
+1166: Buy a set of five tarot cards
+1167: Mission "Devastation"
+1168: Find Devastator
+1169: "A piece of the past"
+1170: Find Hellgun
+1171: "Wolf hunter"
+1172: Find Crossbow
+1173: "Straight cut"
+1174: Find circular saws for Crossbow
+1175: "Attach plantain"
+1176: Take a golden or mega soul 10 times while having 25 health or less
+1177: "Emergency braking"
+1178: Freeze biker when he goes to overclock
+1179: "So it was possible?"
+1180: Kill a Vampire in catacombs without using light
+1181: "This will explain a lot"
+1182: Find an unusual image on the Freeway
+1183: "Collapse of proletariat"
+1184: Destroy the leader's monument
+1185: "The principle of irritation"
+1186: Blow the Leper Monk head 10 times
+1187: "Tightrope walker"
+1188: Reach observatory without touching the elevator
+1189: "Prisoner"
+1190: Retrieve the golden heart of prisoner of Abbey
+1191: "It's not fair!"
+1192: Shoot whis RailGun at any boss
+1193: "We have already met?"
+1194: Take a walk in LunaPark's Pirate Cove
+1195: "Aviation, retreat!"
+1196: Prevent a Soviet officer from calling in an air attack
+1197: "In name of Emperor"
+1198: Win a gladiator fight at the Colosseum
+1199: "Wuudduu!"
+1200: Kill Voodoo with any of artifact
+1201: "Let's make it faster!"
+1202: Skip one lift in Stone Pit
+1203: "Cardboard Hell"
+1204: Visit Developer Level
+1205: "Freshness for two"
+1206: Freeze two enemies with one freeze shot
+1207: "Ugh, hot!"
+1208: Get out of the trap in catacombs
+1209: "Op, back!"
+1210: Replay any level
+1211: "Typical hobby"
+1212: Collect all artifacts
+1213: "All that glitters"
+1214: Collect all monster figurines in game
+1215: "Above the belt"
+1216: Kill Cyclops with a shot in eye
+1217: "Not a word in Japanese"
+1218: Find a secret location from Overdose
+1219: "Broken clock In Hell"
+1220: Spend 15 hours in the game
+1221: "Hellishly wealthy"
+1222: Spend more than 15000 gold on altars
+1223: "Look, it's a secret!"
+1224: Find 185 secrets
+1225: "That was the deal"
+1226: Kill 7 legions of demons
+1227: "Bad habit"
+1228: Absorb 2500 souls
+1229: "Guns do BAM!"
+1230: Fire 30000 shots
+1231: "Morning exercises"
+1232: Complete 20000 jumps
+1233: "Rush"
+1234: Perform 800 slowdowns
+1235: "Italian deck"
+1236: Unlock 20 tarot cards
+1237: "Your souls are mine!"
+1238: Absorb 333 souls with a demon scream
+1239: "Destroyer"
+1240: Kill 400 enemies with surrounding items
+1241: "Bloody mary"
+1242: Gib 3000 monsters
+1243: "Icon of sin"
+1244: Kill 1000 enemies with the Painkiller
+1245: "World idol"
+1246: Kill 1500 enemies with the Shotgun
+1247: "24 Calibers"
+1248: Kill 500 enemies with the Upgrade Shotgun
+1249: "Below zero"
+1250: Kill 300 frozen enemies
+1251: "Keep your heads down"
+1252: Kill 600 enemies with Stakes
+1253: "To Bullseye!"
+1254: Kill 80 enemies with the StakeGun combo
+1255: "Sparkles International"
+1256: Kill 1000 enemies with rockets or grenades
+1257: "Green suits you"
+1258: Kill 200 enemies with the Soul Grenade
+1259: "Big guns"
+1260: Kill 600 enemies with the Minigun
+1261: "Sticky"
+1262: Kill 200 enemies with Minigun mines
+1263: "Pretending to be a ninja"
+1264: Kill 500 enemies with shurikens
+1265: "Electro babe"
+1266: Electrocute 400 enemies
+1267: "Do not apply to shoulder!"
+1268: Kill 500 enemies with the Rifle
+1269: "B-B-Q"
+1270: Burn 300 enemies
+1271: "Hit, hurt, finish!"
+1272: Kill 400 enemies with Boltgun
+1273: "Say “Death!”"
+1274: Kill 300 enemies with Electromagnetic Gun
+1275: "Juggler"
+1276: Kill 400 enemies with Heater Bombs
+1277: "Fourth state"
+1278: Kill 400 enemies with Hellgun
+1279: "As good as it gets!"
+1280: Kill 400 enemies with with Devastator
+1281: "That's all, guys!"
+1282: Kill 300 enemies with with RailGun
+1283: "Migraine"
+1284: Get 250 headshots
+1285: "Acupuncture"
+1286: Pin 300 enemies
+1287: "Semi-finished"
+1288: Burn 30 frozen enemies
+1289: "Professional"
+1290: Get 150 headshots with Rifle in aiming mode
+1291: "You don't pay bills"
+1292: Destroy 4000 objects
+1293: "On takeoff"
+1294: Kill 5 monsters at once with rocket or grenade 30 times
+1295: "The Cleaner"
+1296: Complete 15 levels with 5 stars
+1297: "Roundhouse kick"
+1298: Kill 2 monsters with one shot from Upgrade Shotgun 30 times
+1299: "Bullet ticket"
+1300: Kill 5 or more enemies with a single Minigun burst 10 times
+1301: "Aliens gift"
+1302: Find demonic module from Supernatural
+1303: "Toys from other worlds"
+1304: Find big tarot card from HellBound
+1305: "Inferno"
+1306: Find the secret room from Fear Factor
+1307: "Hellforge"
+1308: Find the infernal furnace from Rise of Evil
+
+
+1309: "Catch the crazy one!"
+1310: Complete all levels of main campaign with 5 stars
+1311: "Look behind every corner"
+1312: Complete all levels of BOOH add-on with 5 stars
+1313: "Inquisitive and ubiquitous"
+1314: Complete all levels of third campaign with 5 stars
+1315: "Demonic Aerobics"
+1316: Kill 2000 enemies while jumping
+1317: "Overcoming the impossible"
+1318: Increase health to 300 points
+1319: "Passion of Gide"
+1320: Have 10000 or more gold in your account
+1321: "Experienced Butcher"
+1322: Complete 20 levels without dying
+1323: "Shake, but do not mix"
+1324: Kill 250 enemies while under a powerup's
+1325: "Thick-Skinned"
+1326: Take 100 or more damage at a time and survive
+
+
+1327: Silver
+1328: Gold
+1329: Platinum
+
+# Player profile settings
+1330: Completed levels with 5 stars
+1331: Gold spent on altars
+1332: Kill's while jumping
+
+1333: Achievements
+1334: Achievements Completed
+
+# BulletTimeDeath Skills
+# Electro
+1335: FOUND NEW VAMP ARTIFACT
+1336: - ELECTROSHOCK -
+1337: Kill More Monsters to launch an ElectroShock Discharge
+
+# Stake
+1338: - SLOW POISONING -
+1339: Kill Monsters With Stabbing Weapons to poison and slowdown enemies
+
+# Blood
+1340: - BLOODY THIRST - 
+1341: Explode Monsters into parts to create a Bloody Blast     
+
+# Fire
+1342: - BLAZE IGNITION - 
+1343: Use FlameThtower, Grenades and Rockets To Create a Blaze Ignition 
+
+# Dark
+1344: - SPAWN DARK ENERGY -
+1345: Use Demonic Power to Create a Dark Energy Emission      
+
+# Blast
+1346: - PLASMA-CIRCUIT -
+1347: Make a Molecular Explosion using Heater, Plasma and Electro Attacks    
+
+# Ice
+1348: - MASS FREEZING -
+1349: Kill Frozen Monsters to Create an Ice Gamble Emission   
+
+
+# Player profile settings
+1350: Player profile
+1351: Your profile
+1352: Select profile
+1353: Create new profile
+1354: Delete profile
+1355: Do you want to delete this profile? Unlocked content from this profile will become unavailable.
+1356: Highlight a profile in the list above before clicking on this button
+1357: Reset Profile
+1358: Do you want to Reset Current Profile Statistics?
+1359: Statistics
+1360: Profiles
+1361: New profile name
+1362: Enter profile name
+1363: Show My Profile Game Statistic
+
+1364: Total shots fired
+1365: Total BTDeaths performed
+1366: Total gamePlay time
+1367: Total mosters killed
+1368: Total souls collected
+1369: Total gold collected
+1370: Total armor collected
+1371: Total relics collected
+1372: Total ammo collected
+1373: Total destroyed objects
+1374: Total discovered secrets
+1375: Total payer deaths
+1376: Total kills in demon morph mode
+1377: Total demon morphs
+1378: Total jumps performed
+1379: Amount of golden cards used
+1380: Amount of headshots
+1381: Amount of staked-to-wall monsters
+1382: Total damage taken
+1383: Total replayed levels
+1384: Levels completed without being harmed
+1385: Total monsters fractures
+1386: Total frozen monsters kills
+1387: Amount of quick save's used
+1388: Amount of quick load's used
+
+1389: Save changes
+
+# Lucyfer Shop Elements
+1400: You have just activated the Lucifer Demonic Altar!
+1401: Fallen Angel will help you purchase various goods, such as ammunition for weapons, gold souls, repair armor or sell new
+1402: Look for other altars on level to unlock new items for your purchase.
+1403: Navigation on the interface is carried out using arrows on the keyboard, and purchase by the "Enter" key
+1404: You can buy goods for gold, found at level. Spend your gold wisely and don't forget to leave it to buy Tarot Cards!
+1405: Good luck, Mortal!
+1406: Unlocked a new menu item: "Stakes"
+1407: Unlocked a new menu item: "Small Golden Soul"
+1408: New menu items unlocked: "Repair Armor" and "Sell Armor". For a small amount of gold, you can repair part of damaged armor or even sell it.
+1409: Unlocked a new menu item: "Bronze Armor"
+1410: Unlocked a new menu item: "Cartridges for Freezer"
+1411: Unlocked a new menu item: "Bolts"
+1412: Unlocked a new menu item: "Silver Armor". Strengthen your armor even further with a small donation to altar.
+1413: Unlocked a new menu item: "Shurikens"
+1414: Unlocked a new menu item: "Ammo for minigun"
+1415: Unlocked a new menu item: "Grenades"
+1416: Unlocked a new menu item: "Gold Armor". Now you can maximize your protection by breaking up with most of your gold.
+1417: Unlocked a new menu item: "Ammo for Rifle"
+1418: Unlocked a new menu item: "Large Golden Soul"
+1419: Unlocked a new menu item: "Battery for ElectroDriver"
+1420: Unlocked a new menu item: "Fuel Ballon"
+1421: Unlocked a new menu item: "Heater Bombs"
+1422: Unlocked following items:
+1423: "Stakes"
+1424: "Small Golden Soul"
+1425: "Repair Armor" and "Sell Armor"
+1426: "Bronze Armor"
+1427: "Cartridges for Freezer"
+1428: "Bolts"
+1429: "Silver Armor"
+1430: "Shurikens"
+1431: "Ammo for minigun"
+1432: "Grenades"
+1433: "Gold Armor"
+1434: "Ammo for Rifle"
+1435: "Large Golden Soul"
+1436: "Battery for ElectroDriver"
+1437: "Fuel Ballon"
+1438: "Heater Bombs"
+1439: You have 
+1440: gold left
+1441: No need to buy
+1442: Insufficient funds to complete purchase
+1443: You bought
+1444: Ammo
+1445: Your Armor Doesn't Need Repair
+1446: Armor Restored to
+1447: Points
+1448: Altar System Deactivated! Return to the Cemetery, find and activate the main altar to use exchange services between altars in this world!
+1449: You cannot buy items on this Altar
+
+# Lucyfer Shop Overdose ammo
+1450: Unlocked a new menu item: "Sack of Bone Bullets"
+1451: Unlocked a new menu item: "Petrify Casket"
+1452: Unlocked a new menu item: "Cannonballs"
+1453: Unlocked a new menu item: "Machinegun belt"
+1454: Unlocked a new menu item: "Arrows for Crossbow"
+1455: Unlocked a new menu item: "Crossbow Heads"
+1456: Unlocked a new menu item: "Skulls for Shiva Sword"
+1457: Unlocked a new menu item: "Dark Energy Crystal"
+1458: Unlocked a new menu item: "Ectoplasm"
+1459: Unlocked a new menu item: "Sprayer Charge"
+1460: Unlocked a new menu item: "Sticky bombs"
+1461: "Bone Bullets"
+1462: "Petrify"
+1463: "Cannonballs"
+1464: "Machinegun belt"
+1465: "Arrows for Crossbow"
+1466: "Crossbow Heads"
+1467: "Skulls for Shiva Sword"
+1468: "Dark Energy Crystal"
+1469: "Ectoplasm"
+1470: "Sprayer Charge"
+1471: "Sticky bombs"
+
+# Lucyfer Shop interface
+1480: Buy Ammo
+1481: Buy ammo for weapons
+1482: Buy Health
+1483: Buy a healing items
+1484: Buy Armor
+1485: Buy or repair your armor
+1486: Buy Items
+1487: Sell Armor
+1488: Exchange your armor points for extra gold
+1489: To sell armor, first find it
+1490: Special Section
+1491: Buy Ammo
+1492: Buy Weapon Ammo from Overdose
+1493: Buy Secret Ammo
+1494: Buy Plasma Ammo
+1495: Buy Plasma grenades
+1496: Buy explosive shells
+1497: Buy rail slugs
+
+
+# Lucyfer Shop Items
+1500: Shotgun Ammo
+1501: Stakes
+1502: Freezer Ammo
+1503: Bolts
+1504: Shurikens
+1505: Minigun Bullets
+1506: Grenades
+1507: Rifle Ammo Box
+1508: Electro
+1509: Flamethhrower Ballon
+1510: Heater Bombs
+1511: Medkit Small
+1512: Medkit Large
+1513: Repair Armor
+1514: Buy Armor Bronze
+1515: Buy Armor Silver
+1516: Buy Armor Gold
+1517: Cost: 
+1518: Purchase: "Enter", Navigation: "Arrows on keyboard"
+1519: ???
+1520: Bone Bullets
+1521: Petrify
+1522: Cannonballs
+1523: Machinegun belt
+1524: Arrows for Crossbow
+1525: Crossbow Heads
+1526: Skulls for Shiva Sword
+1527: Dark Energy Crystal
+1528: Ectoplasm
+1529: Sprayer Charge
+1530: Sticky bombs
+
+1550: Altar System Deactivated! Return to the Orphanage, find and activate the first altar to use the exchange services between the altar in this world!
+1551: Attention! All cards that affect health and ammo have no effect on difficulty - Painkiller! You bought one of these cards.
+1552: Old profile type detected. Profile has been deleted for more stable game performance.
+1553: Old save game type detected. Saves has been deleted for more stable game performance.

@@ -1,0 +1,5 @@
+o.Mesh = "notrace_invisible_Shape"
+o.Pack = "barrier_invisible.dat"
+o.Scale = 0.7
+o.Pinned = true
+o.active = true

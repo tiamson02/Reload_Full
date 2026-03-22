@@ -1,0 +1,4 @@
+
+o.s_SubClass.bindFX = {
+	{"Fireplace_full_largeDark",0.7,nil,{0,4.1,0}},
+}

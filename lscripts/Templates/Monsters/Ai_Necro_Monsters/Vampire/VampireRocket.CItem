@@ -1,0 +1,90 @@
+o.Mesh = "BlazeBall_trans"
+o.Pack = "Ai_BlazeBall.dat"
+o.Scale = 0.6
+o.Restitution = 0.8 	-- sprezystosc
+o.LinearDamping = 0.0  -- tlumienie liniowe
+o.TimeToLive = 30 * 12
+o.fx = 'orskul_spell'
+o.damage = 40
+o.ExploRange = 6
+--=====================================================================================
+-------------------------------
+--=====================================================================================
+function o:OnPrecache()
+    Cache:PrecacheParticleFX(self.fx)
+end
+--=====================================================================================
+function o:OnCreateEntity()
+    local pfx = AddPFX(self.fx,0.4)
+    ENTITY.RegisterChild(self._Entity,pfx)
+    ENTITY.EnableDraw(self._Entity,false)
+	self:PO_Create(BodyTypes.Simple,0.2,ECollisionGroups.Noncolliding)
+	ENTITY.PO_EnableGravity(self._Entity,false)
+	self.timer = 3
+	self:BindSound("actor/samurai/samurai-fireball",8,40,false)
+
+    self:Client_OnCreateEntity(self._Entity)
+end
+--============================================================================
+function o:Client_OnCreateEntity(entity)  
+    	BindSoundToEntity(entity,"actor/giant/meteor-fall"..math.random(1,3),3,18,true,nil,nil,nil,nil,0.3,0.4)
+	PlaySound2D("weapons/Nailgun/grim_shot",nil,nil,true)
+end
+--=====================================================================================
+function o:OnUpdate()
+	if self.timer then
+		self.timer = self.timer - 1
+		if self.timer < 0 then
+			self.timer = nil
+			ENTITY.PO_SetCollisionGroup(self._Entity, ECollisionGroups.HCGNormalNCWithSelf)
+			ENTITY.EnableCollisions(self._Entity, true)
+		end 
+	end
+end
+--=====================================================================================
+function o:OnCollision(x,y,z,nx,ny,nz,e)
+	if e then
+		local obj = EntityToObject[e]
+		if obj then
+			if obj.OnDamage then
+				obj:OnDamage(self.damage, self.ObjOwner)
+		        PlaySound3D("actor/samurai/samurai-fireball-hit",x,y,z)
+			end
+		else
+            ENTITY.PO_Enable(self._Entity, false)
+			WORLD.Explosion2(x,y,z, 12, self.ExploRange, 12, AttackTypes.Grenade, self.damage/2)
+		end
+--------------------------------------------------------------------------
+    -- special FX
+    SOUND.Play3D("actor/maso/maso_grenade-explosion",x,y,z,12)
+
+    AddPFX( "Ai_Vamp_rocket_EX",1, Vector:New(x,y,z) )   
+    AddPFX( "Ai_Vamp_rocket_EX_Warp",1, Vector:New(x,y,z) )
+    
+    -- physical parts
+    local n = math.random(4,6) -- how many (min,max)
+    local scales = {0.6, 0.8}
+    for i = 1, n do
+        local scale = scales[math.random(1,2)]
+        local ke = AddItem("Trail_cannonball.CItem",scale,Vector:New(x,y+0.5+i/10,z))
+        local vx = FRand(-27,37) -- velocity x
+        local vy = FRand(22,34)  -- velocity y
+        local vz = FRand(-27,37) -- velocity z
+        ENTITY.SetVelocity(ke,vx,vy,vz)
+        ENTITY.SetTimeToDie(ke,FRand(1,2)) -- lifetime (min,max)
+    end
+--------------------------------------------------------------------------------------
+    				-- light
+				   -- RGB, startoff, range, intensivity, fadein, fadestay, fadeout
+    AddAction({{"Light:a[1],a[2],a[3],140,172,255, 3, 12, 5, 0.05,0.3,0.2"}},nil,nil,x,y+1.5,z)
+--------------------------------------------------------------------------------------
+---------------------------------------------------------------------------
+    if Game._EarthQuakeProc then
+        local g = Templates["Grenade.CItem"]
+        Game._EarthQuakeProc:Add(x,y,z, 8, g.ExplosionCamDistance, 1.5, 1.5, false)
+    end        
+---------------------------------------------------------------------------
+	end
+	GObjects:ToKill(self)
+end
+--=====================================================================================

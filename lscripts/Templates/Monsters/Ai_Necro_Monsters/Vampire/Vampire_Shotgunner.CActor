@@ -1,0 +1,42 @@
+o.BaseObj = "VampireGunner.CActor"
+o.Health = 260
+o.OtherMeshes.ladownica1Shape = true
+o.OtherMeshes.granatnikShape = true
+o.OtherMeshes.szableShape = false	-- Клинок на правой руке
+
+o.AiParams.aiGoals = {"idle","attack", "FarAttack", "hunt", "hear" }
+o.AiParams.continousAttack = false
+o.AiParams.delayBetweenAttacks = 0 -- ataki close
+o.AiParams.delayBetweenFarAttacks = 20 -- ataki far podczas dobiegania
+
+o.AiParams.weapon = {
+		bulletsPerShot = 5,
+		maxDist = 50,
+		minDist = 1,
+		spreadAngle = 3.5,
+		damagePerBullet = 1.5,
+		PO_HitForce = 100,
+		maxYaw = 20,				-- maksymalna odchylka broni lewo/prawo w stos. do kata patrzenia
+		maxPitch = 45,				-- maksymalna odchylka broni gora/dol
+		fireParticle = "M1911_shot", --"shot"	
+		fireParticleSize = 0.2,
+	}
+
+o.AiParams.FarAttacks = {"shotgun_shot",}
+
+o.s_SubClass.Drops =
+{
+     --[[   {
+            item                = "ILC_VampShotGun",
+            fromJoint        =  "P_ramie",
+            meshToHide   = {"granatnikShape"},
+            chanse            = 90,
+        },]]--
+
+        {
+            item             = "Orb_Health",
+            fromJoint        =  "ROOT",
+            chanse           = 60,
+			number = {1, 2},
+        }
+}

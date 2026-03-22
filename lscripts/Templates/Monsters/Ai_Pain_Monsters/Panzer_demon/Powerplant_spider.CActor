@@ -1,0 +1,19 @@
+o.BaseObj = "Panzer_Demon.CActor"
+o.throwHeart = false
+o.Scale = 3.1
+o.IsBoss = true
+o.NoSlowed = true
+o.NoReincarnation = true
+o.ToughOne = true
+o.ScreamDamage = 60
+o.ShockWave.damage = 80
+o.Poison.TimeOut = 150
+o.AiParams.freezeDamage = 20
+
+o.AiParams.minTimeBetweenAttacksWhenClose = 2.0
+o.AiParams.minTimeBetweenAttacksWhenFar = 1.0		-- wtedy glownie rakiety
+o.AiParams.farAttackRange = 35.0					-- > 30
+o.Health = 23000
+o.AiParams.useAttacks = {true,true,true}
+
+

@@ -1,0 +1,5 @@
+o.Mesh = "kamosh_atest_noclip_2sided_small2"
+o.Pack = "Ai_Kamishsmall.dat"
+o.Scale = 0.03
+o.Pinned = true
+o.OnInitTemplate = CItem.StdOnInitTemplate

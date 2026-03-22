@@ -1,0 +1,8 @@
+o.Volume = 200
+o.Falloff.End = 25
+o.Interval = 8
+o.EnvironmentIntensity = 6
+o.RandomShift = 7
+o.BaseObj = "CSound"
+o.Sound = "atmosphere/wood/creak/cr_wood_creack_1;atmosphere/wood/creak/cr_wood_creack_2;atmosphere/wood/creak/cr_wood_creack_3;atmosphere/wood/creak/cr_wood_creack_4;atmosphere/wood/creak/cr_wood_creack_5;atmosphere/wood/creak/cr_wood_creack_6;atmosphere/wood/creak/cr_wood_creack_7;atmosphere/wood/creak/cr_wood_creack_8;atmosphere/wood/creak/cr_wood_creack_9;atmosphere/wood/creak/cr_wood_creack_10;atmosphere/wood/creak/cr_wood_creack_11;atmosphere/wood/creak/cr_wood_creack_12;atmosphere/wood/creak/cr_wood_creack_13"
+o.Pos = Vector:New(355.119140625,21.3369140625,317.52709960938)

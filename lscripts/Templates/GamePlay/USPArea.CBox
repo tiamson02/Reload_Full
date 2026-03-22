@@ -1,0 +1,21 @@
+-------------------- Unique Special Point Box (USP)	-- специальный бокс для создания уникальных заданий
+o.Frozen = false
+------------
+o.ABoxColor = Color:New(166,202,217,0)
+o.ABoxLineColor = Color:New(255,128,0,0)
+------------
+--===========================================================
+function USPArea:OnLaunch()
+    if not self.Frozen then return end    
+    self.Frozen = false
+end
+--===========================================================
+function USPArea:Tick()
+    if not self.Frozen then 
+        if self:IsInside(PX,PY+1,PZ) then 
+	--	PlaySound2D("misc/LC_Objective_2")
+            Player.USPFound = Player.USPFound + 1
+            GObjects:ToKill(self)
+        end
+    end
+end

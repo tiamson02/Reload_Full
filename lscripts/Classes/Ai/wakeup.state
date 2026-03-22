@@ -1,0 +1,91 @@
+AiStates.wakeup = {
+	name = "wakeup",
+}
+
+function AiStates.wakeup:OnInit(brain)
+	local actor = brain._Objactor
+	local aiParams = actor.AiParams
+end
+
+function AiStates.wakeup:OnUpdate(brain)
+	local actor = brain._Objactor
+	if actor._ABdo then
+		if actor._ABdo < 2 then
+			Game:Print("actor._ABdo "..actor._ABdo)
+			actor._ABdo = 2
+			actor._up = MDL.GetJointIndex(actor._Entity,"k_szyja")
+			actor._upPos = Vector:New(MDL.GetJointPos(actor._Entity, actor._up))
+			actor._upQ = Quaternion:New(MDL.GetRagdollJointRotation(actor._Entity, actor._up))
+			local x,y,z = actor._upQ:ToEuler()
+			--Game:Print(x.." "..y.." "..z)
+			--actor:PlaySound("wakeup")
+			x = 0
+			z = 0
+			actor.angle = y
+			actor._upQ = Quaternion:New_FromEuler(x,y,z)
+			MDL.SetPinnedJoint(actor._Entity, actor._up, true)
+			actor._upPosStart = actor._upPos.Y
+			actor:BindFX("eye1")
+			actor:BindFX("eye2")
+		else
+			if actor._ABdo == 2 then
+				
+			end
+			if actor._ABdo == 3 then
+				actor._booting = true
+				actor._enabledRD = false
+
+				local q = Quaternion:New(MDL.GetRagdollJointRotation(actor._Entity, MDL.GetJointIndex(actor._Entity,"root")))
+				local x,y,z = q:ToEuler()
+				local a = ENTITY.GetOrientation(actor._Entity)
+				Game:Print("actor.angle = "..actor.angle.." "..y)
+
+				actor._upQ = Quaternion:New(MDL.GetRagdollJointRotation(actor._Entity, actor._up))
+				
+				actor.angle = y
+				--actor.Pos = Vector:New(actor:GetJointPos("ROOOT"))	
+
+				actor.Pos = Vector:New(actor:GetJointPos("root"))		-- czy rooot?
+				actor.Pos:Sub(actor._vv2.X,actor._vv2.Y,actor._vv2.Z)
+
+				MDL.SetRagdollCollisionGroup(actor._Entity, ECollisionGroups.Ragdoll)
+				MDL.EnableRagdoll(actor._Entity,false)
+				ENTITY.PO_Enable(actor._Entity,true)
+				ENTITY.SetPosition(actor._Entity,actor.Pos.X,actor.Pos.Y,actor.Pos.Z)
+				ENTITY.SetOrientation(actor._Entity,actor.angle)
+
+				actor:ForceAnim("idle",true,nil,0.5)
+				actor._enabledRD = false
+				actor.disableNoAnimDetection = false
+				actor._DontCheckFloors = false
+
+				--Game:Print("WAKEUP "..actor.Animation)
+				--Game.freezeUpdate = true
+				actor._ABdo = 4
+				self._delay = 20
+			end
+			if actor._ABdo == 4 then
+				self._delay = self._delay - 1
+				if self._delay < 0 then
+					brain._ready = true
+				end
+			end
+		end
+	end
+end
+
+function AiStates.wakeup:OnRelease(brain)
+    local actor = brain._Objactor
+    actor._DontCheckFloors = false
+    actor.disableFreeze = false
+	ENTITY.PO_SetPinned(actor._Entity, false)
+    actor._disableHits = false
+end
+
+function AiStates.wakeup:Evaluate(brain)
+	if not brain._ready then
+		return 0.9
+	end
+	return 0.0
+end
+

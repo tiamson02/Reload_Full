@@ -1,0 +1,21 @@
+o.Mesh = "5mm_Low"
+o.Pack = "Ai_5mm_10mm_shell.dat"
+o.Scale = 0.05
+
+o.TimeToLive = 8 * 30
+
+o.Value = 2
+o.takeDistance = 1.6
+o.force = {15,160,15}
+o.rotate = {5,10,5}
+
+o.angularDamping = 0.1	-- траэктория падения
+o.LinearDamping = 0.1	-- траэктория падения
+o.Friction = 0.1	-- ???
+o.Restitution = 1.5	-- прыгучесть пули на земле
+
+o.CollisionDetect = 
+ { 
+  MinTime = 0.3, 
+  MinStren = 5.0,
+ } 

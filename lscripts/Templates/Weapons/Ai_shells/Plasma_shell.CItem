@@ -1,0 +1,15 @@
+o.Mesh = [[granat]]
+o.Pack = [[LC_GrenadeGas.dat]]
+o.Scale = 0.0001
+
+o.TimeToLive = 1 * 30
+
+o.Value = 2
+o.takeDistance = 1.6
+o.force = {15,160,15}
+o.rotate = {5,10,5}
+
+o.angularDamping = 0.1	-- траэктория падения
+o.LinearDamping = 0.1	-- траэктория падения
+o.Friction = 0.1	-- ???
+o.Restitution = 5	-- прыгучесть пули на земле

@@ -1,0 +1,80 @@
+o.BaseObj = "Vamp_Big.CActor"
+o.Health = 600
+o.Model = "vamp"
+o.WalkSpeed = 1.3
+
+o.s_SubClass.Animations.attack_ground = {1.3,false, {
+                    {0.05,'PlaySound',"vamp_laught"},
+		    {0.95,'ShockAttack',},
+                    {0.95,'PlaySound',"shockAttack"},
+                    {0.95,'PlaySound',"crash"},
+                }}
+
+o.s_SubClass.SoundDir = "vamp_small"
+
+o.AiParams.aiGoals = {"idle","attack", "hunt", "flee", "hear","throw"} --, "FarAttack"
+o.AiParams.animPrepareAttack = nil
+
+o.s_SubClass.NearAttacks = {"uppercut"} --,"attack_ground"
+
+o.AiParams.attackRange = 3.5
+
+o.AiParams.huntPlayer = true
+
+o.AiParams.ThrowableItem = nil
+o.AiParams.throwItemBindTo = "k_glowa"
+o.AiParams.throwItemBindToOffset = Vector:New(0, 0, 0)
+o.AiParams.throwDistMinus = 0.0
+o.AiParams.throwAnim = "attack_ground"
+o.AiParams.throwAmmo = 100
+o.AiParams.throwRangeMin = 8
+o.AiParams.throwRangeMax = 120
+o.AiParams.minDelayBetweenThrow = 4.0
+o.AiParams.escapeAfterThrowTime = 0		-- 0 - no escape
+o.AiParams.throwVelocity = 80			
+o.AiParams.throwDeltaY = 1.4
+
+o.AiParams.ShockWaweRange = 30
+--===========================================================================================
+function o:OnInitTemplate()
+    self:SetAIBrain()
+    self._AIBrain._lastThrowTime = FRand(-3, 3)
+end
+--==================================================================================
+function o:ShockAttack()
+	local v = Vector:New(self:GetJointPos("ROOOT"))
+	v.Y = v.Y - 1
+
+    AddPFX("bublebloto",0.2,Vector:New(v.X, v.Y+1, v.Z))
+    AddPFX("Ai_stone_dust_item_FX",1.5,Vector:New(v.X, v.Y+1, v.Z))
+
+    AddPFX("Ai_stone_dust_Babel",1.3,Vector:New(v.X, v.Y-1, v.Z))
+
+	Game._EarthQuakeProc:Add(self._groundx, self._groundy, self._groundz, 50, 60, 0.2, 0.2, 1.7, 27)
+
+	local dist = Dist3D(v.X,v.Y,v.Z,Player._groundx, Player._groundy, Player._groundz) 
+	
+    local b,d,x,y,z,nx,ny,nz,he,e
+	if "decal_Mlot" then
+		b,d,x,y,z,nx,ny,nz,he,e = WORLD.LineTraceFixedGeom(v.X,v.Y + 2.0,v.Z,v.X,v.Y - 6.0,v.Z)
+		if debugMarek then
+		 self.DEBUG_P1 = v.X
+		 self.DEBUG_P2 = v.Y + 2.0
+		 self.DEBUG_P3 = v.Z
+		end
+		ENTITY.SpawnDecal(e,"decal_Mlot",v.X,v.Y,v.Z,0,1,0, 10)
+	end
+
+	--Game:Print("SHOCK "..dist)
+	if dist < self.AiParams.ShockWaweRange then
+		if not ENTITY.PO_IsFlying(Player._Entity) then
+			ENTITY.PO_SetPlayerFlying(Player._Entity, 0.2)
+			Player:OnDamage(2 * dist, self)
+			local v2 = Vector:New(Player._groundx - v.X,0,Player._groundz - v.Z)
+			v2:Normalize()
+			v2.Y = 0.7
+			v2:MulByFloat(16 * FRand(0.9,1.1))
+			ENTITY.SetVelocity(Player._Entity, v2.X, v2.Y, v2.Z)
+		end
+	end
+end

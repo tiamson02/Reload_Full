@@ -1,0 +1,223 @@
+--[[
+------------------------------------------------------------------------------------------
+Templates["PFloatingImage.CProcess"]:New(imageName, Scale, Position, Timeout, Type, Offset)
+
+:: imageName - Путь к текстуре
+:: Scale - Размер изображения
+:: Position - Окончательная позиция картинки на экране. Это таблица из двух значений {a, b},где a - ставится либо 0, либо 1, где 1 справа экрана, 0 слева.
+	b - это процентное значение высоты, где 0 это самый вверх, 100 - это самый низ.
+
+:: Timeout - Время для анимации, таблица из трёх значений {a, b, c}, где a - это время появления, b - время ожидания, c - время исчезновения.
+:: Type - Тип анимации, таблица из двух значений {a, b}, где a - это тип анимации появления картинки, b - тип анимации исчезновения картинки.
+	Значения могут быть от 0 до 2, где 0 - анимация смещения, 1 - анимация прозрачности, 2 - смешанная анимация из смещения и прозрачности.
+
+:: Offset[Необязательный параметр] - Смещение картинки относительно конечной позиции. Таблица из двух значений {a, b}, где a - это смещение по горизонтали в пикселях.
+	b - это смещение по вертикали в процентах. Пример: {50, 20} на 50 пикселей смещение к центру и на 20 процентов ниже.
+------------------------------------------------------------------------------------------
+// imagePath, scale, pos{x,y}, timeout{in, stay, out}, type{in, out}, offset{x,y} 
+Use: GObjects:Add("FloatImage"..TempObjName(),Templates["PFloatingImage.CProcess"]:New("HUD/top-middle", 1, {0, 75}, {1,4,0.5}, {0,0}, {50, 0}))
+
+
+Templates["PFloatingImage.CProcess"]:NewText(text, size, posY, timeout, offset, font, color)
+
+:: text - Отображаемый текст
+:: size - размер шрифта
+:: posY - процентное значение высоты, где 0 это самый вверх, 100 - это самый низ.
+:: timeout - время для анимации, таблица из трёх значений {a, b, c}, где a - это время появления, b - время ожидания, c - время исчезновения.
+:: offset[Необязательный параметр] - Смещение картинки относительно конечной позиции. Таблица из двух значений {a, b}, где a - это смещение по горизонтали в пикселях.
+	b - это смещение по вертикали в процентах. Пример: {50, 20} на 50 пикселей смещение к центру и на 20 процентов ниже.
+	
+:: font - шрифт текста
+:: color - цвет текста, таблица из трёх значений {r, g, b}
+
+------------------------------------------------------------------------------------------
+// text, size, posY, timeout{in, stay, out}, offset{x,y} 
+Use: GObjects:Add("FloatText"..TempObjName(),Templates["PFloatingImage.CProcess"]:NewText("Hello! My Name is Chebyrashka!\nCome to me and Shut up!", 26, 50, {1, 4, 0.5}, {50, 0}))
+
+// text, size, posY, timeout{in, stay, out}, offset{x,y}, font, color{r,g,b}
+Use: GObjects:Add("FloatText"..TempObjName(),Templates["PFloatingImage.CProcess"]:NewText("Hello! My Name is Chebyrashka!\nCome to me and Shut up!", 26, 50, {1, 4, 0.5}, {50, 0}, nil, {180,20,20}))
+
+]]
+--============================================================================
+-- Floating Image
+--============================================================================
+o.BaseName = "PFloatingImage.CProcess"
+o.Text = nil;
+o.Image = -1;
+o.Scale = 1;
+----------------------------------
+-- 0 - движение; 1 - прозрачность; 2 - смешанный
+o.Type = 
+{
+	[1] = 2; -- Тип появления
+	[3] = 2; -- Тип исчезновения
+}
+----------------------------------
+o.Pos =
+{
+	X = 0, -- 1 - Вылазит из правого экрана; 0 - Вылазит из левого экрана
+	Y = 50, -- Процент позиции по высоте экрана, где 0 - это в самом верху, 100 - в самом низу экрана
+}
+----------------------------------
+o.Offset = 
+{
+	X = 0, -- Смещение картинки по горизонтали в пикселях
+	Y = 0, -- Смещение картинки по вертикали в процентах
+}
+----------------------------------
+o.Timeout = 
+{
+	[1] = 1, -- время появления
+	[2] = 5, -- время ожидания
+	[3] = 1, -- время исчезновения
+}
+----------------------------------
+o.Color = {255,255,255}
+o.Font = "timesbd"
+----------------------------------
+o._time = 0;
+o._state = 0; -- 0 - ничего ; 1 - выдвижение картинка; 2 - ожидание на месте; 3 - задвижение обратно 
+o._trans = 0;
+o._shift = 0;
+--============================================================================
+function o:New(image, scale, pos, timeout, type, offset)
+    local p = Clone(self)
+	local imageName = image
+	
+	if not image then imageName = "HUD/logo_dreamcatcher" end
+	if not pos then pos = {1, 75} end
+	if not timeout then timeout = {1, 5, 1} end
+	if not type then type = {2, 2} end
+	if not offset then offset = {0,0} end
+	
+	p.Image = MATERIAL.Create(imageName, TextureFlags.NoLOD + TextureFlags.NoMipMaps)
+	p.Scale = scale;
+	p.Type[1] = type[1];
+	p.Type[3] = type[2];
+	p.Pos.X = pos[1];
+	p.Pos.Y = pos[2];
+	p.Timeout = timeout;
+	p.Offset.X = offset[1];
+	p.Offset.Y = offset[2];
+
+	p._time = p.Timeout[1];
+	p._state = 1;
+	
+    return p
+end
+--============================================================================
+function o:NewText(textID, size, posY, timeout, offset, font, color, variable)
+    local p = Clone(self)
+	local textName = Languages.Texts[textID]
+
+	if variable then textName = textID end
+
+	if not textID then textName = "MISSING Text" end
+	if not posY then posY = 0 end
+	if not timeout then timeout = {1, 5, 1} end
+	if not type then type = {2, 2} end
+	if not offset then offset = {0,0} end
+	
+	if font then p.Font = font end
+	if color then p.Color = color end
+	
+	p.Text = textName
+	p.Scale = size;
+	p.Type[1] = 0;
+	p.Type[3] = 0;
+	p.Pos.X = 1;
+	p.Pos.Y = posY;
+	p.Timeout = timeout;
+	p.Offset.X = offset[1];
+	p.Offset.Y = offset[2];
+
+	p._time = p.Timeout[1];
+	p._state = 1;
+	
+    return p
+end
+--============================================================================
+function o:Tick(delta)
+	if self._state == 0 then return end
+	
+	self._time = self._time - delta;
+	
+	if self._time <= 0 then 
+		
+		self._state = self._state + 1;
+		
+		if self._state > 3 then 
+			self._state = 0;
+			GObjects:ToKill(self);
+			return;
+		end
+		
+		self._time = self.Timeout[self._state];
+	end
+end
+--============================================================================
+function o:PostRender(delta)
+
+	if self._state > 0 then 
+		
+		local percent = 0;
+		local transt = self._alphaT;
+
+		if self._state == 1 then
+			percent = (1 - (self._time/self.Timeout[1]))
+			
+			if self.Type[1] == 2 then
+				self._shift = percent;
+				self._trans = percent * 255;
+			elseif self.Type[1] == 1 then 
+				self._shift = 1;
+				self._trans = percent * 255;
+			elseif self.Type[1] == 0 then
+				self._shift = percent;
+				self._trans = 255;
+			end
+		elseif self._state == 3 then
+			percent = self._time/self.Timeout[3];
+			
+			if self.Type[3] == 2 then
+				self._shift = percent;
+				self._trans = percent * 255;
+			elseif self.Type[3] == 1 then 
+				self._shift = 1;
+				self._trans = percent * 255;
+			elseif self.Type[3] == 0 then
+				self._shift = percent;
+				self._trans = 255;
+			end
+		end
+		
+		local w,h = R3D.ScreenSize();
+		local mw,mh = MATERIAL.Size(self.Image);
+		if not self.Text then
+			mw = mw * self.Scale * w / 1024;
+			mh = mh * self.Scale * h / 768;
+		else
+			HUD.SetFont(self.Font,self.Scale)
+			mw = HUD.GetTextWidth(self.Text);
+			mh = HUD.GetTextHeight(self.Text);		
+		end
+		local x,y = 0,0;
+		local height = h - mh;
+		local sinShift = math.pi / 2;
+		local msin = math.sin(sinShift * self._shift)
+		
+		if self.Pos.X == 1 then
+			x = w-(mw)* msin - (self._shift * self.Offset.X);
+		else
+			x = (-mw) + (-mw) * (-msin) + (self._shift * self.Offset.X);
+		end
+		
+		y = (height) * ((self.Pos.Y + self.Offset.Y)/100);
+		if not self.Text then	
+			HUD.DrawQuadRGBA(self.Image,x,y,mw,mh,255,255,255,self._trans)
+		else
+			HUD.PrintXY(x,y,self.Text,self.Font, self.Color[1], self.Color[2], self.Color[3],self.Scale)
+		end
+	end
+end
+--============================================================================

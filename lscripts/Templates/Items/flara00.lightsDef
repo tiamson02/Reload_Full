@@ -1,0 +1,4 @@
+o.s_SubClass.CustomLightDefinitions = {
+	-- "template, "joint", {x,y,z}, r,g,b, range, intensity
+	{"BlinkLight.CLight", nil, {0, 0, 0}, 255, 30, 30, 43, 13},
+}

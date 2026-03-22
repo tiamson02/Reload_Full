@@ -1,0 +1,9 @@
+o.Mesh = "Cross_wooden_2_Shape"
+o.Pack = "Cross_wooden_2.dat"
+o.Scale = 0.3
+o.Health = 300
+o.Pinned = true
+o.Immortal = true
+
+
+

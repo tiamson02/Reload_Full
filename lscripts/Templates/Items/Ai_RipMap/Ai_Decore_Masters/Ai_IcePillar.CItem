@@ -1,0 +1,10 @@
+o.Mesh = "IcePillar_shape_01" -- 01-05
+o.Pack = "Ai_IcePillar.dat"
+o.Available_Meshes = { "IcePillar_shape_01", "IcePillar_shape_02", "IcePillar_shape_03", "IcePillar_shape_04", "IcePillar_shape_05"}
+o.Scale = 0.4
+o.Pinned = true
+o.OnInitTemplate = CItem.StdOnInitTemplate
+
+function o:OnCreateEntity()
+	self:PO_Create(BodyTypes.FromMeshNonConvex,nil, ECollisionGroups.Fixed)
+end

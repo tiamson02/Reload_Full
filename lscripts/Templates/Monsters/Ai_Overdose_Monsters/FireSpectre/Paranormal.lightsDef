@@ -1,0 +1,4 @@
+o.s_SubClass.LightDefinitions = {
+	-- "template, "joint", {x,y,z}, r,g,b, range, intensity
+	{"BlueBlinkLight.CLight", "k_szyja", {0, 1, 0}, 0,140,255, 12, 1.5},
+}

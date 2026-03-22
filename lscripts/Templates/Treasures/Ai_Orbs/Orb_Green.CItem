@@ -1,0 +1,26 @@
+o.Scale = 0.2
+o.UseDistance = 1
+o.shadow = 0
+o.force = {}
+o.force[1] = 60
+o.force[2] = 250
+o.force[3] = 60
+o.Friction = 2.5
+o.Color = Color:New(137,252,188,0)
+o.ReflectionAmount = 2
+o.takeDistance = 1.6
+o.TimeToLive = 500
+
+o.TakeInvisible = true
+
+o.rotate = {}
+o.rotate[1] = 20
+o.rotate[2] = 50
+o.rotate[3] = 20
+o.Points = FRand(1,3)   -- HEALTH POINTS ADDED
+o.BonusItemValue = 0
+o.angularDamping = 0.5
+o.BaseObj = "CItem"
+o.Mesh = "vampiregem1_Shape"
+o.Pack = "VampireGem_1.dat"
+o.s_SubClass.bindFX = {"Orb_Green", 1.0, nil, {0.2, 0.3, 0.1}, {0.2, 0.2, 0.2}}

@@ -1,0 +1,120 @@
+o.s_SubClass.SoundsDefinitions = 
+{
+    path = "weapons/painkiller",
+    dist1   = 15,
+    dist2   = 50,
+    disablePitch = true,
+-------------------------------------------------------------------------------------
+-- WeaponRespect
+-----------------------
+
+    pkw_blades_stop		= {path = "weapons/Ai_WeaponRespect/pkw", samples = {"pkw_blades_stop"}},
+
+    pkw_close_blade_head	= {path = "weapons/Ai_WeaponRespect/pkw", samples = {"pkw_close_blade_head"}},
+
+    pkw_closehead		= {path = "weapons/Ai_WeaponRespect/pkw", samples = {"pkw_closehead"}},
+
+    pkw_holster			= {path = "weapons/Ai_WeaponRespect/pkw", samples = {"pkw_holster"}},
+
+    pkw_launch_openhead		= {path = "weapons/Ai_WeaponRespect/pkw", samples = {"pkw_launch_openhead"}},
+
+    pkw_open_blade_head_01	= {path = "weapons/Ai_WeaponRespect/pkw", samples = {"pkw_open_blade_head_01"}},
+
+    pkw_open_blade_head_02	= {path = "weapons/Ai_WeaponRespect/pkw", samples = {"pkw_open_blade_head_02"}},
+
+    pkw_ready_to_use		= {path = "weapons/Ai_WeaponRespect/pkw", samples = {"pkw_ready_to_use"}},
+
+    pkw_show			= {path = "weapons/Ai_WeaponRespect/pkw", samples = {"pkw_show"}},
+
+    pkw_stop_headmech		= {path = "weapons/Ai_WeaponRespect/pkw", samples = {"pkw_stop_headmech"}},
+
+    pkw_turning			= {path = "weapons/Ai_WeaponRespect/pkw", samples = {"pkw_turning"}},
+
+    pkw_upsidecloth		= {path = "weapons/Ai_WeaponRespect/pkw", samples = {"pkw_upsidecloth"}},
+
+--------------------------
+
+    weapon_generic_Foley	= {path = "weapons/Ai_WeaponRespect", samples = {"weapon_generic_Foley"}},
+
+    weapon_generic_start	= {path = "weapons/Ai_WeaponRespect", samples = {"weapon_generic_start"}},
+
+    weapon_generic_deploy	= {path = "weapons/Ai_WeaponRespect", samples = {"weapon_generic_deploy"}},
+
+----------------------------------------------------------------------
+-- Fire
+------------------
+    rotor_start =
+    {   
+        samples = {"pain-rotor-star"}
+    },
+    rotor_loop = 
+    {
+        samples = {"pain-rotor-loop"},
+    },
+    rotor_stop =
+    {   
+        samples = {"pain-rotor-stop"}
+    },
+    rotor_hit_enemy = 
+    {
+        samples = {"painkiller-hit"},
+    },
+
+    rotor_hit_wall = 
+    {
+        samples = {"painkiller-spoon_hits_geometry"},
+    },
+
+    rotor_hit_armor = 
+    {
+	path = "impacts/armor_react",
+        samples = {"painkillerRotor_react_1","painkillerRotor_react_2","painkillerRotor_react_3","painkillerRotor_react_4"},
+    },
+-----------------------------------------------------------
+-- Alt Fire
+---------------------
+    head_shot = 
+    {
+        samples = {"painkiller-shoot"},
+    },
+    head_back = 
+    {
+        samples = {"painkiller-spoon-back"},
+    },
+    head_reload = 
+    {
+        samples = {"painkiller-reload"},
+    },
+    head_hit_enemy = 
+    {
+        path = "impacts",
+        samples = {"stake-body1","stake-body2"},
+        dist1   = 15,
+        dist2   = 25,
+    },
+    head_hit_wall = 
+    {
+        path = "impacts",
+        samples = {"painkiller-default1","painkiller-default2"},
+        dist1   = 15,
+        dist2   = 25,
+    },
+    head_hit_water = 
+    {
+        path = "impacts",
+        samples = {"bullet-water1","bullet-water2","bullet-water3","bullet-water4","bullet-water5"},
+        dist1   = 20,
+        dist2   = 50,
+    },
+----------------------------------------------
+-- Trail
+-------------
+    electro_loop = 
+    { 
+        samples = {"painkiller-electro-chime-loop"},
+    },
+    shock_loop = 
+    { 
+        samples = {"painkiller-electro-chime-shock-loop"},
+    },
+}

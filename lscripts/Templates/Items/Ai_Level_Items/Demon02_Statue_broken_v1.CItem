@@ -1,0 +1,25 @@
+o.Mesh = "Demon02Statue_broken_vShape1"
+o.Pack = "DemonStatue_broken_v1.dat"
+o.Health = 32 --WYTRZYMALOSC NA STRZAL
+o.Scale = 0.3 --WIELKOSC
+
+o.Pinned = true
+o.Immortal=true
+
+o.Destroy.ExplosionStrength = 1 --SILA WYBUCHU GEOMETRII
+
+o.Destroy.ExplosionDamage = 1 --SILA WYBUCHU NA POSTACIE
+o.Destroy.ExplosionRadius = 1 --ODLEGLOSC RAZENIA POSTACI
+
+o.Destroy.AverageDelay = 1
+o.Destroy.AverageVariation = nil
+
+o.Destroy.Strength = 15 --ZAKRES WYWALENIA SZCZATEK
+o.Destroy.Strength = 1000
+o.Destroy.ExplosionStrength = 1000
+o.Destroy.MinSpeedOnCollision = 13
+
+
+o.Destroy.LifetimeAfterExplosion = 30  --SZCZATKI PO WYBUCHU
+
+o.SoundHitByBulletMiniGunOnly = true

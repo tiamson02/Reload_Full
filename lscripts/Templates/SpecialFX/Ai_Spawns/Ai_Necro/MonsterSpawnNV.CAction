@@ -1,0 +1,20 @@
+-- with jump
+o.Sequence = {      
+    {'SetImmortal:p,true'},
+    {'AI:p,false'},
+    {"PFX:'FX_samurajshock',1,px,py,pz"},
+    {"Snd2D:{'Count/Thunder_1','Count/Thunder_2','Count/Thunder_3'}"},
+    {"NewObj:'TestArea.CBox',nil,px,py,pz"},        
+    {"TLight:'SpawnLight',px,py,pz, 0.3, 1.7, 0.2, true"},    --    
+    {"PFX:'zombie_spawn',0.9,px,py,pz"},        
+    {"Wait:0.3"},
+    {'EnableDraw:p,true,true'},
+    {"Wait:0.5"},
+    {'SetImmortal:p,false'},
+    {"Jump:p,3"},
+    {"Wait:0.5"},
+    {"PlaySpawnSound:p,10,35"},
+    {"FinishJump:p"},
+    {'AI:p,true'},
+        
+}

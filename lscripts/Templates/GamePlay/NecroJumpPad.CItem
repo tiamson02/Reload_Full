@@ -1,0 +1,6 @@
+o.Mesh = "JumppadShape"
+o.Pack = "jumppad.dat"
+o.Scale = 0.3
+o.JumpStrength = 1200
+o.Frozen = false
+

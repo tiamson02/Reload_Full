@@ -1,0 +1,17 @@
+o.Mesh = "sm_en_cat_coffin_01_01shape"
+o.Pack = "coffin03.dat"
+o.DestroyPack = "coffin03_broken.dat"
+o.Scale = 0.175
+Coffin.Health = 5
+
+Coffin.Destroy.ExplosionStrength = 0
+Coffin.Destroy.AverageDelay = 1
+Coffin.Destroy.AverageVariation = 0
+Coffin.Destroy.Strength = 300
+o.Destroy.Treasures = 
+{
+    Coins  = {3, 'g'},
+}
+Coffin.Destroy.MinSpeedOnCollision = 13
+o.Destroy.Effect = "Ai_stone_dust_item_big_FX"
+o.Destroy.EffectScale = 0.8

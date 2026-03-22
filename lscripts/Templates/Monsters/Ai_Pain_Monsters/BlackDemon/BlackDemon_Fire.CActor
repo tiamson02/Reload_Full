@@ -1,0 +1,31 @@
+o.BaseObj = "BlackDemon.CActor"
+
+o.s_SubClass.Hits = nil
+o.s_SubClass.ArmorReactBleeding = false
+
+o.Health = 1500
+o.IsBoss = true
+
+o.s_SubClass.bindFX = {
+	{"magma_attack",0.25,'r_p_dlo_root',0,0,0},
+	{"magma_attack",0.25,'r_l_dlo_root',0,0,0},
+	{"magma_attack",0.25,'k_head',0,0,0},
+	}
+
+o.AiParams.ThrowTab =
+{
+    {
+        nil,				-- ThrowableItem
+        "attackground_1hand",		-- throwAnim
+        "r_l_dlo_k2",			-- throwItemBindTo
+        0.0,				-- throwMaxAngleYawDiff
+        0.0,				-- throwMaxAnglePitchDiff
+        Vector:New(0.0,0.0,0.0)		-- throwItemBindToOffset
+    },
+
+    {nil,"attackground_2hands","r_l_dlo_k2",0.0,0.0,Vector:New(0.0,0.0,0.0)},
+
+    {"DemonSpell.CItem","spell","r_l_dlo_k2",30.0,45.0,Vector:New(0.0,0.0,-0.3)},
+
+    {nil,"flamewall","r_l_dlo_k2",30.0,45.0,Vector:New(0.0,0.0,-0.3)},
+}

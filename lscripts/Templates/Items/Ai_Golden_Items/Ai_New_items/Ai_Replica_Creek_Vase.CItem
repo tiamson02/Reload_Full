@@ -1,0 +1,11 @@
+o.BaseObj = "BarrelSmall.CItem"
+
+o.Mesh = "Replica_Creek_Vase"
+o.Pack = "Ai_Replica_Creek_Vase.dat"
+o.DestroyPack = "Ai_Replica_Creek_Vase_Destroy.dat"
+o.Scale = 0.3
+
+o.Destroy.Strength = 290
+
+o.Destroy.Effect = "explo_mechrocket"
+o.Destroy.EffectScale = 0.5

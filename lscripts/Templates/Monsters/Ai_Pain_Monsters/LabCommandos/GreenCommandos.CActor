@@ -1,0 +1,28 @@
+o.BaseObj = "LabCommandos.CActor"
+o.s_SubClass.xchgTextures = {
+		{"labcomando_texture3","green_comando_texture3"},
+	}
+o.Health = 125
+o._GreenBlood = true
+
+o.s_SubClass.GibEmitters = {
+				{"n_p_biodro","FX_gib_blood_green",-1},
+				{"n_l_biodro","FX_gib_blood_green",-1},
+				{"r_l_bark","FX_gib_blood_green",-1},
+				{"r_p_bark","FX_gib_blood_green",1},
+				{"r_p_bark_root","FX_gib_blood_green",1},
+				{"r_l_bark_root","FX_gib_blood_green",-1},
+				{"k_szyjaa","FX_gib_blood_green",-1},
+    }
+
+o.s_SubClass.GibBodyPartsAI = 
+    {
+        -- body part = { accumulate damage, AI_Template, switchMeshes, meshes_to_show, meshes_to_hide }        
+          { BodyParts.Head, o.Health/2.7, nil, false, 
+                                {"Miecho","k_szyjaa",true}, 	-- AI_Template
+                                {"Ai_LabCommandos_Headshot_green", 0.3, "k_szyjaa" }, -- FX
+                                {"warp2"},
+                                {{"Damage:p"}},
+        		},
+        
+    }

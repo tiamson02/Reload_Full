@@ -1,0 +1,48 @@
+o.NeverRun = true
+o.BaseObj = "Zombie_Soldier_MStar.CActor"
+o.Health = 100
+--o.CollisionDetect = 0
+-----------------------------------------------------------
+o.throwHeart = "fire"
+-- red
+----------------
+-- fire
+-- white
+-- glow
+-- max
+-- plasma
+-- blue
+-- frozen
+--------------------------------------------------
+o.ShotgunCheckAllPellets = true
+o.NoBelialAssaultInfluence = false		-- Нет влияния карты Штурм на Актора
+o.Immortal = false				-- Бессмертие
+o.disableFreeze = false				-- Не позволяет замораживать монстра
+o.NoSlowed = false				-- Не позволяет замедлять монстра с помощью BulletTimeStake
+o.IsBoss = false				-- Монстр босс
+--o.DeathTimer = 0				-- Время до исчезновения тела с момента смерти
+--o.AiParams.madonnaFX = false			-- Спавн ворон во время исчезновения тела
+--o._disableHits = true				-- Отключает реакцию на атаку (Монстр игнорирует анимацию ранения)
+o.NoReincarnation = false			-- Не позволяет сжигать врага при помощи BulletTimeFire
+o.notBleeding = false				-- Нет кровотечения от ранений
+o.DeadAnimChance = 0				-- шанс от ста процентов на проигрыш анимации смерти
+o.NoStrongerHealthOnHardestDifficulty = true	-- Нормальный уровень здоровья монстра на повышенных уровнях сложности
+o._dontPinStake = false				-- Не позволяет приколачивать тело к геометрии уровня
+o.NotCountable = false				-- Монстр не влияет на чекпоинты, музыку и не засчитывается в статистике убийств
+--o.ImmuneToKillAction = true			-- Игнорирует условие для замороженных врагов при помощи экшена Statue (предотвращает вылет)
+o.BTDChainStopInContact = false			-- Убивает цепь замедления при контакте с целью
+o.NoBTD_whenActordeath = false			-- Невозможно выбить замедление из противника
+o.NoBTD_whenActordeathAnim = false		-- Невозможно выбить замедление из противника во время его анимации смерти
+o.NoBodyPartsDamageGlobal = false		-- Полностью отключает повреждения по частям тела
+--========================================================================
+function o:OnCreateEntity()
+--	    MDL.SetTexture(self._Entity, "ZOMBIStexture", "ZOMBIStexturesp")
+	--ENTITY.EnableCollisions(self._Entity, true)
+
+    local g = ENTITY.Create(ETypes.Mesh,"../Data/Items/pilka.dat","polySurfaceShape14692",0.4)
+    local rot = Quaternion:New_FromEuler(0,0,0)	---math.pi/2
+    WORLD.AddEntity(g)
+    rot:ToEntity(g)
+    ENTITY.SetPosition(g,0,-0.2,0)
+    ENTITY.RegisterChild(self._Entity,g,true,MDL.GetJointIndex(self._Entity, "kula_end"))
+end

@@ -1,0 +1,17 @@
+o.s_SubClass.SoundsDefinitions = {
+	path = "impacts/",
+	DestroySound = {
+		samples = {"bag_explode"},level=300,
+		dist1 = 32,
+		dist2 = 50,
+	},
+	SoundImpact = {
+		samples = {"bag_impact_1","bag_impact_2","bag_impact_3",},level=300,
+	},
+
+	SoundHitByBullet = {
+		samples = {"bullet-ziemia2","bullet-ziemia3","bullet-ziemia4",},level=300,
+	},
+}
+
+

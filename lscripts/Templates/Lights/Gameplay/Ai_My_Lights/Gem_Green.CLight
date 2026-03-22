@@ -1,0 +1,2 @@
+o.Color = Color:New(0,255,0,0)
+o.BaseObj = "Gem_Blue.CLight"

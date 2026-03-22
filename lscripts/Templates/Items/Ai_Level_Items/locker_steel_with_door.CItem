@@ -1,0 +1,8 @@
+o.Mesh = "locker_steel_with_door_Shape"
+o.Pack = "locker_steel_with_door.dat"
+o.Destroy.Strength = 50
+o.Scale = 0.3
+o.Mass = 10000
+o.Health = 10000
+o.Pinned = true
+o.Immortal = true

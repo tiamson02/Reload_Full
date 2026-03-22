@@ -1,0 +1,59 @@
+o.s_SubClass.SoundsDefinitions = {
+
+	step1 = {
+		samples = {"pig_krok1"},
+		dist1 = 6,
+		dist2 = 30,
+	},
+	step2 = {
+		samples = {"pig_krok2"},
+		dist1 = 6,
+		dist2 = 30,
+	},
+
+	pig_attack1 = {
+		samples = {"pig_attack1"},
+		dist1 = 8,
+		dist2 = 30,
+	},
+
+	pig_attack2 = {
+		samples = {"pig_attack2"},
+		dist1 = 10,
+		dist2 = 60,
+	},
+
+	pig_swish_attack = {
+		samples = {"pig_swish_attack2"},
+		dist1 = 10,
+		dist2 = 60,
+	},
+
+	pig_voice = {
+		samples = {"pig_voice1","pig_voice2","pig_voice3","pig_voice4"},
+		dist1 = 10,
+		dist2 = 60,
+	},
+
+	walk_effort = {
+		samples = {"pig_walk_effort1","pig_walk_effort2","pig_walk_effort3","pig_walk_effort3","pig_walk_effort4","pig_walk_effort5",},
+		dist1 = 8,
+		dist2 = 30,
+	},
+	damage = {
+		samples = {'pig_hits_hero'},
+		dist1 = 30,
+		dist2 = 70,
+	},
+    death = {
+		samples = {'pig_death1','pig_death2','pig_death3','pig_death4'},
+   		dist1 = 30,
+		dist2 = 70,
+	},
+
+		bodyfalls = {
+		samples = {'pig_bodyfalls',},
+		dist1 = 16,
+		dist2 = 60,
+	},
+}

@@ -1,0 +1,32 @@
+o.BaseObj = "Health.CItem"
+o.Model = "particle_spawner_shield"
+o.Scale = 0.8
+o.HealthAdd = 75
+--============================================================================
+function HealthX3:Client_OnCreateEntity(entity)
+
+    BindFX(entity,"energyhealth",0.2,"joint_spawner1")
+    BindFX(entity,"energyhealth1",0.2,"joint_spawner2")
+    BindFX(entity,"energyhealth",0.2,"joint_spawner3")
+    BindFX(entity,"energyhealth",0.2,"joint_spawner4")
+    BindFX(entity,"energyhealth",0.2,"joint_spawner5")
+    BindFX(entity,"energyhealth1",0.2,"joint_spawner6")
+    BindFX(entity,"energyhealth",0.2,"joint_spawner7")
+    BindFX(entity,"energyhealth",0.2,"joint_spawner8")
+    BindFX(entity,"energyhealth",0.2,"joint_spawner9")
+    BindFX(entity,"energyhealth",0.2,"joint_spawner10")
+    BindFX(entity,"energyhealth",0.2,"joint_spawner11")
+    BindFX(entity,"energyhealth",0.2,"joint_spawner12")
+    BindFX(entity,"energyhealth",0.2,"joint_spawner13")
+    BindFX(entity,"energyhealth1",0.2,"joint_spawner14")
+    BindFX(entity,"energyhealth",0.2,"joint_spawner15")
+    BindFX(entity,"energyhealth",0.2,"joint_spawner16")
+    BindFX(entity,"energyhealth",0.2,"joint_spawner17")
+    BindFX(entity,"energyhealth",0.2,"joint_spawner18")
+    BindFX(entity,"energyhealth",0.2,"joint_spawner19")
+
+    -- jezeli jest wziety to musze schowac particle
+    if not ENTITY.IsDrawEnabled(entity) then
+        ENTITY.EnableDraw(entity,false,true)
+    end
+end

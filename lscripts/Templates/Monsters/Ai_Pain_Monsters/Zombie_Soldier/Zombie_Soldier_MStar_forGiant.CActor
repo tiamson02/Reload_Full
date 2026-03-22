@@ -1,0 +1,10 @@
+o.BaseObj = "Zombie_Soldier_MStar.CActor"
+o.NeverRun = false
+o.AiParams.alwaysSee = true
+o.AiParams.huntPlayer = true 
+o.throwHeart = false
+o.NotCountable = true
+
+o.AiParams.viewDistance = 500
+o.AiParams.viewDistance360 = 500
+o.AiParams.viewAngle = 360

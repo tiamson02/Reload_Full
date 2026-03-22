@@ -1,0 +1,21 @@
+o.Mesh = "luger_lugerShape"
+o.Pack = "shell_luger.dat"
+o.Scale = 0.015
+
+o.TimeToLive = 10 * 30
+
+o.Value = 2
+o.takeDistance = 1.6
+o.force = {15,150,15}
+o.rotate = {5,10,5}
+
+o.angularDamping = 0.1	-- траэктория падения
+o.LinearDamping = 0.1	-- траэктория падения
+o.Friction = 0.1	-- ???
+o.Restitution = 1.5	-- прыгучесть пули на земле
+
+o.CollisionDetect = 
+ { 
+  MinTime = 0.3, 
+  MinStren = 5.0,
+ } 

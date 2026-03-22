@@ -1,0 +1,5 @@
+o.Mesh = "polysurface122_atest_2sided"
+o.Pack = "Ai_bush_alt.DAT"
+o.Scale = 0.03
+o.Pinned = true
+o.OnInitTemplate = CItem.StdOnInitTemplate

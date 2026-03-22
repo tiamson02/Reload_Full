@@ -1,0 +1,8 @@
+o.BaseObj = "AmmoGrenades.CItem"
+
+o.Mesh = "sk_wp_chaingunammobig_01_01"
+o.Pack = "Ai_HD_ammo_rakiety_mniejsze.dat"
+o.Scale = 0.875
+
+o.takeDistance = 1.8
+o.AmmoAdd = 8

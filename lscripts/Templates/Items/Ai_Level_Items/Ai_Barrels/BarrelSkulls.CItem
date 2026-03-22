@@ -1,0 +1,7 @@
+o.BaseObj='BarrelBody.CItem'
+
+o.Destroy.Effect = "explode_crane"
+o.Destroy.EffectScale = 0.7
+
+o.Destroy.ThrowItem = {"RSkull2.CItem"}
+o.Destroy.ThrowItemCount = 5

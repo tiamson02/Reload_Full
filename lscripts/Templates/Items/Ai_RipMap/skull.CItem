@@ -1,0 +1,5 @@
+o.Mesh = "skullShape"
+o.Pack = "skull.dat"
+
+o.Pinned = true
+o.Scale = 0.3

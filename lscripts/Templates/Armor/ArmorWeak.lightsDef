@@ -1,0 +1,4 @@
+o.s_SubClass.LightDefinitions = {       	
+                -- lighting Right Arm	-- {Z,Y,X}
+                {"Demon01Light.CLight", "joint2", 	            {-0.25,0.2,0},   120,50,20, 1.2, 0.5,  2},	-- Спереди
+				}

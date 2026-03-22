@@ -1,0 +1,23 @@
+o.Mesh = "physBox01Shape"
+o.Pack = "Table_2.dat"
+o.DestroyPack = "Table_2_broken.dat"
+o.Health = 300					--WYTRZYMALOSC NA STRZAL
+o.Scale = 0.3 					--WIELKOSC
+o.TestDeathZone = true
+o.Pinned = false
+
+o.Destroy.ExplosionStrength = 5 		--SILA WYBUCHU GEOMETRII
+o.Destroy.ExplosionDamage = 1 			--SILA WYBUCHU NA POSTACIE
+o.Destroy.ExplosionRadius = 1 			--ODLEGLOSC RAZENIA POSTACI
+o.Destroy.AverageDelay = 1
+o.Destroy.AverageVariation = nil
+o.Destroy.Strength = 120 			--ZAKRES WYWALENIA SZCZATEK
+o.Destroy.MinSpeedOnCollision = 13
+o.Destroy.LifetimeAfterExplosion = 20  		--SZCZATKI PO WYBUCHU
+
+o.SoundHitByBulletMiniGunOnly = true
+
+o.Destroy.Effect = "explo_drewno"
+o.Destroy.EffectScale = 1
+
+

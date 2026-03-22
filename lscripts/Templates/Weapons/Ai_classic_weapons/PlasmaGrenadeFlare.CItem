@@ -1,0 +1,18 @@
+o.Mesh = "pSphereShape1"
+o.Pack = "kamyk.dat"
+o.TestDeathZone = true
+o.Scale = 0.02
+o.Restitution = 0.8 -- sprezystosc
+o.LinearDamping = 0.2  -- tlumienie liniowe
+o.TimeToLive = 30 * 4
+o.Mass = 40
+o.HPDrainDistance = 2.5
+o.HPDrain = 2
+o.burninFX = "Ai_plasmid_FX"
+o.burninFXWarp = "Ai_plasmid_FX_Warp"	-- Special Warp FX
+o.Decal = "molotov"
+o.whileFlyingSize = 0.06
+o.FlamesScaleMin = 0.3
+o.FlamesScaleMax = 0.5
+
+o.DisableVisOptimalization = true

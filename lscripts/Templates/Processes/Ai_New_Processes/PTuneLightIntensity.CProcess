@@ -1,0 +1,44 @@
+---------------------------------------------------------
+-- PTuneLightIntensity.CProcess ( control Intensity light template )
+---------------------------------------------------------
+--============================================================================
+ PTuneLightIntensity.FadeInTime  = 0
+ o.CurTime = 0
+ o.Intensity = 0
+ o.IntensityInit = 0
+ o.Diff = 0
+
+o.BaseName = "PTuneLightIntensity.CProcess"
+ --============================================================================
+ function PTuneLightIntensity:New(entity,intensityInit,intensity,fin)
+     local dl = Clone(self)
+
+    dl._Entity2 = entity
+     dl.Intensity = intensity
+     dl.IntensityInit = intensityInit
+     dl.Diff = intensity - intensityInit
+     dl.FadeInTime = fin  
+
+    return dl
+ end
+ --============================================================================
+ function PTuneLightIntensity:Tick(delta)
+     if self._ToKill then return end
+     
+     self.CurTime = self.CurTime +  delta
+     
+     local intensity = 0
+
+    if self.CurTime <= self.FadeInTime then
+         intensity = self.CurTime/self.FadeInTime * self.Diff + self.IntensityInit
+     else 
+         intensity = self.Intensity        
+     end
+             
+     LIGHT.SetIntensity( self._Entity2, intensity )    
+     
+     if self.CurTime > self.FadeInTime then 
+                 GObjects:ToKill(self,false)
+     end
+ end
+--============================================================================

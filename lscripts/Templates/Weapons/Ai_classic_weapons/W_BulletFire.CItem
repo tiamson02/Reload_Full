@@ -1,0 +1,5 @@
+W_BulletFire.Mesh = "pSphereShape1"
+W_BulletFire.Pack = "kamyk.dat"
+W_BulletFire.Scale = 0.005
+W_BulletFire.shadow = 0
+W_BulletFire.TestDeathZone = true

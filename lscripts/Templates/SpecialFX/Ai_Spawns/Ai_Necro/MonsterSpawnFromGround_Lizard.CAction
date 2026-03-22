@@ -1,0 +1,19 @@
+-- For Lizardman only
+o.Sequence = {
+    {"Object:'FX_sground.CActor',false,px,py-3.1,pz,p.angle"},
+    {"L:p._disableHits = true"},
+    {'AI:p,false'},
+    {'EnablePO:p,false'},
+    {'Anim:p,"outground",false,0'},
+    {'EnableDraw:p,true,true'},
+    {"Wait:0.5"},
+    {"Object:'FX_sground.CActor',false,px,py-3,pz,p.angle"},
+    {"Wait:0.5"},
+    {"Object:'FX_sground.CActor',false,px,py-3.5,pz,p.angle"},
+    {"Wait:0.5"},
+    {"Object:'FX_sground.CActor',false,px,py-3.5,pz,p.angle"},
+    {"WaitForAnim:p"},
+    {'AI:p,true'},
+    {"L:p._disableHits = nil"},
+    {'EnablePO:p,true'},
+}

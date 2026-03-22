@@ -1,0 +1,26 @@
+o.BaseObj = "Vampire.CActor"
+o.Health = 270
+
+o.OtherMeshes.MeshShape = false
+o.OtherMeshes.ladownica2Shape = false
+o.OtherMeshes.ladownica1Shape = true
+o.OtherMeshes.pleacakShape = false
+o.OtherMeshes.szable1Shape = false
+
+o.AiParams.aiGoals = { "idle","throw","attack","hear" }
+
+o.NeverMove = true
+o.AiParams.alwaysSee = true
+o.AiParams.seeThruWalls = true
+
+o.AiParams.throwAmmo = 500
+o.AiParams.throwRangeMin = 1
+o.AiParams.throwRangeMax = 500
+o.AiParams.minDelayBetweenThrow = 0
+o.AiParams.ThrowableItem = "Vampire_bullet_electro.CItem"
+o.AiParams.throwItemBindTo = "L_nadgarstek"
+o.AiParams.hideMesh = nil
+o.AiParams.throwDistMinus = 0.0
+o.AiParams.throwMaxAngleYawDiff = 30.0
+o.AiParams.throwAngle = 35
+o.AiParams.throwItemBindToOffset = Vector:New(0,0,0.6)

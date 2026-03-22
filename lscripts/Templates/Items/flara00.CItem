@@ -1,0 +1,10 @@
+o.Scale = 0.1
+o.Mass = 20
+o.Health = 32
+-- o.TimeToLive =  130
+o.Pack = "ger_pucha.dat"
+o.Mesh = "ger_puchaShape"
+o.LightFadeIn = 1
+o.LightStay = 4
+o.LightFadeOut = 1
+

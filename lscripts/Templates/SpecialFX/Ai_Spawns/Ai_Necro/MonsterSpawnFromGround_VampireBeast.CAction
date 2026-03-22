@@ -1,0 +1,14 @@
+-- For VampireBeast only
+o.Sequence = {
+    {"Object:'FX_sground.CActor',false,px,py-3.1,pz,p.angle"},
+    {"L:p._disableHits = true"},
+    {'AI:p,false'},
+    {'EnablePO:p,false'},
+    {'Anim:p,"climbing",false,0'},
+    {'EnableDraw:p,true,true'},
+    {"PFX:'stone_crash_nawa',1,px,py,pz"},
+    {"Wait:4.25"},
+    {'AI:p,true'},
+    {"L:p._disableHits = nil"},
+    {'EnablePO:p,true'},
+}

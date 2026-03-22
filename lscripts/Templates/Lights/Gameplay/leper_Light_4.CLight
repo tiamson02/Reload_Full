@@ -1,0 +1,6 @@
+o.Color = Color:New(60,255,100,0)
+o.Type = 2
+o.IsDynamic = true
+o.Intensity = 1
+o.StartFalloff = 3
+o.Range = 2

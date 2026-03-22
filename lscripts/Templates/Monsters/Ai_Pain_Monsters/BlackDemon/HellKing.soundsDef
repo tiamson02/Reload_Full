@@ -1,0 +1,110 @@
+o.s_SubClass.SoundsDefinitions = {
+	step1 = {
+		samples = {'Hellking_krokl',},
+		dist1 = 10,
+		dist2 = 30,
+	},
+
+	step2 = {
+		samples = {'Hellking_krokp',},
+		dist1 = 10,
+		dist2 = 30,
+	},
+
+	onAttackOnce = {
+		samples = {"$/actor/helldemon/helldemon_hit1","$/actor/helldemon/helldemon_hit2","$/actor/helldemon/helldemon_hit3"},
+		dist1 = 30,
+		dist2 = 70,
+	},
+
+	swingattack = {
+		samples = {'bdemon_swing_attack_1','bdemon_swing_attack_2'},
+		dist1 = 60,
+		dist2 = 120,
+	},
+
+	atak = {
+		samples = {'Hellking_atak'},
+		dist1 = 10,
+		dist2 = 20,
+	},
+
+	swish = {
+		samples = {'$/actor/leper/leper_swish1',},
+		dist1 = 10,
+		dist2 = 20,
+	},
+
+	swish2 = {
+		samples = {'$/actor/psycho_elektro/psycho_swish2',},
+		dist1 = 10,
+		dist2 = 20,
+	},
+
+	angry = {
+		samples = {"$/actor/helldemon/helldemon_hit1","$/actor/helldemon/helldemon_hit2","$/actor/helldemon/helldemon_hit3"},
+		dist1 = 30,
+		dist2 = 70,
+	},
+
+	bodyfalls = {
+		samples = {"$/actor/zombie_soldier/zombs_bodyfalls1","$/actor/zombie_soldier/zombs_bodyfalls2"},
+		dist1 = 16,
+		dist2 = 60,
+	},
+
+    attackAmbient = {
+		samples = {'bdemon_attackscream1','bdemon_attackscream2','bdemon_attackscream4'},
+		dist1 = 16,
+		dist2 = 60,
+	},
+
+    death = {
+		samples = {"Hellking_death1","Hellking_death2"},
+		dist1 = 16,
+		dist2 = 60,
+	},
+
+    damage = {
+		samples = {"bdemon-hand-hit"},
+	},
+
+	hurt = {
+		samples = {"$/actor/helldemon/helldemon_hit1","$/actor/helldemon/helldemon_hit2","$/actor/helldemon/helldemon_hit3"},
+		dist1 = 16,
+		dist2 = 60,
+	},
+
+	firestart = {
+		samples = {"$/Atmosphere/Fire/Fire_Burning_start"},
+		dist1 = 16,
+		dist2 = 60,
+	},
+
+	firewallstart = {
+		samples = {"$/actor/alastor/alastor_attack2-fire"},
+		dist1 = 16,
+		dist2 = 60,
+	},
+
+    shockAttack = {
+    path = "actor/Panzer_demon",
+		samples = {"Panzer-shockwave",},
+		dist1 = 60,
+		dist2 = 120,
+	},
+
+    crash = {
+    path = "Atmosphere/Debris/Medium",
+		samples = {"explosion_falling_stones",},
+		dist1 = 60,
+		dist2 = 120,
+	},
+
+    mortal = {
+    path = "actor/Gladiator",
+		samples = {"gladiator-boss-mortal"},
+		dist1 = 60,
+		dist2 = 120,
+	},
+}

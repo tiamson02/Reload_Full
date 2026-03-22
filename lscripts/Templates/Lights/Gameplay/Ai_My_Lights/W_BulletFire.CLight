@@ -1,0 +1,5 @@
+o.Range = 14
+o.Intensity = 1.5
+o.StartFalloff = 0.85185185185186
+o.Color = Color:New(252,222,133,0)
+o.Type = 2

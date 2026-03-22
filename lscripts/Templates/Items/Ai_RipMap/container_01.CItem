@@ -1,0 +1,6 @@
+o.Mesh = "container_Shape_01"
+o.Pack = "container_01.dat"
+o.Health = 1
+o.Immortal = true
+o.Scale = 0.5
+o.Pinned = true

@@ -1,0 +1,5 @@
+o.Mesh = "atest_2sided_leavesshape1"
+o.Pack = "Ai_forest_tree.DAT"
+o.Scale = 0.3
+o.Pinned = true
+o.OnInitTemplate = CItem.StdOnInitTemplate

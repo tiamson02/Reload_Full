@@ -1,0 +1,16 @@
+o.BaseObj = "Giant.CActor"
+o.Immortal = true
+o.NotCountable = true
+o.IsBoss = false
+o.Scale = 30
+o.AIenabled = false
+o.ShotgunCheckAllPellets = false
+------------------------ no Earthquake when a Giant walk
+o.StompTimeOut = 0
+o.StompRange = 0
+o.CameraRot = 0
+o.CameraMov = 0
+o.AiParams.explosionWhenWalkStreng = 0
+o.AiParams.explosionWhenWalkRange = 0
+o.AiParams.explosionWhenWalkDamage = 0
+------------------------

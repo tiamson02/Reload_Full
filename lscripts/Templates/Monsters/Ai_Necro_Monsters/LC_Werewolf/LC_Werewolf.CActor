@@ -1,0 +1,328 @@
+o.Model = "LC_Werewolf"
+o.Scale = 0.7
+o.Health = 500
+o.CreatePO = true
+o.WalkSpeed = 3
+o.RunSpeed = 12.5
+o.RotateSpeed = 25
+o.throwHeart = false
+o.Animation = "idle"
+--o.enableGibWhenHPBelow = -100
+o.DamageToPlayHit = 40
+o.minimumTimeBetweenHitAnimation = 0*30
+o.disableFreeze = true
+o._burnBurn = 0
+o.UseNormalMap = true
+-------
+o.NoReincarnation = true
+-------
+-- Combos Disbaled
+o.NoCombos = true
+
+o.CantBeNailed = false
+
+o.CanBeWired = false
+
+o.s_Physics = {
+    BodyType = BodyTypes.Fatter,
+    Mass     = 500,
+}
+
+o.s_SubClass = {
+    --AfterPossesion = "Vampire",
+	BurnSkin = "LC_Werewolf_Burned",
+    rotateHead = 3.1415 * 0.1,			-- zakres
+    rotateHeadBone = "leb",
+    rotateHeadMaxSpeed = 0.2,
+    SoundDir = "LC_Warewolf",
+
+	Drops =
+    {        
+        
+        {
+            item             = "Orb_Health",
+            fromJoint        =  "root",
+            chanse           = 60,
+			number = {1, 2},
+        },  
+ 
+    },
+
+Animations = {
+		
+        idle = { 0.8, false, { }, 0.2, false},
+        walk = { 1, false, {{0.1,'PlaySound',"step1"}, {0.6,'PlaySound',"step2"}, }, 0.2, false},
+        run = { 1, false, {{0.1,'PlaySound',"step1"}, {0.6,'PlaySound',"step2"}, }, 0.2, false},
+        
+		attack1 = { 1.2, MC.ETransX + MC.ETransZ, { 
+		--	{ 0.0,'BindFX', 'lc_were_claws',0.2,'palceL2_joint21',0,0,0,90,90,90,90},
+		--	{ 0.0,'BindFX', 'lc_were_claws',0.2,'palceR2_joint21',0,0,0,90,90,90,90},           
+			{0.3,'damage'}, {0.6,'damage'}, {0.9,'damage'},
+			{0.1,'PlaySound',"attack1"},
+			{0.1,'PlaySound',"attack1_voice"},
+			  
+		}, 0.2, false},
+        
+		attack2 = { 1.2, MC.ETransX + MC.ETransZ, { 
+		--	{ 0.0,'BindFX', 'lc_were_claws',0.2,'palceL2_joint21',0,0,0,90,90,90,90},
+		--	{ 0.0,'BindFX', 'lc_were_claws',0.2,'palceR2_joint21',0,0,0,90,90,90,90},                      
+			{0.5,'damage'}, {0.75,'damage'}, {1.2,'damage'}, {2.2,'damage'},
+			{0.1,'PlaySound',"attack2_1"},{1.8,'PlaySound',"attack2_2"},
+			{0.1,'PlaySound',"attack2_1_voice"},{1.8,'PlaySound',"attack2_2_voice"},
+		}, 0.2, false},
+        
+		attack3 = { 1.2, MC.ETransX + MC.ETransZ, { 
+		--	{ 0.0,'BindFX', 'lc_were_claws',0.2,'palceL2_joint21',0,0,0,90,90,90,90},
+		--	{ 0.0,'BindFX', 'lc_were_claws',0.2,'palceR2_joint21',0,0,0,90,90,90,90},                      
+			{0.5,'damage'}, 
+			{0.1,'PlaySound',"voice"}, 
+			{0.1,'PlaySound',"attack3"},
+		}, 0.2, false},        
+        
+		attack4 = { 1.2, MC.ETransX + MC.ETransZ, { 
+		--	{ 0.0,'BindFX', 'lc_were_claws',0.2,'palceL2_joint21',0,0,0,90,90,90,90},
+		--	{ 0.0,'BindFX', 'lc_were_claws',0.2,'palceR2_joint21',0,0,0,90,90,90,90},                      
+			{0.6,'damage'}, 
+			{0.1,'PlaySound',"voice"}, 
+			{0.1,'PlaySound',"attack4"},
+		}, 0.2, false},
+        
+		charge1 = { 1.2, MC.ETransX + MC.ETransZ, { 
+		--	{ 0.0,'BindFX', 'lc_were_claws',0.2,'palceL2_joint21',0,0,0,90,90,90,90},
+		--	{ 0.0,'BindFX', 'lc_were_claws',0.2,'palceR2_joint21',0,0,0,90,90,90,90},
+			{0.8,'damage'}, 
+			{0.1,'PlaySound',"voice"}, 
+			{0.1,'PlaySound',"charge1"}, 
+		}, 0.2, true},
+        
+		charge2 = { 1.2, MC.ETransX + MC.ETransZ, { 
+		--	{ 0.0,'BindFX', 'lc_were_claws',0.2,'palceL2_joint21',0,0,0,90,90,90,90},
+		--	{ 0.0,'BindFX', 'lc_were_claws',0.2,'palceR2_joint21',0,0,0,90,90,90,90},                       
+			{1.0,'damage'}, 
+			{0.1,'PlaySound',"charge2_voice"}, 
+			{0.1,'PlaySound',"charge2"}, 
+		}, 0.2, true},
+        
+		charge3 = { 1.2, MC.ETransX + MC.ETransZ, { 
+		--	{ 0.0,'BindFX', 'lc_were_claws',0.2,'palceL2_joint21',0,0,0,90,90,90,90},
+		--	{ 0.0,'BindFX', 'lc_were_claws',0.2,'palceR2_joint21',0,0,0,90,90,90,90},               
+			{1.2,'damage'}, 
+			{0.1,'PlaySound',"charge2_voice"}, 
+			{0.1,'PlaySound',"charge2"}, 
+		}, 0.2, true},        
+        
+		hit_head = { 1.2, MC.ETransX + MC.ETransZ, {  }, 0.2, true},                
+        hit_torso = { 1.2, MC.ETransX + MC.ETransZ,{ {0.1,'PlaySound',"warewolf_hit"}, }, 0.2, true},                        
+        hit_guts = { 1.2, MC.ETransX + MC.ETransZ, { {0.1,'PlaySound',"warewolf_hit"}, }, 0.2, true},                        
+        hit_larm = { 1.2, MC.ETransX + MC.ETransZ, { {0.1,'PlaySound',"warewolf_hit"}, }, 0.2, true},                        
+        hit_rarm = { 1.2, MC.ETransX + MC.ETransZ, { {0.1,'PlaySound',"warewolf_hit"}, }, 0.2, true},                        
+        hit_lleg = { 1.2, MC.ETransX + MC.ETransZ, { {0.1,'PlaySound',"warewolf_hit"}, }, 0.2, true},                        
+        hit_rleg = { 1.2, MC.ETransX + MC.ETransZ, { {0.1,'PlaySound',"warewolf_hit"}, }, 0.2, true},                        
+	},	
+
+	RagdollCollisions = {
+		MinStren = 4.2,
+		MinTime = 0.6,
+		Bones = {
+		{"leb", "bodyfalls", true},
+                {"klata1", "bodyfalls", true},
+                {"root", "bodyfalls", true},
+			}
+	},
+
+        	JointHits = { 
+                    leb = { "hit_head" } ,
+                    ramieL = { "hit_larm" } , 
+                    lokiecL = { "hit_larm" } , 
+                    dlonL = { "hit_larm" } , 
+                    ramieR = { "hit_rarm" } , 
+                    lokiecR = { "hit_rarm" } , 
+                    dlonR = { "hit_rarm" } , 
+                    klata1 = { "hit_torso" } ,
+                    klata2 = { "hit_torso" } ,                    
+                    root = { "hit_guts"},                    
+                    udoL = { "hit_lleg"},
+                    kolanoL = { "hit_lleg"},
+                    stopaL = { "hit_lleg"},
+                    udoR = { "hit_rleg"},
+                    kolanoR = { "hit_rleg"},
+                    stopaR = { "hit_rleg"},                          
+    },
+    
+    
+           gibFX = "BodyBloodgib",
+	GibEmitters = {
+				{"leb","FX_gib_blood",-1},
+				{"ramieL","FX_gib_blood",-1},
+				{"ramieR","FX_gib_blood",1},
+				{"lokiecL","FX_gib_blood",-1},
+				{"lokiecR","FX_gib_blood",-1},
+				{"klata1","FX_gib_blood",-1},
+				{"klata2","FX_gib_blood",-1},
+				{"root","FX_gib_blood",-1},
+				{"udoL","FX_gib_blood",-1},
+				{"udoR","FX_gib_blood",-1},
+				{"kolanoL","FX_gib_blood",-1},
+				{"kolanoR","FX_gib_blood",-1},
+				{"stopaL","FX_gib_blood",-1},
+				{"stopaR","FX_gib_blood",-1},
+    },
+	gibShader = "palskinned_bloody",
+    	
+	GibExplosionStrength = 70000,
+	GibExplosionRange = 2.0,
+	GibExplosionDeltaY = -1.0,
+        
+	Hits = {"hit_head","hit_larm","hit_rarm","hit_torso","hit_guts","hit_lleg","hit_rleg"},
+	ragdollJoint = "root",
+	Ambients = {"idle"},
+	walk = {"walk"},
+    run = {"run"},
+--       NearAttacks = {"attack1","attack2","attack3","attack4"},
+       NearAttacks = {"attack1"},
+
+DeathJoints = {
+    'leb',
+    'ramieL',
+    'ramieR',
+    'lokiecL',
+    'lokiecR',
+    'klata1',
+    'klata2',
+    'root',
+    'udoL',
+    'udoR',
+	'kolanoL',
+	'kolanoR',
+	'stopaL',
+	'stopaR',
+	},
+
+
+    RagdollCollisionsGib = {
+        MinStren = 6.0,
+        MinTime = 0.8,
+        Bones = {
+				--[[{"n_l_biodro", "gibSplash", true},
+				{"n_p_biodro", "gibSplash", true},
+				{"r_l_bark", "gibSplash", true},
+				{"r_p_bark", "gibSplash", true},
+				{"r_p_bark_root", "gibSplash", true},
+				{"r_l_bark_root", "gibSplash", true},
+				{"k_szyja", "gibSplash", true},
+				{"gun","weaponlost",false},]]
+			},
+    },
+
+}
+
+o.DeathTimer = 150
+
+o.AiParams = {}
+o.AiParams.aiGoals = {"idle","attack","hunt","hear","runToPlayerVamp" }
+--o.AiParams.aiGoalsWhenBurn = {"idle","attack", "hunt", }
+o.AiParams.viewDistance = 100			-- zasieg widzenia
+o.AiParams.viewAngle = 150				-- kat widzenia
+o.AiParams.viewDistance360 = 200		-- zasieg widzenia z katem widzenia 360 stopni
+    
+o.AiParams.hearing = 1.0				-- zasieg sluchu
+o.AiParams.perception = 1.0				-- szansa uslyszenia halasu
+o.AiParams.walkStep = 7.0
+
+o.AiParams.GuardStill = false			-- true, nie bedzie sie poruszal w trybie guard
+o.AiParams.guardAngle = {0,10}			-- (min, max) kat o jaki sie nie bedzie sie poruszal w "idle"
+o.AiParams.guardAngleRandom = true
+o.AiParams.guardChangePosition = {30,60}-- (min, max) dlugosc pauzy pomiedzy obrotami
+o.AiParams.guardRange = -1				-- max. zasieg patrolu
+o.AiParams.useOnlyWaypointsWhenGuard = false	-- wykorzystuje tylko WayPointy przy chodzeniu w trybie guard
+o.AiParams.stopAfterWalking = 0.5			-- szansa zatrzymania po przejsciu do kolejnego punktu
+o.AiParams.stopAfterWalkingTime = {30,90}	-- (min, max) czas zatrzymania
+
+--o.AiParams.walkArea = ""
+o.AiParams.walkAreaRandom = false
+o.AiParams.WalkAreaWhenAttack = false
+o.AiParams.FinishMovementBeforeAttack = false	-- atakuje dopiero gdy dojdzie do wczesniej zaplanowanego punktu
+
+o.AiParams.changePosAfterFire = 0.84		-- szansa, ze zmieni pozycje po strzale
+
+o.AiParams.delayBetweenAttacks = 0 -- ataki close
+o.AiParams.delayBetweenFarAttacks = 100 -- ataki far podczas dobiegania
+
+
+o.AiParams.moveDisplacement = 5.0
+
+o.AiParams.chanceOfEscapeAfterFire = 0.0	-- szansa, ze moster ucieknie po strzale
+o.AiParams.escapeTime = 120			-- typowy czas ucieczki
+
+o.AiParams.updateSpeed = 0.1
+o.AiParams.alwaysSee = true
+o.AiParams.huntPlayer = true
+    
+o.AiParams.soundAmbientDelay = 8
+
+
+
+o.AiParams.throwAnim = "throw_grenade"
+o.AiParams.throwAmmo = 1
+o.AiParams.throwRangeMin = 5
+o.AiParams.throwRangeMax = 20
+o.AiParams.minDelayBetweenThrow = 0
+o.AiParams.ThrowableItem = "VampZaslona.CItem"
+o.AiParams.throwItemBindTo = "L_nadgarstek"
+o.AiParams.hideMesh = nil
+o.AiParams.throwDistMinus = 0.0
+o.AiParams.throwMaxAngleYawDiff = 30.0
+o.AiParams.throwAngle = 35
+o.AiParams.throwItemBindToOffset = Vector:New(0,0,0.6)
+
+-- DALEKI ATAK - NIEUZYWANY W TEJ POSTACI
+
+o.AiParams.weapon = {
+		bulletsPerShot = 1,
+		maxDist = 0,
+		minDist = 0,
+		spreadAngle = 1.0,
+		damagePerBullet = 15,
+		PO_HitForce = 150,
+		maxYaw = 45,				-- maksymalna odchylka broni lewo/prawo w stos. do kata patrzenia
+		maxPitch = 45,				-- maksymalna odchylka broni gora/dol
+		fireParticle = "HBv2fire",	
+		fireParticleSize = 0.15,
+	}
+o.AiParams.weaponBindPos = "gun"					-- skad wylatuja pociski (i Particle)
+o.AiParams.weaponBindPosShift = Vector:New(0,0,1)
+o.AiParams.DontShoot = true
+
+o.shadow = 128
+o.AiParams.FarAttacks = {"zombieshot",}
+o.burnPFX = "ssburn"
+o.burnPFXSize = 0.15
+
+
+o.AiParams.hideMesh = "MeshShape"
+
+-- BLISKI ATAK
+
+o.AiParams.attackRange = 3.6
+o.AiParams.weaponDamage = 30
+o.AiParams.attackRangeAngle = 55
+
+--
+o.AiParams.findPathSpeed = 0.08      -- domyslnie jest 0.14 (czyli 30 razy na sek. z szansa 0.14 jest wyliczna sciezka do playera)
+
+--------- bieg na gracza i atak -----
+o.AiParams.runToPlayerRun = true
+o.AiParams.runDistance = 5
+o.AiParams.actionDistance = 5 -- default
+o.AiParams.randomizeCollisionAnim = true
+o.AiParams.collisionAnim = {"charge1","charge2","charge3"}
+o.AiParams.attackDist = 
+	{
+	 charge1 = {3,5},
+	 charge2 = {0,3},
+     charge3 = {0,3},     
+	}
+	
+o.AiParams.collisionAnimNoRotAI = {"charge1"}
+
+------------------------------------------

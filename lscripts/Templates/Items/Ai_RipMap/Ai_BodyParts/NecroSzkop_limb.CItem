@@ -1,0 +1,19 @@
+o.Mesh = "polySurfaceShape9" --        "pPlaneShape1"
+o.Pack = "NecroSzkop_limb.dat"
+o.DestroyPack = "NecroSzkop_limb.dat"
+o.Health = 10 				--WYTRZYMALOSC NA STRZAL
+o.Scale = 0.09 				--WIELKOSC
+o.TestDeathZone = true
+o.Timer = 15
+o._NoDestroyCount = true
+--[[
+o.Destroy.AverageDelay = 25
+o.Destroy.AverageVariation = 15
+o.Destroy.Strength = 1 		--ZAKRES WYWALENIA SZCZATEK
+o.Destroy.MinSpeedOnCollision = 13
+o.Destroy.Effect = "gibExplosion"
+o.Destroy.EffectScale = 0.4
+o.Destroy.LifetimeAfterExplosion = 3  	--SZCZATKI PO WYBUCHU
+o.Destroy.PartsNoncollidableWithSelf = true
+
+--]]

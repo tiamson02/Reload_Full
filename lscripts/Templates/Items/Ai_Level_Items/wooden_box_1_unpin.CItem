@@ -1,0 +1,21 @@
+o.Mesh = "wooden_box_1_Shape"
+o.Pack = "wooden_box_1.dat"
+o.DestroyPack = "wooden_box_1_broken.dat"
+o.Health = 40
+o.Scale = 0.5
+o.TestDeathZone = true
+
+o.Destroy.ExplosionStrength = 1
+o.Destroy.ExplosionDamage = 0
+o.Destroy.ExplosionRadius = 0
+o.Destroy.AverageDelay = 1
+o.Destroy.AverageVariation = 0
+o.Destroy.Strength = 50
+
+o.Pinned = false
+
+o.Destroy.MinSpeedOnCollision = 13
+o.Destroy.LifetimeAfterExplosion = 3
+
+o.Destroy.Effect = "explo_drewno"
+o.Destroy.EffectScale = 2

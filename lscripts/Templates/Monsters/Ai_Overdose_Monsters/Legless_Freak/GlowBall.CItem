@@ -1,0 +1,64 @@
+o.Mesh = "pSphereShape1"
+o.Pack = "kamyk.dat"
+o.Scale = 0.5
+o.Timeout = 4*30+5
+
+o.Restitution = 1 -- sprezystosc
+o.Friction = 0.01 -- tarcie
+o.LinearDamping = 0.0  -- tlumienie liniowe
+
+o.Mass = 1
+o.TestDeathZone = true
+o.SoundInWater = "impacts/bulletbig-water"
+
+o.Damage = 20
+o.ExplosionStrength = 500
+o.ExplosionRange    = 6
+o.fxx = 'Legless_freak_handglow'
+o.Health = 1
+
+function o:OnPrecache()
+    Cache:PrecacheParticleFX(self.fxx)
+    Cache:PrecacheParticleFX("Ai_RadiactiveBall_FX")
+end
+-------------------------------------------------------------------------------
+function o:OnCreateEntity()
+
+	self._fx2 = self:BindFX(o.fxx,2)
+    ENTITY.EnableDraw(self._Entity,false)
+
+    self:PO_Create(BodyTypes.Simple,nil,ECollisionGroups.Noncolliding)
+    ENTITY.PO_EnableGravity(self._Entity,false)
+    ENTITY.PO_SetMovedByExplosions(self._Entity, false)
+    ENTITY.PO_SetCollisionGroup(self._Entity, ECollisionGroups.HCGNormalNCWithSelf)
+    ENTITY.EnableCollisions(self._Entity,true)
+
+end
+-------------------------------------------------------------------------------
+function o:Update()
+    self.Timeout = self.Timeout - 1
+    if self.Timeout <= 0 then GObjects:ToKill(self) end
+end
+-------------------------------------------------------------------------------
+function o:OnCollision(x,y,z,nx,ny,nz,e)
+	ENTITY.PO_SetLinearDamping(self._Entity, 1.5)
+    local obj = EntityToObject[e]
+    if obj and self.ObjOwner ~= obj then
+        if obj._Class == "CPlayer" then 
+            obj:OnDamage(5,self.ObjOwner,AttackTypes.Fireball)
+	end
+    end
+
+	WORLD.Explosion2(x,y,z,self.ExplosionStrength,self.ExplosionRange,nil,AttackTypes.Fireball,self.Damage)
+
+        AddPFX("Ai_RadiactiveBall_FX", 1 ,Vector:New(x,y,z))
+	AddPFX("Ai_Blast_warp",1.2,Vector:New(x,y,z))
+    	PlaySound3D('weapons/grenadelauncher/weapon_grenade_explosioncombo',x,y,z,12,36,false)
+    	PlaySound3D('weapons/Ectoplasmer/Radiactiveball/geigerzaehler_blast',x,y,z,12,36,false)
+    	PlaySound3D('weapons/Ectoplasmer/Radiactiveball/Radiactiveball_splitting_'..math.random(1,8),x,y,z,12,36,false)
+
+GObjects:ToKill(self)
+end
+-------------------------------------------------------------------------------
+
+

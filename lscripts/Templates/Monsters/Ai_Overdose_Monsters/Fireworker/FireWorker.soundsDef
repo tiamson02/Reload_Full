@@ -1,0 +1,82 @@
+o.s_SubClass.SoundsDefinitions = {
+	step1 = {
+		samples = {'fire_krok1','fire_krok2'},
+		dist1 = 3,
+		dist2 = 20,
+	},
+	step2 = {
+		samples = {'fire_krok3','fire_krok4'},
+		dist1 = 3,
+		dist2 = 20,
+	},
+
+  at_voice = {
+		samples = {'fire_atvoice1','fire_atvoice2','fire_atvoice3'},
+		dist1 = 10,
+		dist2 = 40,
+	},
+
+	hit = {
+		samples = {'fire_hit1','fire_hit2','fire_hit3','fire_hit4'},
+		dist1 = 30,
+		dist2 = 70,
+	},
+
+	death = {
+		samples = {"fire_death1","fire_death2"},
+		dist1 = 16,
+		dist2 = 60,
+	},
+
+	onAttackOnce = {
+		samples = {"fire_halt1", "fire_halt2", "fire_halt3"},
+		dist1 = 20,
+		dist2 = 50,
+	},
+
+	bodyfalls = {
+		samples = {"offic_bodyfalls",},
+		dist1 = 16,
+		dist2 = 60,
+	},
+
+	swish = {
+		samples = {"fire_swish1",},
+		dist1 = 16,
+		dist2 = 60,
+	},
+
+	fire_fire0 = {
+		samples = {"fire_fire0",},
+		dist1 = 16,
+		dist2 = 60,
+	},
+
+	fire_fire = {
+		samples = {"fire_fire",},
+		dist1 = 16,
+		dist2 = 60,
+	},
+
+	damage = {
+	path = "actor/hellbiker",
+		samples = {"hellb-attack-head-hit"},
+	},
+}
+
+o.s_SubClass.SoundsDefinitionsBindings = {
+		walk   = {
+			{0.0,'PlaySound',"step1"},
+			{0.7,'PlaySound',"step2"},
+		},
+		run   = {
+			{0.0,'PlaySound',"step1"},
+			{0.7,'PlaySound',"step2"},
+		},
+		hit1   = {
+					{0.0,'PlaySoundHit',"hit"},
+				},
+		hit2   = {
+					{0.0,'PlaySoundHit',"hit"},
+				},
+}

@@ -1,0 +1,14 @@
+o.Mesh = "Ai_fl_palm_atest_2sided_00"	-- 0-25
+o.Pack = "Ai_PKHD_fl_Palm_pack.DAT"
+o.Available_Meshes = { "Ai_fl_palm_atest_2sided_00", "Ai_fl_palm_atest_2sided_01", "Meshes 00-25" }
+o.Scale = 0.3
+o.Pinned = true
+o.Create_PO = true
+o.OnInitTemplate = CItem.StdOnInitTemplate
+--=========================================================================
+function o:OnCreateEntity()
+	if self.Create_PO then
+		self:PO_Create(BodyTypes.FromMeshNonConvex,nil,ECollisionGroups.Fixed)
+
+	end
+end

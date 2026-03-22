@@ -1,0 +1,59 @@
+-- usage: GObjects:Add("FloatText"..TempObjName(),Templates["PLeftFloatingText.CProcess"]:TXT())
+--============================================================================
+function o:PostRender(delta)
+	local Text = self.Text
+
+	for i=1, self.NumSpaces do
+		Text = Text.." "
+	end
+	
+	HUD.PrintXY(-1,-1, Text, self.Font, 255,255,255, self.FontSize)
+end
+--============================================================================
+function o:TXT()
+    local p = Clone(self)
+	
+	p.In = 1
+	p.Dur = 2
+	p.Out = 1
+	
+	p._in = p.In
+	p._duration = p.Dur
+	p._out = p.Out
+	
+	p.Text = "The world’s most open and\nadvanced real-time 3D creation tool"
+	local ScreenWidth, ScreenHeight = R3D.ScreenSize()
+	p.Font = "timesbd"
+	p.FontSize = 26
+	HUD.SetFont(p.Font, p.FontSize)
+	local TextWidth = HUD.GetTextWidth(p.Text)
+	local SpaceWidth = HUD.GetTextWidth(" ")
+	
+	p.TotalNumSpaces = (TextWidth / SpaceWidth) + (ScreenWidth / SpaceWidth)
+	p.NumSpaces = p.TotalNumSpaces
+	
+    return p
+end
+--============================================================================
+function o:Tick(delta)
+
+	if self._in > 0 then		
+		self.NumSpaces = self.TotalNumSpaces * self._in / self.In
+		self._in = self._in - delta
+		return
+	end
+
+	if self._duration > 0 then
+		self._duration = self._duration - delta
+		return
+	end
+	
+	if self._out > 0 then
+		self.NumSpaces = self.TotalNumSpaces - (self.TotalNumSpaces * self._out / self.Out)
+		self._out = self._out - delta
+		return
+	end
+	
+	GObjects:ToKill(self)
+end
+--============================================================================

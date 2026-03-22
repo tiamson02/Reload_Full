@@ -1,0 +1,50 @@
+FX_PhantomFireballExplode.Model = "rexplode"
+FX_PhantomFireballExplode.Scale = 3.0
+FX_PhantomFireballExplode.NotCountable = true
+
+FX_PhantomFireballExplode.s_SubClass = 
+{
+    Animations = {  
+        idle        = {0.7},
+    },
+}
+
+function FX_PhantomFireballExplode:OnPrecache()
+	Cache:PrecacheParticleFX("FX_rexp lode1")
+	Cache:PrecacheParticleFX("FX_rexp lodea")
+end
+
+function FX_PhantomFireballExplode:OnCreateEntity()
+    self:BindFX("phantom_fireball",0.5,"e0")
+    self:BindFX("phantom_rexplode",0.35,"e1")
+    self:BindFX("phantom_rexplode",0.45,"e2")
+--[[    self:BindFX("phantom_rexplode",0.45,"e3")
+    self:BindFX("phantom_rexplode",0.35,"e4")
+    self:BindFX("phantom_rexplode",0.35,"e5")
+    self:BindFX("phantom_rexplode",0.45,"e6")
+    self:BindFX("phantom_rexplode",0.35,"e7")
+    self:BindFX("phantom_rexplode",0.35,"e8")
+    self:BindFX("phantom_rexplode",0.45,"e9")
+    self:BindFX("phantom_rexplode",0.35,"e10")
+    self:BindFX("phantom_rexplode",0.35,"e11")
+    self:BindFX("phantom_rexplode",0.45,"e12")
+    self:BindFX("phantom_rexplode",0.35,"e13")
+    self:BindFX("phantom_rexplode",0.35,"e14")
+    self:BindFX("phantom_rexplode",0.45,"e15")
+    self:BindFX("phantom_rexplode",0.35,"e16")	]]--
+end
+
+function FX_PhantomFireballExplode:OnFinishAnim(name)
+    GObjects:ToKill(self)
+end
+
+
+function FX_PhantomFireballExplode:OnEditTick(delta)
+    if INP.Key(Keys.Space) == 1 then
+        self:OnFinishAnim()
+        self:OnCreateEntity()
+        self:ForceAnim(self.Animation,true,nil,0)
+    end
+end
+
+o.Immortal = true

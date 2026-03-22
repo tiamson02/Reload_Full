@@ -1,0 +1,6 @@
+o.Pack = "VampireFire01.dat"
+o.Mesh = "VampireFire01_Shape"
+o.Scale = 0.3
+o.Pinned = true
+o.Immortal = true
+o.TestDeathZone = true

@@ -1,0 +1,20 @@
+o.Mesh = "Stone_v1"
+o.Pack = "Stone_v1.dat"
+o.Scale = 0.000008
+o.Restitution = 0.8 -- sprezystosc
+o.LinearDamping = 18  -- Насколько высоко улетят осколки
+--=======================================================================
+function o:OnPrecache()
+    Cache:PrecacheParticleFX("Ai_PlasmaRifle_FX_sp")
+end
+--=======================================================================
+function o:OnCreateEntity()
+    
+    	self:PO_Create(BodyTypes.Sphere,nil, ECollisionGroups.RagdollSpecial)
+    ENTITY.RemoveFromIntersectionSolver(self._Entity)
+    ENTITY.PO_SetMovedByExplosions(self._Entity, false)
+
+    local pfx = AddPFX('Ai_PlasmaRifle_FX_sp',FRand(0.1,0.2))
+    ENTITY.RegisterChild(self._Entity,pfx)    
+end
+--=======================================================================

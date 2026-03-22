@@ -1,0 +1,9 @@
+o.Scale = 0.3
+o.BaseObj = "CItem"
+o.takeDistance = 1.6
+o.DisableLights = false
+o.takeDistance = 1.7
+o.angularDamping = 0.5
+o.Friction = 2.5
+o.Frozen = false
+o.ToggleUpgrade = true

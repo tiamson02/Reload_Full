@@ -1,0 +1,7 @@
+o.Mesh = "vampire_box_Shape"
+o.Pack = "vampire_box.dat"
+o.Scale = 0.34
+o.Mass = 10000
+o.Health = 10000
+o.Pinned = true
+o.Immortal = true

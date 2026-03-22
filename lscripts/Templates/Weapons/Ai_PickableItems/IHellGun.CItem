@@ -1,0 +1,27 @@
+o.Model = "GRFL_item"
+o.Scale = 0.2
+o.DisabledInVoosh = true
+o.SlotIndex = 8
+--------------------------
+o.StaticModel = false		-- Отключить анимацию
+o.DisableIcon = false		-- Отключить иконку
+--------------------------
+o.takeDistance = 1.8
+o.RespawnTime = Cfg.WeaponRespawnTime
+o.Ammo = 
+{
+    PhantomBlades = 20,
+    NapalmGrenades = 1,
+}
+
+o.s_SubClass.SoundsDefinitions = 
+{
+    path  = "weapons/hellgun",
+    disablePitch = true,
+    pickup = 
+    {
+        samples = {"take-hellgun"},
+        dist1 = 15,
+        dist2 = 50,
+    },
+}

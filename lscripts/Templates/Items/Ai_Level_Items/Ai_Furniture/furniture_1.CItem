@@ -1,0 +1,7 @@
+o.Mesh = "furniture_1Shape"
+o.Pack = "furniture_1.dat"
+o.Scale = 1.0
+o.Mass = 10000
+o.Health = 10000
+o.Pinned = true
+o.Immortal = true

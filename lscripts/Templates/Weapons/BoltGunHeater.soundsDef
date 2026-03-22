@@ -1,0 +1,171 @@
+o.s_SubClass.SoundsDefinitions = 
+{
+    path = "weapons/BoltGunHeater",
+    dist1   = 15,
+    dist2   = 50,
+    disablePitch = true,
+-------------------------------------------------------------------------------------
+-- WeaponRespect
+-----------------------
+    kk2_rotate_bolts_and_pause	= {path = "weapons/Ai_WeaponRespect/kk2", samples = {"kk2_rotate_bolts_and_pause"}},
+
+    kk2_rotate_bolts		= {path = "weapons/Ai_WeaponRespect/kk2", samples = {"kk2_rotate_bolts"}},
+
+    kk2_open_barrel		= {path = "weapons/Ai_WeaponRespect/kk2", samples = {"kk2_open_barrel"}},
+
+    kk2_open_barrel_add		= {path = "weapons/Ai_WeaponRespect/kk2", samples = {"kk2_open_barrel_add"}},
+
+    kkp_prepare_to_open		= {path = "weapons/Ai_WeaponRespect/kk2", samples = {"kkp_prepare_to_open"}},
+
+    kkp_prepare_to_open_add	= {path = "weapons/Ai_WeaponRespect/kk2", samples = {"kkp_prepare_to_open_add"}},
+
+    kk2_reload_show		= {path = "weapons/Ai_WeaponRespect/kk2", samples = {"kk2_reload_show"}},
+
+    kk2_reload_closeDetails	= {path = "weapons/Ai_WeaponRespect/kk2", samples = {"kk2_reload_closeDetails"}},
+
+    kk2_rattle			= {path = "weapons/Ai_WeaponRespect/kk2", samples = {"kk2_rattle"}},
+
+    kk2_cloth_fal_draw_stock	= {path = "weapons/Ai_WeaponRespect/kk2", samples = {"kk2_cloth_fal_draw_stock"}},
+
+    kk2_cloth_holster_start	= {path = "weapons/Ai_WeaponRespect/kk2", samples = {"kk2_cloth_holster_start"}},
+
+    kk2_scope_open		= {path = "weapons/Ai_WeaponRespect/kk2", samples = {"kk2_scope_open"}},
+
+    kk2_scope_close		= {path = "weapons/Ai_WeaponRespect/kk2", samples = {"kk2_scope_close"}},
+
+    kk2_last_stick		= {path = "weapons/Ai_LowAmmo", samples = {"mgun_low_ammo"}},
+
+----------------------
+
+    weapon_generic_Foley	= {path = "weapons/Ai_WeaponRespect", samples = {"weapon_generic_Foley"}},
+
+    weapon_generic_deploy	= {path = "weapons/Ai_WeaponRespect", samples = {"weapon_generic_deploy"}},
+
+----------------------
+
+    kk2_upgrade_rotate_sticks	= {path = "weapons/Ai_WeaponRespect/kk2", samples = {"kk2_upgrade_rotate_sticks_1","kk2_upgrade_rotate_sticks_2","kk2_upgrade_rotate_sticks_3","kk2_upgrade_rotate_sticks_4","kk2_upgrade_rotate_sticks_5","kk2_upgrade_rotate_sticks_6","kk2_upgrade_rotate_sticks_7","kk2_upgrade_rotate_sticks_8","kk2_upgrade_rotate_sticks_9","kk2_upgrade_rotate_sticks_10"}},
+
+    kk2_upgrade_prepare_charge	= {path = "weapons/Ai_WeaponRespect/kk2", samples = {"kk2_upgrade_prepare_charge_1","kk2_upgrade_prepare_charge_2","kk2_upgrade_prepare_charge_3"}},
+
+--------------------------------------------------
+-- Upgrade Fire
+-----------------
+
+    Boltgun_boltstack_prepare = 
+    {
+        path = "weapons/BoltGunHeater/BoltGun_Upgrade",
+        samples = {"Boltgun_boltstack_prepare_1","Boltgun_boltstack_prepare_2","Boltgun_boltstack_prepare_3","Boltgun_boltstack_prepare_4","Boltgun_boltstack_prepare_5","Boltgun_boltstack_prepare_6"},
+    },
+
+    Boltgun_boltstack_open = 
+    {
+        path = "weapons/BoltGunHeater/BoltGun_Upgrade",
+        samples = {"Boltgun_boltstack_open_1","Boltgun_boltstack_open_2","Boltgun_boltstack_open_3","Boltgun_boltstack_open_4","Boltgun_boltstack_open_5","Boltgun_boltstack_open_6"},
+    },
+
+    Boltgun_upgr_charge = 
+    {
+        path = "weapons/BoltGunHeater/BoltGun_Upgrade",
+        samples = {"Boltgun_upgr_charge_1","Boltgun_upgr_charge_2","Boltgun_upgr_charge_3"},
+    },
+
+    Boltgun_upgr_shot = 
+    {
+        path = "weapons/BoltGunHeater/BoltGun_Upgrade",
+        samples = {"Boltgun_upgr_shot_1","Boltgun_upgr_shot_2","Boltgun_upgr_shot_3","Boltgun_upgr_shot_4","Boltgun_upgr_shot_5"},
+    },
+
+    Boltgun_additional_shot = 
+    {
+        path = "weapons/BoltGunHeater/BoltGun_Upgrade",
+        samples = {"Boltgun_additional_shot_1","Boltgun_additional_shot_2","Boltgun_additional_shot_3","Boltgun_additional_shot_4","Boltgun_additional_shot_5"},
+    },
+
+    Boltgun_upgr_aftershot = 
+    {
+        path = "weapons/BoltGunHeater/BoltGun_Upgrade",
+        samples = {"Boltgun_upgr_aftershot_1","Boltgun_upgr_aftershot_2","Boltgun_upgr_aftershot_3","Boltgun_upgr_aftershot_4"},
+    },
+
+    kk2_upgr_aftershot_rotate_bolts_left = 
+    {
+        path = "weapons/BoltGunHeater/BoltGun_Upgrade",
+        samples = {"kk2_upgr_aftershot_rotate_bolts_left"},
+    },
+
+    kk2_Upgr_rotate_bolts_and_stop = 
+    {
+        path = "weapons/BoltGunHeater/BoltGun_Upgrade",
+        samples = {"kk2_Upgr_rotate_bolts_and_stop"},
+    },
+----------------------- 
+    Boltgun_upgr_change = 
+    {
+        path = "weapons/BoltGunHeater/BoltGun_Upgrade",
+        samples = {"Boltgun_upgr_change_1","Boltgun_upgr_change_2","Boltgun_upgr_change_3"},
+    },
+
+    Boltgun_upgr_Startchange = 
+    {
+        path = "weapons/BoltGunHeater/BoltGun_Upgrade",
+        samples = {"Boltgun_upgr_Startchange_1","Boltgun_upgr_Startchange_2","Boltgun_upgr_Startchange_3","Boltgun_upgr_Startchange_4","Boltgun_upgr_Startchange_5","Boltgun_upgr_Startchange_6"},
+    },
+
+    Boltgun_upgr_changeClose = 
+    {
+        path = "weapons/BoltGunHeater/BoltGun_Upgrade",
+        samples = {"Boltgun_upgr_changeClose_1","Boltgun_upgr_changeClose_2","Boltgun_upgr_changeClose_3"},
+    },
+--------------------------------------------------
+-- Fire
+-----------------
+    bolt_shot = 
+    {
+        samples = {"weapon_bolt-shoot1","weapon_bolt-shoot2","weapon_bolt-shoot3"},
+    },
+    bolt_reload = 
+    {
+        samples = {"weapon_bolt_reload"},
+    },
+-------------------------
+-- Alt Fire
+-----------------
+    heater_shot = 
+    {
+        samples = {"weapon_heater_fire"},
+    },
+    heater_bounce = 
+    {
+        disablePitch = false,
+        samples = {"weapon_heater-bounce1","weapon_heater-bounce2"},
+    },
+    heater_explosion = 
+    {
+        disablePitch = false,
+        samples = {"weapon_heater-explosion1","weapon_heater-explosion2","weapon_heater-explosion3"},
+    },
+----------------------------------
+-- Others
+-------------------
+    out_of_ammo = 
+    {
+        path = "weapons/assault-rifle",
+        samples = {"weapon_rifle_empty"},
+    },
+
+    low_ammo = 
+    {
+    path = "weapons/Ai_LowAmmo",
+        samples = {"bgun_low_ammo"}
+    },
+
+    zoom_in = 
+    {
+        samples = {"zoom-in"},
+    },
+
+    zoom_loop = 
+    {
+        samples = {"zoom-loop"},
+    },
+}

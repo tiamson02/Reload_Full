@@ -1,0 +1,23 @@
+o.Mesh = "big_wooden_box3_Shape"
+o.Pack = "big_wooden_box_3.dat"
+o.DestroyPack = "big_wooden_box_3_broken.dat"
+o.Health = 75
+o.Scale = 0.3
+o.TestDeathZone = true
+
+o.Destroy.ExplosionStrength = 1
+o.Destroy.ExplosionDamage = 0
+o.Destroy.ExplosionRadius = 0
+o.Destroy.AverageDelay = 1
+o.Destroy.AverageVariation = 0
+o.Destroy.Strength = 50
+o.Destroy.MinSpeedOnCollision = 13
+o.Destroy.LifetimeAfterExplosion = 3
+
+o.Pinned = false
+
+o.Destroy.Effect = "explo_drewno"
+o.Destroy.EffectScale = 1
+
+--o.Destroy.ThrowItem = {"Ammo_Railgun_Big.CItem"}
+--o.Destroy.ThrowItemCount = 2

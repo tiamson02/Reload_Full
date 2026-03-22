@@ -1,0 +1,15 @@
+--function CActor:BindFX(name,scale,nil,{ox,oy,oz}, {rx, ry, rz)
+o.s_SubClass.bindFX = {
+            {"VampireArtifact_4_flare",0.6,"dupa", {0, 0, 0}, {0,0,0}}, 
+            {"VampireArtifact_4_trail",0.8,"partikl1", {0, 0, 0}, {0,0,0}}, 
+            {"VampireArtifact_4_trail",0.8,"partikl2", {0, 0, 0}, {0,0,0}},
+            {"VampireArtifact_4_trail",0.8,"partikl3", {0, 0, 0}, {0,0,0}},
+            {"VampireArtifact_4_trail",0.8,"partikl4", {0, 0, 0}, {0,0,0}},            
+        
+            {"Fireplace_full",0.1,"partikl1", {0, 0, 0}, {0,0,0}}, 
+            {"Fireplace_full",0.1,"partikl2", {0, 0, 0}, {0,0,0}}, 
+            {"Fireplace_full",0.1,"partikl3", {0, 0, 0}, {0,0,0}},
+            {"Fireplace_full",0.1,"partikl4", {0, 0, 0}, {0,0,0}}, 
+
+            {"Ai_Artifact_effect_Fire_FX",0.2,"ROOT", {0, 0, 0}, {0,0,0}},
+}

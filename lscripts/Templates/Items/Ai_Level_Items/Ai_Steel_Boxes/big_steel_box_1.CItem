@@ -1,0 +1,8 @@
+o.Mesh = "big_steel_box_Shape"
+o.Pack = "big_steel_box_1.dat"
+o.Scale = 0.3
+o.TestDeathZone = true
+
+o.Pinned = true
+
+

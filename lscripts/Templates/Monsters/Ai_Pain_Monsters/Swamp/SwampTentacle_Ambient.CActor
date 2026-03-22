@@ -1,0 +1,26 @@
+o.BaseObj = "SwampTentacle.CActor"
+o.Scale = 15.0
+o.Immortal = true
+o.NotCountable = true
+
+o.s_SubClass.Animations = {
+        atak1   = {1.0,false,{
+						{0.35,'FootFX','joint8'},
+						{1.6,'PlaySound',{'swamp-macka-swish',},30,120,},
+						{2.0,'PlaySound',{'swamp-macka-hit',},30,120,},
+						{4.3,'FootFX','joint8'},
+					}, 0.0},
+        atak2   = {1.1,false, {
+						{0.4,'FootFX','joint8'},
+						{3.1,'PlaySound',{'swamp-macka-swish',},30,120,},
+						{3.4,'PlaySound',{'swamp-macka-hit',},30,120,},
+						{5.4,'FootFX','joint8'},
+					}, 0.0},
+        atak3   = {1.2,false, {
+						{0.35,'FootFX','joint8'},
+   						{3.2,'PlaySound',{'swamp-macka-swish',},30,120,},
+						{3.5,'PlaySound',{'swamp-macka-hit',},30,120,},
+						{5.2,'FootFX','joint8'},
+					}, 0.0},
+        }
+o.AiParams.damage = 25

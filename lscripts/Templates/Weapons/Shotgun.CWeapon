@@ -1,0 +1,277 @@
+o.Scale = 0.75
+o.Pos = Vector:New(0.2, -0.7, -0.7)
+o.Ang = Vector:New(0, -1.5, -0.16)
+o.WidescreenPos = Vector:New(0.2, -0.7, -0.84)
+o.WidescreenAng = Vector:New(0, -1.5, -0.16)
+o.SecondaryIdle = true
+o.randomIdleNum = 2
+o.BoneDelay = "joint13"
+o.upAngleWhenShot = 0.2
+o.backTimeAfterShot = 0.5
+o.maxHorizontalDisplace = 0.1
+o.UpTimeAfterShot = 0.07
+o.s_SubClass = {
+  ShotCamMove = 0.25,
+  ShotCamRotate = 0.25,
+  FireTimeout = FRand(20, 22),
+  UpgrFireTimeout = 48,
+  AltFireTimeout = 1.45 * 30,
+  Ammolimit = 1,
+  FireRange = 55,
+  HowManyPellets = 15,
+  HowManyPelletsUpgr = 25,
+  FireRadius = 5,
+  PelletDamage = 8,
+  TracerSpeed = 70,
+  TracerMinRange = -8,
+  TracerMaxRange = 8,
+  FrozenTime = 5,
+  FrozenFadeInTime = 1.5,
+  FrozenFadeOutTime = 1.5,
+  IceBulletSpeed = 50,
+  EnemyThrowBack = 200,
+  EnemyThrowUp = 100,
+  PhysicsImpulse = 200,
+  Animations = {
+    idle = {1, 0.2},
+    idle1 = {
+      0.8,
+      0.1,
+      {
+        {
+          0.1,
+          "Snd2D",
+          "weapon_generic_start"
+        },
+        {
+          1.9,
+          "Snd2D",
+          "weapon_generic_handle"
+        },
+        {
+          3,
+          "Snd2D",
+          "weapon_generic_back"
+        }
+      }
+    },
+    idle2 = {
+      0.8,
+      0.1,
+      {
+        {
+          0.1,
+          "Snd2D",
+          "weapon_generic_Draw"
+        },
+        {
+          4.5,
+          "Snd2D",
+          "weapon_generic_back"
+        }
+      }
+    },
+    walk = {1, 0.2},
+    shot_1 = {1, 0.1},
+    shot_2 = {1.1, 0.1},
+    shot_3 = {1, 0.1},
+    ReloadAmmo = {
+      1,
+      0.2,
+      {
+        {
+          0.15,
+          "Snd2D",
+          "Upgrade_reload"
+        },
+        {0.3, "DropShell"}
+      }
+    },
+    Upgrshot_1 = {
+      1,
+      -0.1,
+      {
+        {
+          0.65,
+          "Snd2D",
+          "Upgrade_reload"
+        },
+        {0.8, "DropShell"},
+        {0.85, "DropShell"}
+      }
+    },
+    Upgrshot_2 = {
+      1,
+      -0.1,
+      {
+        {
+          0.65,
+          "Snd2D",
+          "Upgrade_reload"
+        },
+        {0.8, "DropShell"},
+        {0.85, "DropShell"}
+      }
+    },
+    Upgrshot_3 = {
+      1,
+      -0.1,
+      {
+        {
+          0.65,
+          "Snd2D",
+          "Upgrade_reload"
+        },
+        {0.8, "DropShell"},
+        {0.85, "DropShell"}
+      }
+    },
+    Upgrshot_4 = {
+      1,
+      -0.1,
+      {
+        {
+          0.65,
+          "Snd2D",
+          "Upgrade_reload"
+        },
+        {0.8, "DropShell"},
+        {0.85, "DropShell"}
+      }
+    },
+    Upgrshot_5 = {
+      1,
+      -0.1,
+      {
+        {
+          0.65,
+          "Snd2D",
+          "Upgrade_reload"
+        },
+        {0.8, "DropShell"},
+        {0.85, "DropShell"}
+      }
+    },
+    iceshot = {0.7, 0},
+    changefiremode = {
+      1.6,
+      0,
+      {
+        {
+          0.01,
+          "Snd2D",
+          "Upgrade_change_start"
+        },
+        {
+          0.6,
+          "Snd2D",
+          "Upgrade_change_end"
+        }
+      }
+    },
+    respect = {
+      1,
+      0.1,
+      {
+        {
+          0.2,
+          "Snd2D",
+          "asg_magdraw"
+        },
+        {
+          0.8,
+          "Snd2D",
+          "asg_cylinders_off"
+        },
+        {
+          1.6,
+          "Snd2D",
+          "asg_barrels_ready"
+        },
+        {
+          1.7,
+          "Snd2D",
+          "asg_kuler"
+        },
+        {
+          2.1,
+          "Snd2D",
+          "asg_Foley"
+        },
+        {
+          2.7,
+          "Snd2D",
+          "asg_cylinders_ready"
+        },
+        {
+          2.7,
+          "Snd2D",
+          "asg_cylinders_F"
+        },
+        {
+          3.1,
+          "Snd2D",
+          "asg_freezer_detail"
+        },
+        {
+          3.9,
+          "Snd2D",
+          "asg_freezer_close"
+        },
+        {
+          4.6,
+          "Snd2D",
+          "asg_show"
+        },
+        {
+          4.7,
+          "Snd2D",
+          "asg_foley_end"
+        }
+      }
+    },
+    respectUpgrade = {
+      0.9,
+      0.1,
+      {
+        {
+          0.3,
+          "Snd2D",
+          "asg_foley_end"
+        },
+        {
+          1.2,
+          "Snd2D",
+          "asg_Foley"
+        },
+        {
+          1.3,
+          "Snd2D",
+          "asg_freezer_detail"
+        },
+        {
+          1.6,
+          "Snd2D",
+          "asg_barrels_ready"
+        },
+        {
+          2.8,
+          "Snd2D",
+          "asg_Foley"
+        },
+        {
+          4,
+          "Snd2D",
+          "Upgrade_reload"
+        },
+        {4.3, "DropShell"},
+        {4.35, "DropShell"},
+        {
+          4.9,
+          "Snd2D",
+          "asg_magdraw"
+        }
+      }
+    }
+  }
+}

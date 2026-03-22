@@ -1,0 +1,44 @@
+o.BaseObj = "Energy.CItem"
+o.HPadd = 1
+o.TimeToLive = 10 * 30
+--============================================================================
+function o:OnCreateEntity()
+    self:BindFX("energy_blue",0.2,"e1")
+    self:BindFX("energy_blue",0.2,"e2")
+    self:BindFX("energy_blue",0.2,"e3")
+    self:BindFX("energy_blue",0.2,"e4")
+    self:BindFX("energy_blue",0.2,"e5")
+    self:BindFX("energy_blue",0.2,"e6")
+    self.TimeToLive = self.TimeToLive * Game.SoulStayFactor
+    self.takeDistance = self.SoulTakeDistance + Game.SoulCatchDistance
+    self._velocity = 0
+end
+--===========================================================================
+function o:OnTake(player)
+	local dist = self.Pos:Dist(PX,PY+1,PZ)
+
+	if Game.SoulCatchDistance > 0 and dist > self.SoulTakeDistance then
+		self._enableSoulCatch = true
+		return true
+	end
+    if not player then return end
+	if Game.GMode == GModes.SingleGame and Game.GHero == GModes.Belial and Game.lastchat and Game.lastchat + 350 < Game.currentTime and math.random(100)<25 then
+		Game.lastchat=Game.currentTime
+		PlaySound2D("Heroes/Belial/Chat_ingame/Other/Belial_ingame_SoulCache_"..math.random(1,3),Cfg.chatvolume,nil,true)
+	end
+    player.Health = player.Health + self.HPadd * Game.SoulHealthFactor
+    player.SoulsCount = player.SoulsCount + 1
+    player.TotalSoulsCount = player.TotalSoulsCount + 1
+---------------------------------------------
+	local profile = Game:GetProfile()
+	if not profile.Achievement_Soul_Absorber then
+		profile.AchievCounter_Soul_Absorber_Num = profile.AchievCounter_Soul_Absorber_Num + 1
+	end
+---------------------------------------------
+    player:PickupFX()
+    Templates["Energy.CItem"]:Snd2D("pickup")
+	Game.FlashDemon = true
+------------
+	AddAction({{"TLight:'IceBall', PX, PY+2, PZ, 0, 0.1, 0.2, false, nil, nil, nil, 4, 1"}})
+------------
+end

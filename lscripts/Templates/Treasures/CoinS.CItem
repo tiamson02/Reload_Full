@@ -1,0 +1,8 @@
+o.BaseObj = "CoinG.CItem"
+o.Mesh = "_m_trans2_m_trans2"
+o.Pack = "moneta_srebrna.dat"
+
+o.Scale = 1.1
+
+o.Value = 1
+

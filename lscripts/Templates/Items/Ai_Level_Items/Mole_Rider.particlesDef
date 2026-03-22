@@ -1,0 +1,19 @@
+--function CActor:BindFX(name,scale,joint,ox,oy,oz, rotateWithJoint, rx, ry, rz)
+o.s_SubClass.bindFX = {
+	{"energy_bluemole", 0.4, nil,{4.88,0,17}},
+	{"energy_bluemole", 0.4, nil,{4.88,0,16}},
+	{"energy_bluemole", 0.4, nil,{4.88,0,15}},
+	
+	{"energy_bluemole", 0.4, nil,{-4.88,0,17}},
+	{"energy_bluemole", 0.4, nil,{-4.88,0,16}},
+	{"energy_bluemole", 0.4, nil,{-4.88,0,15}},
+	
+	{"energy_bluemole", 0.4, nil,{4.88,0,-1}},
+	{"energy_bluemole", 0.4, nil,{4.88,0,-2}},
+	{"energy_bluemole", 0.4, nil,{4.88,0,-3}},
+	
+	{"energy_bluemole", 0.4, nil,{-4.88,0,-1}},
+	{"energy_bluemole", 0.4, nil,{-4.88,0,-2}},
+	{"energy_bluemole", 0.4, nil,{-4.88,0,-3}},
+}
+ 

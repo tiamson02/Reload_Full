@@ -1,0 +1,845 @@
+o.s_Editor.Skin_Vampire = { "ComboBox", {"Vampire_atlas_add","Vampire_WhiteSkin","Vampire_General_Skin","Vampire_Elite_Skin"} }
+--================================
+o.Model = "Vampire"
+o.Scale = 1.0
+o.Health = 200
+o.CreatePO = true
+o.WalkSpeed = 1.5
+o.RunSpeed = 1.4
+o.RotateSpeed = 25
+o.stakeCanHitNotLinkedJoint = true
+o._dontPinStake = true
+--------------------------------------------------
+o._StartSkin = "Vampire_atlas_add"
+o.Skin_Vampire = "Vampire_WhiteSkin"
+--------------------------------------------------
+o.throwHeart = false
+
+o.AttackActors = false
+o.Animation = "idle"
+o.enableGibWhenHPBelow = -120
+--o.minimumTimeBetweenHitAnimation = 2*30
+o.DamageToPlayHit = 100
+o.MeleeAlwaysHit = true
+o._burnBurn = 0
+
+o.CantBeNailed = true
+
+o.CanBeWired = true
+--========================= Edit Actor Meshes ===========
+------------- Body
+o.OtherMeshes.glowaShape 		= true	-- голова вампира
+o.OtherMeshes.klataShape 		= true	-- Грудь
+o.OtherMeshes.brzuchShape	 	= true	-- Нижняя часть тела (пояс)
+o.OtherMeshes.reka_lewa 		= true	-- Левая рука
+o.OtherMeshes.reka_prawa 		= true	-- Правая рука
+o.OtherMeshes.noga_lewa			= true	-- Левая нога
+o.OtherMeshes.noga_prawa 		= true	-- Правая нога
+------------- ammunition
+o.OtherMeshes.ladownica1Shape		= false	-- подсумок 1
+o.OtherMeshes.ladownica2Shape		= false	-- подсумок 2
+o.OtherMeshes.LadownicaJakCholera	= true	-- подсумок 3
+o.OtherMeshes.pleacakShape 		= true	-- Сумка на спине
+o.OtherMeshes.szableShape 		= true	-- Клинок на левой руке
+o.OtherMeshes.szable1Shape		= true	-- Клинок на правой руке
+------------- weapons
+o.OtherMeshes.MeshShape			= false	-- Держит в руке пистолет
+o.OtherMeshes.granatnikShape 		= false	-- Держит в руке лезвие вампиров (ракетница)
+--=======================================================
+o.s_Physics = {
+    BodyType = BodyTypes.Fatter,
+    Mass     = 120,
+}
+
+o.s_SubClass = {
+    AfterPossesion = "Vampire",
+    rotateHead = 3.1415 * 0.1,			-- zakres
+    rotateHeadBone = "szyja",
+    rotateHeadMaxSpeed = 0.2,
+    SoundDir = "Vampire",
+	
+	BurnJoints= {
+    "P_kolano",
+    "L_kolano",
+    "P_kostka",
+
+    "L_kostka",
+    "szyja",
+    "klata",
+
+    "P_lokiec",
+    "L_lokiec",
+    "L_duzy1",
+    
+    "P_duzy1",
+    },
+
+	Drops =
+    {        
+        
+        {
+            item             = "Orb_Health",
+            fromJoint        =  "ROOT",
+            chanse           = 60,
+			number = {1, 2},
+        },  
+ 
+    },
+
+    OnHitReaction = {
+        {
+            In = { "P_nadgarstek" , "L_nadgarstek" , "L_lokiec" , "P_lokiec" },
+            --Sounds = { "$/actor/maso/maso_hit_impact1" , "$/actor/maso/maso_hit_impact2" },
+            SoundDist1 = 22,
+            SoundDist2 = 52,
+            SkipDmg = true,
+            Particle = {
+                Name = "RifleHitWall",
+                Scale = 0.2,
+            },
+        },
+    },    
+    
+Animations = {
+		crouch    = {1.0, false},
+        melee_hit1  = {0.3, 0.2},
+        jump_start  = {0.4, 0.2},
+        melee_hit2  = {0.4, 0.2},
+        melee_hit3  = {0.4, 0.2},
+        melee_hit4  = {0.4, 0.2},
+        melee_hit5  = {0.5, 0.2},
+		hit_Head    = {1.0, false, {
+						{0.1,'PlaySoundHit',"hit_metal"},
+                                                {0.1,'PlaySoundHit',"hit"},
+                                            },0.2,true},
+		hit_Chest    = {1.0, false, {
+						{0.1,'PlaySoundHit',"hit_metal"},
+                                                {0.1,'PlaySoundHit',"hit"},
+                                            },0.2,true},
+		hit_Hearth    = {1.0, false, {
+						{0.1,'PlaySoundHit',"hit_metal"},
+                                                {0.1,'PlaySoundHit',"hit"},
+                                            },0.2,true},
+                                            
+		hit_klata1    = {1.0, MC.ETransX + MC.ETransZ, {
+						{0.1,'PlaySoundHit',"hit_metal"},
+                                                {0.1,'PlaySoundHit',"hit"},
+                                            },0.2,true},
+                                            
+		hit_klata2    = {1.0, MC.ETransX + MC.ETransZ, {
+						{0.1,'PlaySoundHit',"hit_metal"},
+                                                {0.1,'PlaySoundHit',"hit"},
+                                            },0.2,true},                                            
+                                            
+		hit_ramie_l    = {1.0, MC.ETransX + MC.ETransZ, {
+						{0.1,'PlaySoundHit',"hit_metal"},
+                                                {0.1,'PlaySoundHit',"hit"},
+                                            },0.2,true},
+
+		hit_ramie_p    = {1.0, MC.ETransX + MC.ETransZ, {
+						{0.1,'PlaySoundHit',"hit_metal"},
+                                                {0.1,'PlaySoundHit',"hit"},
+                                            },0.2,true},
+
+		hit_noga_l    = {0.7, MC.ETransX + MC.ETransZ, {
+						{0.1,'PlaySoundHit',"hit_metal"},
+                                                {0.1,'PlaySoundHit',"hit"},
+                                            },0.2,true},
+                                            
+		hit_left_arm_1   = {1.2, MC.ETransX + MC.ETransZ, {
+						{0.1,'PlaySoundHit',"hit_metal"},
+                                                {0.1,'PlaySoundHit',"hit"},
+                                            },0.2,true},      
+
+		hit_left_arm_2   = {1.2, MC.ETransX + MC.ETransZ, {
+						{0.1,'PlaySoundHit',"hit_metal"},
+                                                {0.1,'PlaySoundHit',"hit"},
+                                            },0.2,true},                                              
+
+		hit_left_leg_1   = {1.2, MC.ETransX + MC.ETransZ, {
+						{0.1,'PlaySoundHit',"hit_metal"},
+                                                {0.1,'PlaySoundHit',"hit"},
+                                            },0.2,true},  
+                                            
+		hit_left_leg_2   = {1.2, MC.ETransX + MC.ETransZ, {
+						{0.1,'PlaySoundHit',"hit_metal"},
+                                                {0.1,'PlaySoundHit',"hit"},
+                                            },0.2,true},              
+
+		hit_head_1   = {1.2, MC.ETransX + MC.ETransZ, {
+						{0.1,'PlaySoundHit',"hit_metal"},
+                                                {0.1,'PlaySoundHit',"hit"},
+                                            },0.2,true},                                              
+
+		hit_head_2   = {1.2, MC.ETransX + MC.ETransZ, {
+						{0.1,'PlaySoundHit',"hit_metal"},
+                                                {0.1,'PlaySoundHit',"hit"},
+                                            },0.2,true},     
+
+		hit_right_arm_1   = {1.2, MC.ETransX + MC.ETransZ, {
+						{0.1,'PlaySoundHit',"hit_metal"},
+                                                {0.1,'PlaySoundHit',"hit"},
+                                            },0.2,true},      
+
+		hit_right_arm_2   = {1.2, MC.ETransX + MC.ETransZ, {
+						{0.1,'PlaySoundHit',"hit_metal"},
+                                                {0.1,'PlaySoundHit',"hit"},
+                                            },0.2,true},                                              
+
+		hit_right_leg_1   = {1.2, MC.ETransX + MC.ETransZ, {
+						{0.1,'PlaySoundHit',"hit_metal"},
+                                                {0.1,'PlaySoundHit',"hit"},
+                                            },0.2,true},  
+                                            
+		hit_right_leg_2   = {1.2, MC.ETransX + MC.ETransZ, {
+						{0.1,'PlaySoundHit',"hit_metal"},
+                                                {0.1,'PlaySoundHit',"hit"},
+                                            },0.2,true}, 
+
+		hit_stomach_1   = {1.2, MC.ETransX + MC.ETransZ, {
+						{0.1,'PlaySoundHit',"hit_metal"},
+                                                {0.1,'PlaySoundHit',"hit"},
+                                            },0.2,true},                                              
+
+        hit_stomach_2   = {1.2, MC.ETransX + MC.ETransZ, {
+						{0.1,'PlaySoundHit',"hit_metal"},
+                                                {0.1,'PlaySoundHit',"hit"},
+                                            },0.2,true},                                              
+
+		hit_torso_1   = {1.2, MC.ETransX + MC.ETransZ, {
+						{0.1,'PlaySoundHit',"hit_metal"},
+                                                {0.1,'PlaySoundHit',"hit"},
+                                            },0.2,true},    
+
+		hit_torso_2   = {1.2, MC.ETransX + MC.ETransZ, {
+						{0.1,'PlaySoundHit',"hit_metal"},
+                                                {0.1,'PlaySoundHit',"hit"},
+                                            },0.2,true},                                            
+
+		walk  = {0.7, MC.ETransX + MC.ETransZ, {
+                        {0.0,'PlaySound',"step1"},
+						{0.4,'PlaySound',"step2"},
+                    },0.2,true},
+					
+		teleport_out  = {0.7, MC.ETransX + MC.ETransZ, {
+                    },0.2,true},
+                    
+		run     = {0.9, MC.ETransX + MC.ETransZ, {
+                        {0.0,'PlaySound',"step1"},
+						{0.4,'PlaySound',"step2"},
+                    },0.2,true},
+                    
+		run2     = {1.0, MC.ETransX + MC.ETransZ, {
+                        {0.0,'PlaySound',"step1"},
+						{0.4,'PlaySound',"step2"},
+                    },0.2,true}, 
+
+		charge1     = {1.2, MC.ETransX + MC.ETransZ, {
+                        {1.2,'PlaySound',"charge1"},
+                        {1.2,'PlaySound',"voice"},
+                       {1.5,'damage'},
+                    },0.2,true},        
+
+		charge2     = {1.2, MC.ETransX + MC.ETransZ, {
+                        {1.2,'PlaySound',"charge1"}, -- to samo co 1
+                        {1.2,'PlaySound',"voice"},
+                       {1.3,'damage'},
+                    },0.2,true}, 
+
+		charge3     = {1.2, MC.ETransX + MC.ETransZ, {
+                        {1.2,'PlaySound',"charge1"}, -- to samo co 1
+                        {1.2,'PlaySound',"voice"},
+                       {1.3,'damage'},
+                    },0.2,true}, 
+
+		charge4     = {1.2, MC.ETransX + MC.ETransZ, {
+                        {1.3,'PlaySound',"charge1"}, -- to samo co 1
+                        {1.3,'PlaySound',"voice"},
+                       {1.5,'damage'},
+                    },0.2,true}, 
+
+		charge5     = {1.2, MC.ETransX + MC.ETransZ, {
+                        {0.6,'PlaySound',"charge5"},
+                        {0.6,'PlaySound',"voice"},
+                       {1.3,'damage'},
+                    },0.2,true},    
+
+		charge6     = {1.2, MC.ETransX + MC.ETransZ, {
+                        {0.6,'PlaySound',"charge6"},
+                        {0.6,'PlaySound',"voice"},
+                       {1.3,'damage'},
+                    },0.2,true},              
+
+		charge7     = {1.2, MC.ETransX + MC.ETransZ, {
+                        {0.2,'PlaySound',"charge7"},
+                        {0.2,'PlaySound',"voice"},
+                       {0.7,'damage'},
+                       {1.5,'damage'},
+                    },0.2,true},
+
+		charge8     = {1.2, MC.ETransX + MC.ETransZ, {
+                        {0.2,'PlaySound',"charge8"},
+                        {0.2,'PlaySound',"voice"},
+                       {1.2,'damage'},
+                    },0.2,true}, 
+
+		charge9     = {1.2, MC.ETransX + MC.ETransZ, {
+                        {0.6,'PlaySound',"charge8"}, -- to samo co 8
+                        {0.6,'PlaySound',"voice"},
+                       {1.1,'damage'},
+                    },0.2,true}, 
+
+		charge10     = {1.2, MC.ETransX + MC.ETransZ, {
+                        {0.6,'PlaySound',"charge8"}, -- to samo co 8
+                        {0.6,'PlaySound',"voice"},
+                       {1.3,'damage'},
+                    },0.2,true},                     
+    
+		melee1     = {1.3, MC.ETransX + MC.ETransZ, {
+                       {0.7,'damage'},
+                        {0.6,'PlaySound',"voice"},
+                    },0.2,true}, 
+    
+		melee2     = {1.3, MC.ETransX + MC.ETransZ, {
+                        {0.6,'PlaySound',"voice"},
+                       {0.4,'damage'},
+                    },0.2,true}, 
+
+    
+		melee3     = {1.3, MC.ETransX + MC.ETransZ, {
+                        {0.6,'PlaySound',"voice"},
+                       {0.8,'damage'},
+                    },0.2,true}, 
+
+    
+		melee4     = {1.3, MC.ETransX + MC.ETransZ, {
+                       {0.6,'damage'},
+                        {0.6,'PlaySound',"voice"},
+                    },0.2,true}, 
+
+    
+		melee5     = {1.3, MC.ETransX + MC.ETransZ, {
+                        {0.6,'PlaySound',"voice"},
+                       {0.7,'damage'},
+                    },0.2,true},              
+
+		kick_left1     = {1.8, MC.ETransX + MC.ETransZ, {
+			{0.2,'PlaySound',"kick_left1"},
+                        {0.2,'PlaySound',"voice"},
+                       {0.7,'damage'},
+                    },0.2,true},  
+
+		kick_left2     = {1.8, MC.ETransX + MC.ETransZ, {
+			{0.2,'PlaySound',"kick_left2"},
+                        {0.2,'PlaySound',"voice"},
+                       {0.6,'damage'},
+                    },0.2,true},                       
+                    
+		kick_right1     = {1.5, MC.ETransX + MC.ETransZ, {
+			{0.2,'PlaySound',"kick_right1"},
+                        {0.2,'PlaySound',"voice"},
+                       {0.4,'damage'},
+                    },0.2,true},                       
+
+		kick_right2     = {1.5, MC.ETransX + MC.ETransZ, {
+			{0.2,'PlaySound',"kick_right2"},
+                        {0.2,'PlaySound',"voice"},
+                       {0.5,'damage'},
+                    },0.2,true},                       
+
+    		kick_right3     = {1.8, MC.ETransX + MC.ETransZ, {
+			{0.2,'PlaySound',"kick_right3"},
+                        {0.2,'PlaySound',"voice"},
+                       {0.6,'damage'},
+                    },0.2,true},                       
+
+    		kick_right4     = {1.5, MC.ETransX + MC.ETransZ, {
+			{0.2,'PlaySound',"kick_left2"}, -- bo prawie to samo co kick_right4
+                        {0.2,'PlaySound',"voice"},
+                       {0.7,'damage'},
+                    },0.2,true}, 
+
+    		kick_twisted1     = {1.2, MC.ETransX + MC.ETransZ, {
+			{0.2,'PlaySound',"kick_left2"},
+                        {0.2,'PlaySound',"voice"},
+                       {0.4,'damage'},
+                    },0.2,true},  
+
+    		kick_twisted2     = {1.2, MC.ETransX + MC.ETransZ, {
+			{0.2,'PlaySound',"kick_left2"},
+                        {0.2,'PlaySound',"voice"},
+                       {0.4,'damage'},
+                    },0.2,true},                      
+
+  		punch_1     = {1.5, MC.ETransX + MC.ETransZ, {
+			{0.2,'PlaySound',"kick_left2"},
+                        {0.2,'PlaySound',"voice"},
+                       {0.6,'damage'},
+                    },0.2,true},                       
+
+  		punch_2     = {1.5, MC.ETransX + MC.ETransZ, {
+			{0.2,'PlaySound',"kick_left2"},
+                        {0.2,'PlaySound',"voice"},
+                       {0.6,'damage'},
+                    },0.2,true},                       
+
+ 		punch_3     = {1.5, MC.ETransX + MC.ETransZ, {
+			{0.2,'PlaySound',"kick_left2"},
+                        {0.2,'PlaySound',"voice"},
+                       {0.6,'damage'},
+                    },0.2,true},                       
+
+ 		punch_4     = {1.5, MC.ETransX + MC.ETransZ, {
+			{0.2,'PlaySound',"kick_left2"},
+                        {0.2,'PlaySound',"voice"},
+                       {0.4,'damage'},
+                    },0.2,true},                       
+                    
+ 		punch_5     = {1.5, MC.ETransX + MC.ETransZ, {
+			{0.2,'PlaySound',"kick_left2"},
+                        {0.2,'PlaySound',"voice"},
+                       {0.8,'damage'},
+                    },0.2,true},                       
+
+ 		punch_6     = {1.5, MC.ETransX + MC.ETransZ, {
+			{0.2,'PlaySound',"kick_left2"},
+                        {0.2,'PlaySound',"voice"},
+                       {0.7,'damage'},
+                    },0.2,true},                       
+
+ 		punch_7     = {1.5, MC.ETransX + MC.ETransZ, {
+			{0.2,'PlaySound',"kick_left2"},
+                        {0.2,'PlaySound',"voice"},
+                       {0.6,'damage'},
+                    },0.2,true},                       
+                    
+ 		punch_8     = {1.5, MC.ETransX + MC.ETransZ, {
+			{0.2,'PlaySound',"kick_left2"},
+                        {0.2,'PlaySound',"voice"},
+                       {0.4,'damage'},
+                    },0.2,true},    
+
+ 		combo1     = {1.3, MC.ETransX + MC.ETransZ, {
+			{0.4,'PlaySound',"combo1"},
+                        {0.2,'PlaySound',"voice"},
+                       {0.3,'damage'},
+                       {0.7,'damage'},                       
+                       {1.3,'damage'},                       
+                    },0.2,true},
+
+ 		combo2     = {1.3, MC.ETransX + MC.ETransZ, {
+			{0.2,'PlaySound',"combo2"},
+                        {0.2,'PlaySound',"voice"},
+                       {0.5,'damage'},
+                       {1.2,'damage'},                       
+                       {2.0,'damage'},
+                       {2.6,'damage'},
+                    },0.2,true},  
+
+ 		combo3     = {1.3, MC.ETransX + MC.ETransZ, {
+			{0.2,'PlaySound',"combo3"},
+                        {0.2,'PlaySound',"voice"},
+                       {0.8,'damage'},
+                       {1.9,'damage'},                       
+                       {2.7,'damage'},
+                       {3.6,'damage'},
+                    },0.2,true},  
+
+ 		combo4     = {1.3, MC.ETransX + MC.ETransZ, {
+			{0.2,'PlaySound',"combo4"},
+                        {0.2,'PlaySound',"voice"},
+                       {0.5,'damage'},
+                       {1.2,'damage'},                       
+                       {2.2,'damage'},
+                       {3.0,'damage'},
+                    },0.2,true},  
+
+ 		combo5     = {1.3, MC.ETransX + MC.ETransZ, {
+			{0.4,'PlaySound',"combo5"},
+                        {0.4,'PlaySound',"voice"},
+                       {0.4,'damage'},
+                       {1.0,'damage'},
+                    },0.2,true},  
+
+ 		combo6     = {1.3, MC.ETransX + MC.ETransZ, {
+			{0.2,'PlaySound',"combo6"},
+                        {0.4,'PlaySound',"voice"},
+                       {0.4,'damage'},
+                       {1.1,'damage'},                       
+                       {1.9,'damage'},                       
+                    },0.2,true},  
+
+ 		combo7     = {1.3, MC.ETransX + MC.ETransZ, {
+			{0.2,'PlaySound',"combo6"},  -- tak samo jak 6
+                        {0.4,'PlaySound',"voice"},
+                       {0.4,'damage'},
+                       {1.3,'damage'},                       
+                       {2.0,'damage'},   
+                    },0.2,true},  
+
+ 		combo8     = {1.3, MC.ETransX + MC.ETransZ, {
+			{0.5,'PlaySound',"combo8"},
+                        {0.4,'PlaySound',"voice"},
+                       {0.8,'damage'},
+                       {1.4,'damage'},                       
+                       {2.7,'damage'},
+                       {3.6,'damage'},
+                    },0.2,true},  
+
+ 		combo9     = {1.3, MC.ETransX + MC.ETransZ, {
+			{0.2,'PlaySound',"combo8"},  -- tak samo jak 8
+                        {0.2,'PlaySound',"voice"},
+                       {0.5,'damage'},
+                       {1.2,'damage'},                       
+                       {2.0,'damage'},
+                       {3.0,'damage'},
+                    },0.2,true},  
+
+ 		combo10     = {1.3, MC.ETransX + MC.ETransZ, {
+			{0.2,'PlaySound',"combo10"},
+                        {0.2,'PlaySound',"voice"},
+                       {0.5,'damage'},
+                       {1.1,'damage'},                       
+                       {1.8,'damage'},
+                       {3.0,'damage'},
+                    },0.2,true},  
+
+ 		combo11    = {1.3, MC.ETransX + MC.ETransZ, {
+			{0.2,'PlaySound',"combo11"},
+                        {0.2,'PlaySound',"voice"},
+                       {0.3,'damage'},
+                       {0.7,'damage'},                       
+                       {1.0,'damage'},
+                       {2.0,'damage'},
+                    },0.2,true},                      
+
+ 		combo12     = {1.3, MC.ETransX + MC.ETransZ, {
+			{0.2,'PlaySound',"combo12"},
+                        {0.2,'PlaySound',"voice"},
+                       {0.3,'damage'},
+                       {0.8,'damage'},           
+                       {1.2,'damage'},                         
+                       {1.5,'damage'},
+                    },0.2,true},  
+                    
+                idle = {1.0, false}, 
+                punch_L = {1.0, false, {						
+						{0.0,'PlaySound',"closeattack"},
+                        {0.2,'PlaySound',"voice"},
+						{0.6,'damage'},
+					}},
+                punch_R = {1.0, false, {						
+						{0.0,'PlaySound',"closeattack"},
+                        {0.2,'PlaySound',"voice"},
+						{0.6,'damage'},
+					}},              
+
+                salto2crouch = {1.5, false},
+                shot = {1.0, false, {
+						{0.5,'ThrowImmid',nil,true},
+                        			{0.2,'PlaySound',"voice"},
+                                               {0.0,'PlaySound',"prepare"},
+                                                {0.45,'PlaySound',"shoot"},
+                                                {0.6,'PlaySound',"at"},
+                                                {0.5,'PlaySound',"plank"},                                               
+					}},
+                sideKick = {1.0, false, {						
+
+	                        {0.2,'PlaySound',"voice"},			
+	{0.0,'PlaySound',"closeattack"},
+						{0.6,'damage'},
+					}},
+					
+				throw_grenade    = {1, MC.ETransX + MC.ETransZ, {		
+				{0.4,'PlaySound',"throw_grenade"},		
+                        {0.2,'PlaySound',"voice"},												{0.5,'TakeToThrow'},
+															{1.1,'ThrowTaken'},
+                                            },0.2,true},					
+        
+	},	
+
+
+	RagdollCollisions = {
+		MinStren = 4.2,
+		MinTime = 0.6,
+		Bones = {
+				{"Heart", "bodyfalls", true},		-- joint, {sound}, blood
+				{"szyja", "bodyfalls", true},
+                                {"klata", "bodyfalls", true},
+                                {"ROOT", "bodyfalls", true},
+                                {"ksiazka2", "bodyfalls", true},
+                                {"L_biodro", "bodyfalls", true},
+                                {"L_kolanort", "bodyfalls", true},
+                                {"L_obojczyk", "bodyfalls", true},
+                                {"L_kostka", "bodyfalls", true},
+                                {"L_ramie", "bodyfalls", true},
+                                {"L_lokiec", "bodyfalls", true},
+                                {"L_nadgarstek", "bodyfalls", true},
+                                {"P_biodro", "bodyfalls", true},
+                                {"P_kolano", "bodyfalls", true},
+                                {"P_kostka", "bodyfalls", true},
+                                {"P_ramie", "bodyfalls", true},
+                                {"P_lokiec", "bodyfalls", true},
+                                {"P_nadgarstek", "bodyfalls", true},
+                                {"P_obojczyk", "bodyfalls", true},
+                                {"ksiazka1", "bodyfalls", true},
+			}
+	},
+-------------------------------------
+    	NoDamageToBodyPartsAttacks = {
+        { BodyParts.AllParts , { AttackTypes.FlameThrower, AttackTypes.Fire, AttackTypes.PlasmaFire,
+				AttackTypes.Physics, AttackTypes.Demon, 
+				AttackTypes.Heads, AttackTypes.BulletTimeCombo, } },   
+    },
+-------------------------------------
+        	JointHits = { 
+                    szyja = { "hit_head_1","hit_head_2" } ,
+                    P_ramie = { "hit_right_arm_1","hit_right_arm_2" } , 
+                    L_ramie = { "hit_left_arm_1","hit_left_arm_2" } , 
+                    klata = { "hit_torso_1","hit_torso_2" } ,
+                    ROOOT = { "hit_stomach_1","hit_stomach_2"},                    
+                    L_biodro = { "hit_left_leg_1","hit_left_leg_2" } ,                    
+                    L_kolano = { "hit_left_leg_1","hit_left_leg_2" } ,                    
+                    L_kostka = { "hit_left_leg_1","hit_left_leg_2" } ,   
+                    P_biodro = { "hit_right_leg_1","hit_right_leg_2" } ,                    
+                    P_kolano = { "hit_right_leg_1","hit_right_leg_2" } ,                    
+                    P_kostka = { "hit_right_leg_1","hit_right_leg_2" } ,                             
+    },
+
+            GibBodyPartsAI = 
+    {
+        -- body part = { accumulate damage, AI_Template, switchMeshes, meshes_to_show, meshes_to_hide }        
+        { BodyParts.LeftArm , o.Health/2.2, nil, false, 
+                                {"Vampire_arm","L_lokiec",false}, 
+                                {"gibExplosion2left", 0.35, "L_lokiec" }, 
+                                {"reka_lewa","szable1Shape"--[["trans_2sided_wire5", "trans_2sided_wire6", "trans_2sided_wire7", "trans_2sided_wire9" --]]} ,
+                                {
+                                    {"Damage:p"},
+                                },
+        },
+        
+        { BodyParts.RightArm, o.Health/2.2, nil, false, 
+                                {"Vampire_arm","P_lokiec",false}, 
+                                {"gibExplosion2right", 0.35, "P_lokiec" }, 
+                                {"reka_prawa","szableShape"--[["trans_2sided_wire5", "trans_2sided_wire6", "trans_2sided_wire7", "trans_2sided_wire9" --]]} ,
+                                {
+                                    {"Damage:p"},
+                                },  
+        },
+                    
+        { BodyParts.LeftLeg , o.Health/2.2, nil, false, 
+                                {"Vampire_leg","L_kolano",false}, 
+                                {"gibExplosion2down", 0.4, "L_kolano" }, 
+                                {"noga_lewa", --[["trans_2sided_wire5", "trans_2sided_wire6", --]]} ,
+                                {                               
+                                    {"Damage:p"},
+                                },                                  
+        },
+        
+        { BodyParts.RightLeg, o.Health/2.2, nil, false, 
+                                {"Vampire_leg","P_kolano",false}, 
+                                {"gibExplosion2down", 0.4, "P_kolano" }, 
+                                {"noga_prawa", --[["trans_2sided_wire5", "trans_2sided_wire6", --]]} ,
+                                {                               
+                                    {"Damage:p"},
+                                },                                  
+        },        
+        
+                { BodyParts.Head, o.Health/3, nil, false, 
+                                {"VampireHead","szyja",true}, 
+                                {"gibExplosion", 0.4, "szyja" }, 
+                                {"glowaShape" --[["trans_2sided_wire5", "trans_2sided_wire6", "trans_2sided_wire7", "trans_2sided_wire8" --]]} ,
+                                {
+                                    {"Damage:p"},
+                                },  
+        },
+        
+},
+    
+        BodyParts = {
+        Head = {"szyja", "klapka"},
+        Torso = {"klata"},
+        LeftArm = {"L_lokiec", "L_ramie"},
+        LeftLeg = {"L_kolano","L_biodro"},
+        RightArm = {"P_lokiec", "P_ramie"},
+        RightLeg = {"P_kolano","P_biodro"},        
+        Cap = {},
+           
+    },
+
+	GibExplosionStrength = 15000,
+	GibExplosionRange = 3.0,
+	GibExplosionDeltaY = -1.0,
+           gibFX = "coyotemorph",
+	GibEmitters = {
+				{"klata","FX_gib_blood_big",-1},
+				{"szyja","FX_gib_blood",-1},
+				{"L_biodro","FX_gib_blood",-1},
+				{"P_biodro","FX_gib_blood",1},
+				{"L_ramie","FX_gib_blood",-1},
+				{"P_ramie","FX_gib_blood",1},
+				{"L_obojczyk","FX_gib_blood",-1},
+				{"P_obojczyk","FX_gib_blood",-1},
+				{"P_nadgarstek","FX_gib_blood",1},
+				{"P_lokiec","FX_gib_blood",1},
+
+    },
+	gibShader = "palskinned_bloody",
+
+--	Falling = {"hit1"},
+	Hits = {"hit_right_arm_1","hit_right_arm_2","hit_head_1","hit_head_2","hit_left_arm_1","hit_left_arm_2","hit_torso_1","hit_torso_2","hit_stomach_1","hit_stomach_2","hit_left_leg_1","hit_left_leg_2","hit_right_leg_1","hit_right_leg_2"},
+	ragdollJoint = "ROOT",
+	Ambients = {"idle"},
+	walk = {"walk"},
+    run = {"run","run2"},
+	NearAttacks = {"punch_1","punch_2","punch_3","punch_4","punch_5","punch_6","punch_7","punch_8","kick_left_1","kick_left_2","kick_right_1","kick_right_2","kick_right_3","kick_right_4","melee1","melee2","melee3","melee4","melee5","kick_twisted1","kick_twisted2","combo1","combo2","combo3","combo4","combo5","combo6","combo7","combo8","combo9","combo10","combo11","combo12",},
+
+DeathJoints = {
+	    'Heart','szyja','klata','ROOT','ksiazka2','L_biodro',
+		'L_kolanort','L_obojczyk','L_kostka','L_ramie',
+		'L_lokiec','L_nadgarstek','P_biodro','P_kolano',
+		'P_kostka','P_ramie','P_lokiec','P_nadgarstek',
+		'P_obojczyk','ksiazka1',
+	},
+
+    RagdollCollisionsGib = {
+        MinStren = 6.0,
+        MinTime = 0.8,
+        Bones = {
+				{"n_l_biodro", "gibSplash", true},
+				{"n_p_biodro", "gibSplash", true},
+				{"r_l_bark", "gibSplash", true},
+				{"r_p_bark", "gibSplash", true},
+				{"r_p_bark_root", "gibSplash", true},
+				{"r_l_bark_root", "gibSplash", true},
+				{"k_szyja", "gibSplash", true},
+				{"gun","weaponlost",false},
+			},
+    },
+
+}
+    
+
+o.DeathTimer = 150
+--o.PinAfterdeathTime = 120
+
+o.AiParams = {}
+o.AiParams.aiGoals = {"idle","throw","attack","hear","runToPlayerVamp" }
+--o.AiParams.aiGoalsWhenBurn = {"idle","attack", "hunt", }
+o.AiParams.viewDistance = 100				-- zasieg widzenia
+o.AiParams.viewAngle = 150				-- kat widzenia
+o.AiParams.viewDistance360 = 100			-- zasieg widzenia z katem widzenia 360 stopni
+    
+o.AiParams.hearing = 1.0				-- zasieg sluchu
+o.AiParams.perception = 1.0				-- szansa uslyszenia halasu
+o.AiParams.walkStep = 7.0
+
+o.AiParams.GuardStill = false				-- true, nie bedzie sie poruszal w trybie guard
+o.AiParams.guardAngle = {0,10}				-- (min, max) kat o jaki sie nie bedzie sie poruszal w "idle"
+o.AiParams.guardAngleRandom = true
+o.AiParams.guardChangePosition = {30,60}		-- (min, max) dlugosc pauzy pomiedzy obrotami
+o.AiParams.guardRange = -1				-- max. zasieg patrolu
+o.AiParams.useOnlyWaypointsWhenGuard = false		-- wykorzystuje tylko WayPointy przy chodzeniu w trybie guard
+o.AiParams.stopAfterWalking = 0.5			-- szansa zatrzymania po przejsciu do kolejnego punktu
+o.AiParams.stopAfterWalkingTime = {30,90}		-- (min, max) czas zatrzymania
+
+--o.AiParams.walkArea = ""
+o.AiParams.walkAreaRandom = false
+o.AiParams.WalkAreaWhenAttack = false
+o.AiParams.FinishMovementBeforeAttack = false		-- atakuje dopiero gdy dojdzie do wczesniej zaplanowanego punktu
+
+o.AiParams.changePosAfterFire = 0.84			-- szansa, ze zmieni pozycje po strzale
+
+o.AiParams.delayBetweenAttacks = 0 			-- ataki close
+o.AiParams.delayBetweenFarAttacks = 100 		-- ataki far podczas dobiegania
+
+
+o.AiParams.moveDisplacement = 5.0
+
+o.AiParams.chanceOfEscapeAfterFire = 0.0		-- szansa, ze moster ucieknie po strzale
+o.AiParams.escapeTime = 120				-- typowy czas ucieczki
+
+o.AiParams.updateSpeed = 0.1
+o.AiParams.alwaysSee = false
+o.AiParams.huntPlayer = false
+    
+o.AiParams.soundAmbientDelay = 8
+
+
+
+o.AiParams.throwAnim = "throw_grenade"
+o.AiParams.throwAmmo = 3
+o.AiParams.throwRangeMin = 5
+o.AiParams.throwRangeMax = 65
+o.AiParams.minDelayBetweenThrow = 0
+o.AiParams.ThrowableItem = "Vampire_bullet.CItem"
+o.AiParams.throwItemBindTo = "L_nadgarstek"
+o.AiParams.hideMesh = nil
+o.AiParams.throwDistMinus = 0.0
+o.AiParams.throwMaxAngleYawDiff = 30.0
+o.AiParams.throwAngle = 45
+o.AiParams.throwItemBindToOffset = Vector:New(0,0,0.6)
+
+-- DALEKI ATAK - NIEUZYWANY W TEJ POSTACI
+
+o.AiParams.weapon = {
+		bulletsPerShot = 1,
+		maxDist = 0,
+		minDist = 0,
+		spreadAngle = 1.0,
+		damagePerBullet = 15,
+		PO_HitForce = 150,
+		maxYaw = 45,				-- maksymalna odchylka broni lewo/prawo w stos. do kata patrzenia
+		maxPitch = 45,				-- maksymalna odchylka broni gora/dol
+		fireParticle = "HBv2fire",	
+		fireParticleSize = 0.15,
+	}
+o.AiParams.weaponBindPos = "gun"			-- skad wylatuja pociski (i Particle)
+o.AiParams.weaponBindPosShift = Vector:New(0,0,1)
+o.AiParams.DontShoot = true
+
+o.minimumTimeBetweenHitAnimation = 12
+o.shadow = 128
+o.AiParams.FarAttacks = {"zombieshot",}
+o.burnPFX = "ssburn"
+o.burnPFXSize = 0.15
+
+o.AiParams.hideMesh = "MeshShape"
+
+-- BLISKI ATAK
+
+o.AiParams.attackRange = 2.6
+o.AiParams.weaponDamage = 25
+o.AiParams.attackRangeAngle = 55
+
+--
+o.AiParams.findPathSpeed = 0.08      			-- domyslnie jest 0.14 (czyli 30 razy na sek. z szansa 0.14 jest wyliczna sciezka do playera)
+
+--------- bieg na gracza i atak -----
+o.AiParams.runToPlayerRun = true
+o.AiParams.runDistance = 5
+o.AiParams.actionDistance = 5 -- default
+o.AiParams.collisionAnim = {"charge1","charge2","charge3","charge4","charge5","charge6","charge7","charge8","charge9","charge10"}
+o.AiParams.attackDist = 
+	{
+	 charge1 = {3,5},
+	 charge2 = {0,2},
+     charge3 = {0,3},
+     charge4 = {3,5},
+     charge5 = {3,5},
+     charge6 = {3,5},
+     charge7 = {4,5},
+     charge8 = {3,5},
+     charge9 = {3,5},
+     charge10 = {3,5},
+	}
+------------------------------------------
+
+------- WSTAWANIE Z RAGDOLLA -------
+o.AiParams.GetUpFromRagdoll = false
+o.AiParams.GetUpAnim_back = {"zombie_getup1"} 		-- mozna dawac wiecej animek wtedy sa losowane
+o.AiParams.GetUpAnim_front = {"zombie_getup2"}
+o.AiParams.GetUp_MeshesToHide = {"gun_SMLE"}
+o.AiParams.GetUp_MeshesToShow= {"gun_SMLE"}
+-----------------------------------
+--o.AiParams.madonnaFX = true

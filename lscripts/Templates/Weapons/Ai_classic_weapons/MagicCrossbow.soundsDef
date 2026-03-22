@@ -1,0 +1,107 @@
+o.s_SubClass.SoundsDefinitions = 
+{
+    path = "weapons/MagicCrossbow",
+    dist1   = 15,
+    dist2   = 50,
+    disablePitch = true,
+-------------------------------------------------------------------------------------
+-- WeaponRespect
+-----------------------
+    crossbow_idle_clothes	= {path = "weapons/Ai_WeaponRespect/crossbow", samples = {"crossbow_idle_clothes"}},
+
+    crossbow_open_rama_L	= {path = "weapons/Ai_WeaponRespect/crossbow", samples = {"crossbow_open_rama_L"}},
+
+    crossbow_open_rama_R	= {path = "weapons/Ai_WeaponRespect/crossbow", samples = {"crossbow_open_rama_R"}},
+
+    crossbow_readeHeads		= {path = "weapons/Ai_WeaponRespect/crossbow", samples = {"crossbow_readeHeads"}},
+
+    crossbow_bowstring		= {path = "weapons/Ai_WeaponRespect/crossbow", samples = {"crossbow_bowstring"}},
+
+    crossbow_Stretch1		= {path = "weapons/Ai_WeaponRespect/crossbow", samples = {"crossbow_Stretch1"}},
+
+    crossbow_Stretch2		= {path = "weapons/Ai_WeaponRespect/crossbow", samples = {"crossbow_Stretch2"}},
+
+    crossbow_cloth_holster	= {path = "weapons/Ai_WeaponRespect/kk2", samples = {"kk2_cloth_holster_start"}},
+
+    crossbow_quiver_spin	= {path = "weapons/Ai_WeaponRespect/crossbow", samples = {"crossbow_quiver_spin"}},
+
+    crossbow_rama_click_add	= {path = "weapons/Ai_WeaponRespect/crossbow", samples = {"crossbow_rama_click_add"}},
+
+    crossbow_Deploy_3		= {path = "weapons/Ai_WeaponRespect/drg", samples = {"Deploy_3"}},
+
+    crossbow_saw_install	= {path = "weapons/Ai_WeaponRespect/crossbow", samples = {"crossbow_saw_install_1","crossbow_saw_install_2","crossbow_saw_install_3"}},
+
+-----------------------
+
+    weapon_generic_Foley	= {path = "weapons/Ai_WeaponRespect", samples = {"weapon_generic_Foley"}},
+
+    weapon_generic_back		= {path = "weapons/Ai_WeaponRespect", samples = {"weapon_generic_back"}},
+
+    weapon_generic_start	= {path = "weapons/Ai_WeaponRespect", samples = {"weapon_generic_start"}},
+
+    weapon_generic_rotate	= {path = "weapons/Ai_WeaponRespect", samples = {"weapon_generic_rotate"}},
+
+-------------------------------------------------------------------------
+-- Fire
+-------------------
+    Crossbow_shot = 
+    {
+        samples = {"crossbow_fire"},
+    },
+    Crossbow_reload = 
+    {
+        samples = {"weapon_bolt_reload"},
+    },
+
+    Crossbow_sawshot = 
+    {
+    path = "weapons/Sawthrower",
+        samples = {"saw_altfire"},
+    },
+
+    Sawgun_reload = 
+    {
+    path = "weapons/Sawthrower",
+        samples = {"saw_fire"},
+    },
+-------------------------------------------------------------
+-- Alt Fire
+-------------------
+    head_shot = 
+    {
+        samples = {"crossbow_fire_b"},
+    },
+    head_bounce = 
+    {
+        disablePitch = false,
+        samples = {"weapon_heater-bounce1","weapon_heater-bounce2"},
+    },
+    head_explosion = 
+    {
+        disablePitch = false,
+        samples = {"weapon_heater-explosion1","weapon_heater-explosion2","weapon_heater-explosion3"},
+    },
+--------------------------------------------------
+-- Others
+--------------------
+    out_of_ammo = 
+    {
+        path = "weapons/assault-rifle",
+        samples = {"weapon_rifle_empty"},
+    },
+
+    low_ammo = 
+    {
+    path = "weapons/Ai_LowAmmo",
+        samples = {"mgun_low_ammo"}
+    },
+
+    zoom_in = 
+    {
+        samples = {"zoom-in"},
+    },
+    zoom_loop = 
+    {
+        samples = {"zoom-loop"},
+    },
+}

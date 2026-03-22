@@ -1,0 +1,7 @@
+o.Range = 8
+o.Intensity = 2
+o.Color = Color:New(148,238,81,0)
+o.StartFalloff = 5
+o.IsDynamic = true
+o.BaseObj = "CLight"
+o.Type = 2

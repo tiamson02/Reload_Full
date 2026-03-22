@@ -1,0 +1,15 @@
+o.BaseObj = "Corn.CActor"
+o.Health = 129
+o.AiParams.ThrowableItem = "GreenCornThrowable.CItem"
+o.Model = "green_corn"
+o._GreenBlood = true
+
+o.s_SubClass.GibEmitters = {
+				{"n_p_biodro","FX_gib_blood_green",-1},
+				{"n_l_biodro","FX_gib_blood_green",-1},
+--				{"r_l_bark","FX_gib_blood_green",-1},
+--				{"r_p_bark","FX_gib_blood_green",1},
+				{"k_ramiona","FX_gib_blood_green",1},
+				{"root","FX_gib_blood_green",-1},
+				{"k_szyja","FX_gib_blood_green",-1},
+	}

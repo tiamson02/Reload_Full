@@ -1,0 +1,5 @@
+o.Model = "dragon_cage"
+o.Pinned = true
+o.Animation = "idle"
+o.Scale = 14
+o.AnimSpeed = 0.5
