@@ -841,6 +841,9 @@ Languages.English =
 		PKheroSimon		= Languages.Texts[931],
 		PKheroGray		= Languages.Texts[932],
 		PKheroLoWang		= Languages.Texts[933],
+		PKGodOn           = Languages.Texts[654],
+		PKGodOff           = Languages.Texts[655],
+        PKAllLevels		= Languages.Texts[672],		
     },
 
     ReloadMenu =

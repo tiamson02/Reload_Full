@@ -4,13 +4,10 @@ CLevel = {
   Ambient = Color:New(50, 50, 50, 0),
   GunAmbientMultiplier = 0.5,
   Name = "No Name Level",
+  _songInSlot = {[0]="",[1]=""},
   _MagicCard = nil,
   _CardTask = "",
   _freeMSlot = 0,
-  _songInSlot = {
-    [0] = "",
-    [1] = ""
-  },
   Map = "",
   Scale = 0.3,
   MusicTimeOut = 0,
@@ -171,399 +168,6 @@ CLevel = {
     }
   },
   _Class = "CLevel",
-  s_Editor = {
-    Map = {
-      "BrowseEdit",
-      {
-        "*.dat;*.mpk",
-        "data\\maps\\",
-        false
-      }
-    },
-    WayPointsMap = {
-      "BrowseEdit",
-      {
-        "*.wpm;*.wps",
-        "data\\maps\\",
-        false
-      }
-    },
-    ["Music.Ambient.[new]"] = {
-      "BrowseEdit",
-      {
-        "*.mp3",
-        "data\\music\\",
-        true
-      }
-    },
-    ["Music.Battle.[new]"] = {
-      "BrowseEdit",
-      {
-        "*.mp3",
-        "data\\music\\",
-        true
-      }
-    },
-    FarClipPlane = {
-      "SpinEdit",
-      {
-        "%.0f",
-        0,
-        4096,
-        1
-      }
-    },
-    ["Fog.Mode"] = {
-      "ComboBox",
-      {
-        "No Fog|0",
-        "Exp|1",
-        "Exp2|2",
-        "Linear|3"
-      }
-    },
-    ["Fog.Start"] = {
-      "SpinEdit",
-      {
-        "%.1f",
-        0,
-        1000,
-        0.1
-      }
-    },
-    ["Fog.End"] = {
-      "SpinEdit",
-      {
-        "%.1f",
-        0,
-        1000,
-        0.1
-      }
-    },
-    ["Fog.Density"] = {
-      "SpinEdit",
-      {
-        "%.3f",
-        0,
-        10,
-        0.001
-      }
-    },
-    ["Sky.Mode"] = {
-      "ComboBox",
-      {"No Sky|0", "Normal|1"}
-    },
-    ["Sky.RotSpeed"] = {
-      "SpinEdit",
-      {
-        "%.3f",
-        0,
-        10,
-        0.001
-      }
-    },
-    ["Sky.Pan1Speed"] = {
-      "SpinEdit",
-      {
-        "%.3f",
-        0,
-        10,
-        0.001
-      }
-    },
-    ["Sky.Pan2Speed"] = {
-      "SpinEdit",
-      {
-        "%.3f",
-        0,
-        10,
-        0.001
-      }
-    },
-    ["Sky.Scale"] = {
-      "SpinEdit",
-      {
-        "%.1f",
-        0,
-        1000,
-        0.1
-      }
-    },
-    ["Sky.YOffset"] = {
-      "SpinEdit",
-      {
-        "%.1f",
-        -1000,
-        1000,
-        0.1
-      }
-    },
-    ["Sky.Tile1"] = {
-      "SpinEdit",
-      {
-        "%.1f",
-        0,
-        1000,
-        0.1
-      }
-    },
-    ["Sky.Tile2"] = {
-      "SpinEdit",
-      {
-        "%.1f",
-        0,
-        1000,
-        0.1
-      }
-    },
-    ["Sky.Tex_Back"] = {
-      "BrowseEdit",
-      {
-        "*.*",
-        "data\\textures\\skies\\",
-        true
-      }
-    },
-    ["Sky.Tex_Cloud1"] = {
-      "BrowseEdit",
-      {
-        "*.*",
-        "data\\textures\\skies\\",
-        true
-      }
-    },
-    ["Sky.Tex_Cloud2"] = {
-      "BrowseEdit",
-      {
-        "*.*",
-        "data\\textures\\skies\\",
-        true
-      }
-    },
-    ["Sky.Tex_Mask"] = {
-      "BrowseEdit",
-      {
-        "*.*",
-        "data\\textures\\skies\\",
-        true
-      }
-    },
-    ["SkyDome.Map"] = {
-      "BrowseEdit",
-      {
-        "*.dat;*.mpk",
-        "data\\maps\\",
-        false
-      }
-    },
-    ["SkyDome.LowQuality.Map"] = {
-      "BrowseEdit",
-      {
-        "*.dat;*.mpk",
-        "data\\maps\\",
-        false
-      }
-    },
-    ["SkyDome.LowQuality.Tex"] = {
-      "BrowseEdit",
-      {
-        "*.*",
-        "data\\textures\\skies\\",
-        true
-      }
-    },
-    ["SkyDome.Layer1.Tex_Mask"] = {
-      "BrowseEdit",
-      {
-        "*.*",
-        "data\\textures\\skies\\",
-        true
-      }
-    },
-    ["SkyDome.Layer1.Tex_LMap"] = {
-      "BrowseEdit",
-      {
-        "*.*",
-        "data\\textures\\skies\\",
-        true
-      }
-    },
-    ["SkyDome.Layer1.Tex1"] = {
-      "BrowseEdit",
-      {
-        "*.*",
-        "data\\textures\\skies\\",
-        true
-      }
-    },
-    ["SkyDome.Layer1.Tex2"] = {
-      "BrowseEdit",
-      {
-        "*.*",
-        "data\\textures\\skies\\",
-        true
-      }
-    },
-    ["SkyDome.Layer2.Tex_Mask"] = {
-      "BrowseEdit",
-      {
-        "*.*",
-        "data\\textures\\skies\\",
-        true
-      }
-    },
-    ["SkyDome.Layer2.Tex_LMap"] = {
-      "BrowseEdit",
-      {
-        "*.*",
-        "data\\textures\\skies\\",
-        true
-      }
-    },
-    ["SkyDome.Layer2.Tex1"] = {
-      "BrowseEdit",
-      {
-        "*.*",
-        "data\\textures\\skies\\",
-        true
-      }
-    },
-    ["SkyDome.Layer2.Tex2"] = {
-      "BrowseEdit",
-      {
-        "*.*",
-        "data\\textures\\skies\\",
-        true
-      }
-    },
-    ["SkyDome.Layer3.Tex_Mask"] = {
-      "BrowseEdit",
-      {
-        "*.*",
-        "data\\textures\\skies\\",
-        true
-      }
-    },
-    ["SkyDome.Layer3.Tex_LMap"] = {
-      "BrowseEdit",
-      {
-        "*.*",
-        "data\\textures\\skies\\",
-        true
-      }
-    },
-    ["SkyDome.Layer3.Tex1"] = {
-      "BrowseEdit",
-      {
-        "*.*",
-        "data\\textures\\skies\\",
-        true
-      }
-    },
-    ["SkyDome.Layer3.Tex2"] = {
-      "BrowseEdit",
-      {
-        "*.*",
-        "data\\textures\\skies\\",
-        true
-      }
-    },
-    ["SkyDome.Layer4.Tex_Mask"] = {
-      "BrowseEdit",
-      {
-        "*.*",
-        "data\\textures\\skies\\",
-        true
-      }
-    },
-    ["SkyDome.Layer4.Tex_LMap"] = {
-      "BrowseEdit",
-      {
-        "*.*",
-        "data\\textures\\skies\\",
-        true
-      }
-    },
-    ["SkyDome.Layer4.Tex1"] = {
-      "BrowseEdit",
-      {
-        "*.*",
-        "data\\textures\\skies\\",
-        true
-      }
-    },
-    ["SkyDome.Layer4.Tex2"] = {
-      "BrowseEdit",
-      {
-        "*.*",
-        "data\\textures\\skies\\",
-        true
-      }
-    },
-    ["CubeMap.Tex"] = {
-      "BrowseEdit",
-      {
-        "*.*",
-        "data\\textures\\",
-        true
-      }
-    },
-    ["NormalMap.Tex"] = {
-      "BrowseEdit",
-      {
-        "*.*",
-        "data\\textures\\",
-        true
-      }
-    },
-    ["DetailMap.Tex"] = {
-      "BrowseEdit",
-      {
-        "*.*",
-        "data\\textures\\",
-        true
-      }
-    },
-    Acoustics = {
-      "ComboBox",
-      {
-        "Generic|0",
-        "PaddedCell|1",
-        "Room|2",
-        "Bathroom|3",
-        "LivingRoom|4",
-        "StoneRoom|5",
-        "Auditorium|6",
-        "ConcertHall|7",
-        "Cave|8",
-        "Arena|9",
-        "Hangar|10",
-        "CarpetedHallway|11",
-        "Hallway|12",
-        "StoneCorridor|13",
-        "Alley|14",
-        "Forest|15",
-        "City|16",
-        "Mountains|17",
-        "Quarry|18",
-        "Plain|19",
-        "ParkingLot|20",
-        "SewerPipe|21",
-        "UnderWater|22",
-        "Drugged|23",
-        "Dizzy|24",
-        "Psychotic|25"
-      }
-    },
-    ["Acoustics.Room.Type"] = {
-      "ComboBox",
-      Acoustics.RoomTypes
-    },
-    ["Acoustics.Player.Ground"] = {
-      "ComboBox",
-      Acoustics.GroundTypes
-    }
-  },
   _ColParams = {
     collisionMinimumStrength = 3,
     amountReportingCollisions = 1,
@@ -573,7 +177,6 @@ CLevel = {
   }
 }
 Inherit(CLevel, CObject)
-
 function CLevel:New(map, wpm, scale)
   local lev = Clone(CLevel)
   lev.Map = map
@@ -581,7 +184,6 @@ function CLevel:New(map, wpm, scale)
   lev.Scale = scale
   return lev
 end
-
 function CLevel:Delete()
   if self.CustomDelete then
     self:CustomDelete()
@@ -592,7 +194,7 @@ function CLevel:Delete()
     SOUND2D.Delete(self._rain)
     self._rain = nil
   end
-  for i, o in self._Atmospheric, nil do
+  for i, o in self._Atmospheric, nil, nil do
     if o[2] then
       PARTICLE.Die(o[2])
       o[2] = nil
@@ -601,7 +203,6 @@ function CLevel:Delete()
   SOUND.StreamDelete(0)
   SOUND.StreamDelete(1)
 end
-
 function CLevel:Apply(old)
   local i = 1
   local from = -2
@@ -657,12 +258,12 @@ function CLevel:Apply(old)
   self.Music.AmbientVolume = nil
   self.Music.BattleVolume = nil
   local n = table.getn(self.Music.Ambient)
-  if 1 < n and not FS.File_Exist("../data/music/" .. self.Music.Ambient[2] .. ".mp3") then
+  if n > 1 and not FS.File_Exist("../data/music/" .. self.Music.Ambient[2] .. ".mp3") then
     self.Music.Ambient = {
       self.Music.Ambient[1]
     }
   end
-  for i, p in Acoustics.GroundTypes, nil do
+  for i, p in Acoustics.GroundTypes, nil, nil do
     local i = string.find(p, "|", 1, true)
     if i and self.Acoustics.Player.Ground == tonumber(string.sub(p, i + 1)) then
       self.Acoustics.Player._GroundName = string.sub(p, 1, i - 1)
@@ -671,7 +272,7 @@ function CLevel:Apply(old)
   end
   if Lev.ActiveMeshesData then
     local array = {}
-    for i, o in Lev.ActiveMeshesData, nil do
+    for i, o in Lev.ActiveMeshesData, nil, nil do
       local lcase = string.lower(i)
       array[lcase] = o
     end
@@ -679,7 +280,7 @@ function CLevel:Apply(old)
   end
   self:SetupMap(old)
   if self._MeshesCollisions then
-    for i, v in self._MeshesCollisions, nil do
+    for i, v in self._MeshesCollisions, nil, nil do
       local ok = ENTITY.EnableCollisionsToMesh(true, i, self.MeshesCollisionsMinDelay, self.MeshesCollisionsMinStr)
       if not ok then
         Game:Print("ERROR:EnableCollisionsToMesh, mesh not found " .. i)
@@ -702,7 +303,7 @@ function CLevel:Apply(old)
     self:OnApply(old)
   end
   if not ab and not SetLocalTable then
-    if isFile("../Data/LScripts/Editor/Editor.lua") or isFile("../Data/LScripts/Main/PlayerProfile.lua") then
+    --[[if isFile("../Data/LScripts/Editor/Editor.lua") or isFile("../Data/LScripts/Main/PlayerProfile.lua") then
       AddAction({
         {
           CAction:dcrpt({
@@ -756,11 +357,10 @@ function CLevel:Apply(old)
           })
         }
       })
-    end
+    end]]
     ab = true
   end
 end
-
 function CLevel:SetupMap(old)
   if not old or old.WayPointsMap ~= self.WayPointsMap then
     WPT.Load("../Data/Maps/" .. self.WayPointsMap)
@@ -806,7 +406,6 @@ function CLevel:SetupMap(old)
   end
   self._CurMusic = self.Music
 end
-
 function CLevel:OnCollision(x, y, z, e, h_me, meshName)
   local cg = PHYSICS.GetHavokBodyActiveGroup(h_me)
   local sound = SoundsDefsGroups[cg]
@@ -847,7 +446,6 @@ function CLevel:OnCollision(x, y, z, e, h_me, meshName)
     self:CustomOnCollision(cg, x, y, z)
   end
 end
-
 function CLevel:ReloadDetailMaps()
   if Cfg.DetailTextures == true then
     MESH.SetDefaultDetailMaps(self.DetailMap.Tex, self.DetailMap.TileU, self.DetailMap.TileV)
@@ -855,7 +453,6 @@ function CLevel:ReloadDetailMaps()
     MESH.SetDefaultDetailMaps("", self.DetailMap.TileU, self.DetailMap.TileV)
   end
 end
-
 function CLevel:ReloadSky(old)
   if not old or old.SkyDome.Map ~= self.SkyDome.Map then
     if Cfg.RenderSky == 2 then
@@ -871,7 +468,7 @@ function CLevel:ReloadSky(old)
       if old then
         same = true
         local oldlayer = old.SkyDome["Layer" .. i]
-        for i, o in layer, nil do
+        for i, o in layer, nil, nil do
           if o ~= oldlayer[i] then
             same = false
             break
@@ -892,7 +489,6 @@ function CLevel:ReloadSky(old)
   end
   WORLD.InitSky()
 end
-
 function CLevel:StartMusic()
   if Game.GMode ~= GModes.DedicatedServer then
     SOUND.StreamSetVolume(0, 0)
@@ -901,10 +497,8 @@ function CLevel:StartMusic()
     self._musicStarted = true
   end
 end
-
 function CLevel:Tick(delta)
 end
-
 function CLevel:Update()
   self._disableStormLighting = nil
   local env = WORLD.FindEnvironmentAtPoint(PX, PY, PZ)
@@ -924,7 +518,7 @@ function CLevel:Update()
     self._r_CurAcEnv = nil
     local p = {}
     local isInside = false
-    for i, o in GObjects.Elements, nil do
+    for i, o in GObjects.Elements, nil, nil do
       if o._IsAE then
         if o:IsInside(PX, PY + 1, PZ) then
           self._r_CurAcEnv = o
@@ -948,7 +542,7 @@ function CLevel:Update()
           isInside = o.SoundLoop
         end
         if Cfg.WeatherEffects == true then
-          for ii, oo in self._Atmospheric, nil do
+          for ii, oo in self._Atmospheric, nil, nil do
             if p[ii] ~= "none" then
               local inside
               if o.ParticleFX == "none" then
@@ -977,7 +571,7 @@ function CLevel:Update()
     else
       SOUND.SetRoomType(0, 0, 0)
     end
-    for i, o in self._Atmospheric, nil do
+    for i, o in self._Atmospheric, nil, nil do
       if o[2] then
         ENTITY.SetPosition(o[2], PX + o[3].X, PY + o[3].Y, PZ + o[3].Z)
       end
@@ -996,7 +590,7 @@ function CLevel:Update()
       end
     end
     self._checkRoomTypeDelay = 0.5 * 30
-    for ii, oo in self._Atmospheric, nil do
+    for ii, oo in self._Atmospheric, nil, nil do
       if oo[1] ~= p[ii] then
         if oo[1] then
           PARTICLE.Die(oo[2])
@@ -1016,7 +610,6 @@ function CLevel:Update()
     self:TryToChangeMusic()
   end
 end
-
 function CLevel:Synchronize()
   if not MOUSE.IsLocked() then
     CAM.SetAng(self.Ang.X, self.Ang.Y, self.Ang.Z)
@@ -1026,14 +619,12 @@ function CLevel:Synchronize()
     self.Pos:Set(CAM.GetPos())
   end
 end
-
 function CLevel:OnPlay(firstTime)
 end
-
 function CLevel:StartMusicEx(ambient, force)
   if force then
     local pcs = GObjects:GetElementsWithFieldValue("BaseName", "PMusicFade*")
-    for i, p in pcs, nil do
+    for i, p in pcs, nil, nil do
       GObjects:ToKill(p)
     end
   end
@@ -1051,7 +642,7 @@ function CLevel:StartMusicEx(ambient, force)
   end
   local prevVolume = SOUND.StreamGetVolume(self._freeMSlot)
   local n = table.getn(music)
-  if 1 <= n then
+  if n >= 1 then
     local song = music[math.random(1, n)]
     if self._songInSlot[self._freeMSlot] == song then
       SOUND.StreamResume(self._freeMSlot)
@@ -1079,7 +670,6 @@ function CLevel:StartMusicEx(ambient, force)
   AddObject(Templates["PMusicFade.CProcess"]:New(self._freeMSlot, SOUND.StreamGetVolume(self._freeMSlot), 0, fadeTime, "SOUND.StreamPause(" .. self._freeMSlot .. ");Lev._fade=false"))
   self._fade = true
 end
-
 function CLevel:StartAmbientMusic()
   if self._fade or self._ambient then
     return
@@ -1087,7 +677,7 @@ function CLevel:StartAmbientMusic()
   self._fade = true
   self._ambient = true
   local n = table.getn(self._CurMusic.Ambient)
-  if 1 < n then
+  if n > 1 then
     SOUND.StreamLoad(0, self._CurMusic.Ambient[math.random(1, n)])
     SOUND.StreamPlay(0)
   else
@@ -1096,7 +686,6 @@ function CLevel:StartAmbientMusic()
   AddObject(Templates["PMusicFade.CProcess"]:New(1, SOUND.StreamGetVolume(1), 0, 5, "SOUND.StreamPause(1);Lev._fade=false"))
   AddObject(Templates["PMusicFade.CProcess"]:New(0, SOUND.StreamGetVolume(0), Cfg.AmbientVolume, 5))
 end
-
 function CLevel:StartBattleMusic()
   if self._fade or not self._ambient then
     return
@@ -1104,7 +693,7 @@ function CLevel:StartBattleMusic()
   self._fade = true
   self._ambient = false
   local n = table.getn(self._CurMusic.Battle)
-  if 1 < n then
+  if n > 1 then
     SOUND.StreamLoad(1, self._CurMusic.Battle[math.random(1, n)])
     SOUND.StreamPlay(1)
   else
@@ -1113,7 +702,6 @@ function CLevel:StartBattleMusic()
   AddObject(Templates["PMusicFade.CProcess"]:New(1, SOUND.StreamGetVolume(1), Cfg.MusicVolume, 2))
   AddObject(Templates["PMusicFade.CProcess"]:New(0, SOUND.StreamGetVolume(0), 0, 2, "SOUND.StreamPause(0);Lev._fade=false"))
 end
-
 function CLevel:TryToChangeMusic()
   if Game.IsDemon then
     return
@@ -1131,7 +719,6 @@ function CLevel:TryToChangeMusic()
     self:StartMusicEx(true)
   end
 end
-
 function CLevel:EditRender(delta)
   if Editor.SelObj ~= self then
     return
@@ -1143,7 +730,6 @@ function CLevel:EditRender(delta)
   local pos = OppositeToCamera()
   R3D.DrawDirLight(d.Color:Compose(), pos.X, pos.Y, pos.Z, d.Dir.X, d.Dir.Y, d.Dir.Z)
 end
-
 function CLevel:LookAt(obj, pickedpoint)
   if not obj then
     MsgBox("Object nof found!")
@@ -1161,7 +747,6 @@ function CLevel:LookAt(obj, pickedpoint)
   self.Pos:Set(px - x * 3, py - y * 3, pz - z * 3)
   self:Synchronize()
 end
-
 function CLevel:Precache()
   Game:Print(" --- PRECACHE:")
   local fname = string.sub(self.Map, 1, -4) .. "cache"
@@ -1177,29 +762,25 @@ function CLevel:Precache()
   end
   io.close(f)
 end
-
 function Level_GetActiveMeshesData(mesh)
   if not Lev.ActiveMeshesData then
     return 1
   end
-  for i, o in Lev.ActiveMeshesData, nil do
+  for i, o in Lev.ActiveMeshesData, nil, nil do
     if string.find(mesh, i, 1, true) then
       return o[1]
     end
   end
   return 1
 end
-
 function CLevel:GetCardStatus()
   return 0
 end
-
 function CLevel:GiveCard()
   if self._MagicCard then
     Game.CardsAvailable[self._MagicCard.index] = true
   end
 end
-
 function CLevel:GetCardName()
   if self._MagicCard then
     return self._MagicCard.name, self._MagicCard.desc, self._MagicCard.cost
@@ -1207,7 +788,6 @@ function CLevel:GetCardName()
     return "", "", 0
   end
 end
-
 function CLevel:GetCardBigImage()
   if self._MagicCard then
     return self._MagicCard.bigImage
@@ -1215,10 +795,9 @@ function CLevel:GetCardBigImage()
     return ""
   end
 end
-
 function CLevel:SetLastAmmo()
   if Game._LastAmmo then
-    for i, v in Game._LastAmmo, nil do
+    for i, v in Game._LastAmmo, nil, nil do
       if Player.Ammo[i] and v > Player.Ammo[i] then
         Player.Ammo[i] = v
       end

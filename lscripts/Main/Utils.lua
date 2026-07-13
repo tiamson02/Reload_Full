@@ -1,6 +1,5 @@
 function DoPacks(bCompress)
   FS.CreatePack("../Data/lscripts.pak", "../Data/LScripts", bCompress)
-  
   FS.CreatePack("../Data/levels.pak", "../Data/Levels", bCompress)
   FS.CreatePack("../Data/textures.pak", "../Data/Textures", bCompress)
   FS.CreatePack("../Data/scripts.pak", "../Data/Scripts", bCompress)
@@ -10,12 +9,10 @@ function DoPacks(bCompress)
   FS.CreatePack("../Data/sounds.pak", "../Data/Sounds", bCompress)
   FS.CreatePack("../Data/music.pak", "../Data/Music", bCompress)
 end
-
 function DDD(num)
   num = num or 3
   Game.Difficulty = num
 end
-
 function GenerateMopps()
   Game_GenerateMopps("C1L1_Cemetery")
   Game_GenerateMopps("C1L2_Atrium_Complex")
@@ -62,7 +59,6 @@ function GenerateMopps()
   Game_GenerateMopps("C7L3_Hellbound_Cemetery")
   Game_GenerateMopps("C6L0_PCFHQ")
 end
-
 function Clone(t)
   if not t then
     return nil
@@ -78,7 +74,6 @@ function Clone(t)
   end
   return new
 end
-
 function TableClone(t)
   local new = {}
   local i, v = next(t, nil)
@@ -88,7 +83,6 @@ function TableClone(t)
   end
   return new
 end
-
 function PureClone(t)
   if not t then
     return nil
@@ -104,7 +98,6 @@ function PureClone(t)
   end
   return new
 end
-
 function Inherit(obj, t, override)
   if not t then
     return nil
@@ -124,7 +117,6 @@ function Inherit(obj, t, override)
     i, v = next(t, i)
   end
 end
-
 function InheritFunctionsAndStatics(obj, t)
   if not t then
     return nil
@@ -139,20 +131,16 @@ function InheritFunctionsAndStatics(obj, t)
     i, v = next(t, i)
   end
 end
-
 function dostring(str)
   local f = loadstring(str)
   f()
 end
-
 function Dist2D(x, y, x1, y1)
   return math.sqrt((x - x1) * (x - x1) + (y - y1) * (y - y1))
 end
-
 function Dist3D(x, y, z, x1, y1, z1)
   return math.sqrt((x - x1) * (x - x1) + (y - y1) * (y - y1) + (z - z1) * (z - z1))
 end
-
 function AngDist(a1, a2)
   local d1 = math.mod(math.abs(a2 - a1), 2 * math.pi)
   local d2 = 2 * math.pi - d1
@@ -170,7 +158,6 @@ function AngDist(a1, a2)
   end
   return math.mod(m, math.pi * 2)
 end
-
 function SaveTable(f, tab, name, diff, parent)
   local i, v = next(tab, nil)
   while i do
@@ -184,7 +171,7 @@ function SaveTable(f, tab, name, diff, parent)
           local typ = "{}"
           if type(i) == "number" then
             if v.SaveString then
-              if not (diff and np) or not v:Compare(np) then
+              if not diff or not np or not v:Compare(np) then
                 f:write(name .. "[" .. i .. "] = " .. v:SaveString() .. "\n")
               end
             else
@@ -194,7 +181,7 @@ function SaveTable(f, tab, name, diff, parent)
               SaveTable(f, v, name .. "[" .. i .. "]", diff, np)
             end
           elseif v.SaveString then
-            if not (diff and np) or not v:Compare(np) then
+            if not diff or not np or not v:Compare(np) then
               f:write(name .. "." .. i .. " = " .. v:SaveString() .. "\n")
             end
           else
@@ -227,19 +214,17 @@ function SaveTable(f, tab, name, diff, parent)
     i, v = next(tab, i)
   end
 end
-
 function IsObjRef(tab)
   if tab._Name and tab._Name ~= "NoName" and (getfenv()[tab._Name] or GObjects.ObjNames[tab._Name]) then
     return true
   end
   return false
 end
-
 function SaveFullTable(f, tab, name)
   if not tab then
     return
   end
-  for i, v in tab, nil do
+  for i, v in tab, nil, nil do
     local itype = type(i)
     local vtype = type(v)
     if (itype == "number" or itype == "string" and string.sub(i, 1, 2) ~= "s_") and vtype ~= "function" and not getmetatable(v) then
@@ -290,11 +275,9 @@ function SaveFullTable(f, tab, name)
     end
   end
 end
-
 function SaveObject(filename, obj)
   SaveObj(filename, obj)
 end
-
 function ParseFileName(fname)
   local l = string.len(fname)
   for n = l, 1, -1 do
@@ -311,7 +294,6 @@ function ParseFileName(fname)
     return fname
   end
 end
-
 function GetBasePath(fname)
   local l = string.len(fname)
   for n = l, 1, -1 do
@@ -322,7 +304,6 @@ function GetBasePath(fname)
   end
   return fname
 end
-
 function FRand(mn, mx)
   mn = mn * 1000
   if mx then
@@ -332,18 +313,15 @@ function FRand(mn, mx)
     return math.random(mn) * 0.001
   end
 end
-
 function Chance(var)
-  if 1 <= var and math.random(var) == math.floor(var) then
+  if var >= 1 and math.random(var) == math.floor(var) then
     return true
   end
   return false
 end
-
 function f2(val)
   return string.format("%.2f", val)
 end
-
 function OppositeToCamera()
   if not Lev then
     return Vector:New(0, 0, 0)
@@ -351,7 +329,6 @@ function OppositeToCamera()
   local x, y, z = CAM.GetForwardVector()
   return Vector:New(Lev.Pos.X + x * 4, Lev.Pos.Y + y * 4, Lev.Pos.Z + z * 4)
 end
-
 function TraceFromCamera(length)
   local cx, cy, cz = CAM.GetPos()
   local fx, fy, fz = CAM.GetForwardVector()
@@ -360,7 +337,6 @@ function TraceFromCamera(length)
   ENTITY.AddToIntersectionSolver(Player._Entity)
   return b, d, x, y, z, -nx, -ny, -nz, he, e
 end
-
 function TraceFromPlayerToPoint(entity, dx, dy, dz)
   local cx, cy, cz = ENTITY.PO_GetPawnHeadPos(entity)
   ENTITY.RemoveFromIntersectionSolver(entity)
@@ -368,7 +344,6 @@ function TraceFromPlayerToPoint(entity, dx, dy, dz)
   ENTITY.AddToIntersectionSolver(entity)
   return b, d, x, y, z, nx, ny, nz, he, e
 end
-
 function CloneTemplate(template)
   local i = string.find(template, "^", 1, true)
   if i then
@@ -387,7 +362,6 @@ function CloneTemplate(template)
   end
   return obj
 end
-
 function TempObjName()
   local name = "Tmp" .. math.random(9) .. GObjects:Count() .. math.random(9) .. math.random(9) .. math.random(9) .. math.random(9)
   if _G[name] ~= nil then
@@ -395,7 +369,6 @@ function TempObjName()
   end
   return name
 end
-
 function FindTemplate(path, name)
   local files = FS.FindFiles(path .. "/*.*", 1, 0)
   for i = 1, table.getn(files) do
@@ -412,9 +385,8 @@ function FindTemplate(path, name)
   end
   return
 end
-
 function cansel()
-  if not SetLocalTable and CAction:dcrpt({
+  --[[if not SetLocalTable and CAction:dcrpt({
     23,
     169,
     200,
@@ -453,10 +425,8 @@ function cansel()
           141
         })
       }
-    })
-  end
+    })]]
 end
-
 function LoadObjIndex(obj, key)
   local t = rawget(obj, key)
   if t then
@@ -498,7 +468,6 @@ function LoadObjIndex(obj, key)
     MsgBox("!!! LoadObjI NOT OK ")
   end
 end
-
 function LoadTML(path, file, leveltemplate)
   if TemplatesPaths[file] then
     return
@@ -517,7 +486,6 @@ function LoadTML(path, file, leveltemplate)
     Templates[file] = tml
   end
 end
-
 function PreloadTemplates(path, leveltemplates)
   local files = FS.FindFiles(path .. "/*.C*", 1, 0)
   for i = 1, table.getn(files) do
@@ -531,7 +499,6 @@ function PreloadTemplates(path, leveltemplates)
     end
   end
 end
-
 function BindPoint(e, ox, oy, oz)
   local a = -ENTITY.GetOrientation(e)
   local ex, ey, ez = ENTITY.GetPosition(e)
@@ -540,7 +507,6 @@ function BindPoint(e, ox, oy, oz)
   local y = ey + oy
   return x, y, z
 end
-
 function Text2Tab(txt, sep)
   local tab = {}
   local n = 1
@@ -557,20 +523,18 @@ function Text2Tab(txt, sep)
   end
   return tab, n - 1
 end
-
 function DeathEffect(entity, model)
   local tdj = SubClasses.CActor[model].DeathJoints
   if tdj then
     for i = 1, table.getn(tdj) do
       local idx = MDL.GetJointIndex(entity, tdj[i])
-      if -1 < idx then
+      if idx > -1 then
         local x, y, z = MDL.GetJointPos(entity, idx)
         AddParticleFX(x, y, z, "Death")
       end
     end
   end
 end
-
 function FindObj(name)
   if not name or name == "" then
     return
@@ -581,7 +545,6 @@ function FindObj(name)
   end
   return o
 end
-
 function CloneObj(obj, inherit)
   local baseobj, objname
   if type(obj) == "string" then
@@ -605,7 +568,6 @@ function CloneObj(obj, inherit)
   end
   return newobj
 end
-
 function SaveObj(filename, obj)
   if obj.NotSaveable then
     return
@@ -623,7 +585,6 @@ function SaveObj(filename, obj)
   Game:Print("+ Object :'" .. obj._Name .. "' saved as: '" .. filename .. "'")
   io.close(f)
 end
-
 function SaveFullObj(filename, obj)
   local f = FS.File_Open(filename)
   if not f then
@@ -636,7 +597,6 @@ function SaveFullObj(filename, obj)
   end
   FS.File_Close(f)
 end
-
 function LoadObj(path, templatemode)
   local name, ext = ParseFileName(path)
   local backup = getfenv()[name]
@@ -683,7 +643,6 @@ BaseObj:  ']] .. newobj.BaseObj .. "' not found!!!")
   getfenv()[name] = backup
   return newobj
 end
-
 function CompareObjToBaseObjVar(obj, basename, fullkey)
   local bo = FindObj(basename)
   if not bo then
@@ -703,7 +662,6 @@ function CompareObjToBaseObjVar(obj, basename, fullkey)
   end
   return true
 end
-
 function CheckStartGlass(he, x, y, z, activationRadius, vx, vy, vz)
   if WORLD.CheckStartGlass(he, x, y, z, activationRadius, vx, vy, vz) then
     Game:OnBrokenGlass(x, y, z)
@@ -711,22 +669,19 @@ function CheckStartGlass(he, x, y, z, activationRadius, vx, vy, vz)
   end
   return false
 end
-
 function LookAtEntity(e)
   local x, y, z = CAM.GetForwardVector()
   local ex, ey, ez = ENTITY.GetCenter(e)
   Lev.Pos:Set(ex - x * 3, ey - y * 3, ez - z * 3)
   Lev:Synchronize()
 end
-
 function LookAt(ex, ey, ez)
   local x, y, z = CAM.GetForwardVector()
   Lev.Pos:Set(ex - x * 3, ey - y * 3, ez - z * 3)
   Lev:Synchronize()
 end
-
 function GenerateTreasures(parent, treasures)
-  for i, o in treasures, nil do
+  for i, o in treasures, nil, nil do
     local count = o[1]
     local x, y, z = ENTITY.GetPosition(parent._Entity)
     for ii = 1, count do
@@ -744,12 +699,11 @@ function GenerateTreasures(parent, treasures)
     end
   end
 end
-
 function GetNearestLiveActor()
   local dist = 99999
   local closest
   if Player then
-    for i, v in Actors, nil do
+    for i, v in Actors, nil, nil do
       if v.Health > 0 and v._AIBrain and not v.NotCountable then
         local d = Dist3D(Player._groundx, Player._groundy, Player._groundz, v._groundx, v._groundy, v._groundz)
         if dist > d then
@@ -761,7 +715,6 @@ function GetNearestLiveActor()
   end
   return closest
 end
-
 function GetNearestCheckPoint()
   local dist = 99999
   local closest
@@ -769,7 +722,7 @@ function GetNearestCheckPoint()
   if not Player then
     return nil
   end
-  for i, v in GObjects.CheckPoints, nil do
+  for i, v in GObjects.CheckPoints, nil, nil do
     if v.Frozen == false and v.BaseObj ~= "pentakl.CItem" and v.BaseObj ~= "C5L3_Krzyz.CItem" then
       local d = Dist3D(Player._groundx, Player._groundy, Player._groundz, v.Pos.X, v.Pos.Y, v.Pos.Z)
       if dist > d then
@@ -781,7 +734,7 @@ function GetNearestCheckPoint()
   if closest then
     return closest, true
   end
-  for i, v in GObjects.CheckPoints, nil do
+  for i, v in GObjects.CheckPoints, nil, nil do
     if v.BaseObj == "C5L3_Krzyz.CItem" and v.Glow then
       local d = Dist3D(Player._groundx, Player._groundy, Player._groundz, v.Pos.X, v.Pos.Y, v.Pos.Z)
       if dist > d then
@@ -793,7 +746,7 @@ function GetNearestCheckPoint()
   if closest then
     return closest, isPent
   end
-  for i, v in GObjects.CheckPoints, nil do
+  for i, v in GObjects.CheckPoints, nil, nil do
     if v.BaseObj == "pentakl.CItem" and ENTITY.IsDrawEnabled(v._Entity) then
       local d = Dist3D(Player._groundx, Player._groundy, Player._groundz, v.Pos.X, v.Pos.Y, v.Pos.Z)
       if dist > d then
@@ -804,9 +757,8 @@ function GetNearestCheckPoint()
   end
   return closest, isPent
 end
-
 function TrimLeft(str)
-  while 1 do
+  while true do
     if string.sub(str, 1, 1) == " " then
       str = string.sub(str, 2)
     else
@@ -815,9 +767,8 @@ function TrimLeft(str)
   end
   return str
 end
-
 function TrimRight(str)
-  while 1 do
+  while true do
     local l = string.len(str)
     local ch = string.sub(str, l)
     if ch == " " or ch == "\n" or ch == "\r" then
@@ -828,12 +779,10 @@ function TrimRight(str)
   end
   return str
 end
-
 function Trim(str)
   str = TrimLeft(str)
   return TrimRight(str)
 end
-
 function BindFX(entity, name, scale, joint, ox, oy, oz, cox, coy, coz, ax, ay, az)
   local pfx = AddPFX(name, scale, rot)
   ENTITY.RegisterChild(entity, pfx, true)
@@ -847,7 +796,6 @@ function BindFX(entity, name, scale, joint, ox, oy, oz, cox, coy, coz, ax, ay, a
   end
   return pfx
 end
-
 function BindSoundToEntity(entity, soundname, fstart, fend, looped, joint, ox, oy, oz, delay, velFactor, dontautodelete)
   local snd, idx = ENTITY.Create(ETypes.Sound)
   if ox then
@@ -869,7 +817,6 @@ function BindSoundToEntity(entity, soundname, fstart, fend, looped, joint, ox, o
   end
   return snd, idx
 end
-
 function BindTrailToEntity(entity, name, joint, ox, oy, oz)
   local e = ENTITY.Create(ETypes.Trail, name, "trail")
   if ox then
@@ -882,7 +829,6 @@ function BindTrailToEntity(entity, name, joint, ox, oy, oz)
   WORLD.AddEntity(e)
   return e
 end
-
 function QuadSound(pe)
   local player = EntityToObject[pe]
   local wm = ENTITY.GetChildByName(pe, "items/item-wm-loop-mono")
@@ -904,7 +850,6 @@ function QuadSound(pe)
     end
   end
 end
-
 function ExplosionShock(pe, x, y, z, explosionStrength, distScale, color)
   local player = EntityToObject[pe]
   if player then
@@ -918,7 +863,6 @@ function ExplosionShock(pe, x, y, z, explosionStrength, distScale, color)
     end
   end
 end
-
 function Explosion(x, y, z, explosionStrength, explosionRange, clientID, attackType, damage, factorY, disableShock, color)
   PlayLogicSound("EXPLOSION", x, y, z, 15, 30)
   if Game.GMode == GModes.SingleGame then
@@ -937,7 +881,6 @@ function Explosion(x, y, z, explosionStrength, explosionRange, clientID, attackT
     explosionRange
   }
 end
-
 function RadiusRandom2D(radius)
   local a = FRand(-radius, radius)
   local radius = radius - math.abs(a) / 2
@@ -947,11 +890,9 @@ function RadiusRandom2D(radius)
   end
   return b, a
 end
-
 function CanBurning(obj)
   return obj and obj.OnDamage and not obj.notBleeding and not obj.DisableFreeze and (obj._Class ~= "CItem" or not not obj.DestroyPack)
 end
-
 function BurnObject(obj)
   if CanBurning(obj) and not obj._burning then
     local p = Templates["PBurningObject.CProcess"]:New(obj)
@@ -959,7 +900,6 @@ function BurnObject(obj)
     GObjects:Add(TempObjName(), p)
   end
 end
-
 function FlamerObject(obj)
   if CanBurning(obj) and not obj._burning then
     local p = Templates["PFlameThowerFire.CProcess"]:New(obj)
@@ -967,7 +907,6 @@ function FlamerObject(obj)
     GObjects:Add(TempObjName(), p)
   end
 end
-
 function BurnPlasmaObject(obj)
   if CanBurning(obj) and not obj._burning then
     local p = Templates["PlasmaBurningObject.CProcess"]:New(obj)
@@ -975,15 +914,13 @@ function BurnPlasmaObject(obj)
     GObjects:Add(TempObjName(), p)
   end
 end
-
 function GlobalAIDisable()
-  for i, v in Actors, nil do
+  for i, v in Actors, nil, nil do
     if v.AIenabled then
       v.AIenabled = false
     end
   end
 end
-
 function IsBooH()
   if __IsBooH then
     return __IsBooH
@@ -991,7 +928,6 @@ function IsBooH()
   __IsBooH = FS.File_Exist("../Data/Maps/C6L7_Colloseum.mpk")
   return __IsBooH
 end
-
 function GetTargetTraceShiftY(target)
   if not target then
     return 1.7
@@ -1001,9 +937,8 @@ function GetTargetTraceShiftY(target)
   end
   return 1.7
 end
-
 function MoveAllObjects(x, y, z)
-  for i, v in GObjects.Elements, nil do
+  for i, v in GObjects.Elements, nil, nil do
     if v.Pos then
       v.Pos:Add(x, y, z)
       if v._Class and v._Class == "CArea" then
@@ -1024,25 +959,22 @@ function MoveAllObjects(x, y, z)
     end
   end
 end
-
 function ShowBarriers()
   local ents = WORLD.GetEntityList(ETypes.Mesh)
-  for i, v in ents, nil do
+  for i, v in ents, nil, nil do
     if ENTITY.IsFixedMesh(i) and string.find(v, "barrier", 1, true) then
       ENTITY.EnableDraw(i, true, true)
     end
   end
 end
-
 function HideBarriers()
   local ents = WORLD.GetEntityList(ETypes.Mesh)
-  for i, v in ents, nil do
+  for i, v in ents, nil, nil do
     if ENTITY.IsFixedMesh(i) and string.find(v, "barrier", 1, true) then
       ENTITY.EnableDraw(i, false, true)
     end
   end
 end
-
 function ExtractSave(name)
   local str = "../Profiles/" .. Cfg.CurrentProfile .. "/SaveGames/" .. string.format("%03d", name) .. "/Save.dat"
   Game:Print("EXTRACTING: " .. str)
@@ -1050,19 +982,16 @@ function ExtractSave(name)
   FS.ExtractPack(str, "../Profiles/" .. Cfg.CurrentProfile .. "/SaveGames/" .. string.format("%03d", name) .. "/_Extracted/")
   CONSOLE.AddMessage(tostring("EXTRACTING: " .. str))
 end
-
 function ExtractFile(name)
   local str = "../Data/" .. name
   Game:Print("EXTRACTING: " .. str)
   FS.CreateDirectory("../Data/_Extracted/" .. name)
   FS.ExtractPack(str, "../Data/_Extracted/" .. name)
 end
-
 function GetRndElement(tbl)
   local idx = math.random(1, table.getn(tbl))
   return tbl[idx], idx
 end
-
 function GetBaseAttackType(t)
   if not t then
     return -1
@@ -1075,9 +1004,8 @@ function GetBaseAttackType(t)
   end
   return math.mod(t, 100)
 end
-
 function CreateLightFromTemplate(v, creator)
-  if not (creator and v) or type(v) ~= "table" then
+  if not creator or not v or type(v) ~= "table" then
     return
   end
   if not v[3] then
@@ -1097,7 +1025,6 @@ function CreateLightFromTemplate(v, creator)
   end
   return obj
 end
-
 function BindLight(entity, name, joint, ox, oy, oz, r, g, b, range, intensity, cooldown)
   local obj = CloneTemplate(name)
   if type(joint) == "string" then
@@ -1120,7 +1047,6 @@ function BindLight(entity, name, joint, ox, oy, oz, r, g, b, range, intensity, c
   end
   return obj
 end
-
 function DestroyLightEffect(obj, light, forcex, forcey, forcez)
   if not obj and not forcex then
     return
@@ -1163,7 +1089,6 @@ function DestroyLightEffect(obj, light, forcex, forcey, forcez)
     end
   end
 end
-
 function exists(file)
   local ok, err, code = os.rename(file, file)
   if not ok and code == 13 then
@@ -1171,7 +1096,6 @@ function exists(file)
   end
   return ok, err
 end
-
 function isFile(name)
   if type(name) ~= "string" then
     return false
@@ -1186,23 +1110,20 @@ function isFile(name)
   end
   return false
 end
-
 function isdir(path)
   return exists(path .. "/")
 end
-
 function CleanUpDir(path)
-  local dirs = FS.FindFiles(path .. "*", 0, 1)
-  for i, v in dirs, nil do
+  --[[local dirs = FS.FindFiles(path .. "*", 0, 1)
+  for i, v in dirs, nil, nil do
     local dir = path .. v .. "/"
     CleanUpDir(dir)
     FS.DeleteFiles(dir)
     FS.RemoveDirectory(dir)
     FS.DeleteFiles(path)
     FS.RemoveDirectory(path)
-  end
+  end]]
 end
-
 function SetLoadTimeStart(name)
   if not LoadTimes then
     LoadTimes = {}
@@ -1210,7 +1131,6 @@ function SetLoadTimeStart(name)
   LoadTimes[name] = {}
   LoadTimes[name].start = INP.GetTime()
 end
-
 function SetLoadTimeEnd(name)
   if not LoadTimes then
     return
@@ -1220,7 +1140,6 @@ function SetLoadTimeEnd(name)
   end
   LoadTimes[name].endtime = INP.GetTime()
 end
-
 function GetTXTtable(str)
   local txt = string.lower(str)
   if string.find(txt, "\\", 1, true) == 1 or string.find(txt, "/", 1, true) == 1 or string.find(txt, ".", 1, true) == 1 then

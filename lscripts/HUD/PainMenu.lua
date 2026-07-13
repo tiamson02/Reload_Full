@@ -329,14 +329,11 @@ PainMenu = {
   }
 }
 firstTimeRun = 1
-
 function PainMenu:Init()
 end
-
 function PainMenu:Close()
   PMENU.Clear()
 end
-
 function PainMenu:Draw()
   if self.showStartMovies then
     if IsFinalBuild() then
@@ -354,7 +351,6 @@ function PainMenu:Draw()
     SOUND.StreamPause(3)
   end
 end
-
 function PainMenu:ActivateScreen(screen)
   SOUND.SetRoomType(0, 0, 0)
   PMENU.ClearScreen()
@@ -442,7 +438,6 @@ function PainMenu:ActivateScreen(screen)
   end
   WORLD.SetMaxFPS(Cfg.SetMaxWorldFPS)
 end
-
 function PainMenu:AddItem(i, o)
   local itemName = i
   local skip = false
@@ -605,7 +600,7 @@ function PainMenu:AddItem(i, o)
   if skip == false then
     if o.type == MenuItemTypes.ImageButtonEx then
       PMENU.AddImageButtonEx(itemName, o.text, o.desc, Cfg.Crosshair - 1)
-      for i, v in o.images, nil do
+      for i, v in o.images, nil, nil do
         PMENU.AddImageToButtonEx(itemName, o.images[i])
       end
     elseif o.type == MenuItemTypes.StaticText then
@@ -742,7 +737,7 @@ function PainMenu:AddItem(i, o)
       PMENU.AddCheckbox(itemName, o.text, o.desc, val)
     elseif o.type == MenuItemTypes.TextButtonEx then
       o.currValue = 1
-      for i, v in o.values, nil do
+      for i, v in o.values, nil, nil do
         if (itemName ~= "ModelSelect" or i <= table.getn(o.values) or IsMPDemo()) and v == Cfg[o.option] then
           o.currValue = i
           if itemName == "ModelSelect" then
@@ -853,7 +848,7 @@ function PainMenu:AddItem(i, o)
       if o.fullWidth then
         PMENU.SetSliderFullWidth(itemName, o.fullWidth)
       end
-      for i, v in o.images, nil do
+      for i, v in o.images, nil, nil do
         PMENU.AddImageToSlider(itemName, v)
       end
     end
@@ -884,7 +879,6 @@ function PainMenu:AddItem(i, o)
     end
   end
 end
-
 function PainMenu:SetupScreen(screen)
   if not screen.name then
     screen.name = ""
@@ -1006,7 +1000,6 @@ function PainMenu:SetupScreen(screen)
     i, o = next(screen.items, i)
   end
 end
-
 function PainMenu:SetupItem(screen, i, o)
   if not o.sliderWidth then
     o.sliderWidth = screen.sliderWidth
@@ -1121,7 +1114,6 @@ function PainMenu:SetupItem(screen, i, o)
     screen.items.InternetGame.disabled = true
   end
 end
-
 function PainMenu:FillSoundProviders(item)
   local cnt = SOUND.GetNumOfProviders()
   if cnt <= 0 then
@@ -1142,14 +1134,12 @@ function PainMenu:FillSoundProviders(item)
   end
   SOUND.Set3DSoundProvider(curr)
 end
-
 function PainMenu:LoadLevel(levName)
   PMENU.Activate(false)
   MOUSE.Show(false)
   Lev._Name = levName
   EDITOR.PostMessage(1, 0)
 end
-
 function PainMenu:OpenMenu()
   self.cameraFOV = R3D.GetCameraFOV()
   R3D.SetCameraFOV(90)
@@ -1169,14 +1159,12 @@ function PainMenu:OpenMenu()
   end
   Game:SetProfile(Cfg.CurrentProfile)
 end
-
 function PainMenu:CloseMenu()
   if self.cameraFOV then
     R3D.SetCameraFOV(self.cameraFOV)
   end
   self.cameraFOV = nil
 end
-
 function PainMenu:AddControlConfig(item)
   PMENU.AddKeyControl("KeyLabels", TXT.Menu.Action, "", "", TXT.Menu.Primary, TXT.Menu.Alternative)
   PMENU.SetItemFonts("KeyLabels", item.fontBig, item.fontBigSize, item.fontSmall, item.fontSmallSize)
@@ -1223,11 +1211,9 @@ function PainMenu:AddControlConfig(item)
     PMENU.SetBorderHeader("KeyBorder", 50)
   end
 end
-
 function PainMenu:AddSimpleKeyConf(name, item)
   PMENU.AddSimpleKeyConf(name, INP.GetKeyNameByEngName(Cfg[item.option][item.index]), Cfg[item.option][item.index], item.index)
 end
-
 function PainMenu:AddServerList(name, item)
   local lanOnly = false
   local favorites = false
@@ -1244,7 +1230,6 @@ function PainMenu:AddServerList(name, item)
   PMENU.SetListMaxHeight(name, item.listMaxHeight)
   PMENU.RefreshServerList(name)
 end
-
 function PainMenu:FindWeapon(w)
   local i, o = next(self.weapons, nil)
   while i do
@@ -1255,7 +1240,6 @@ function PainMenu:FindWeapon(w)
   end
   return 0
 end
-
 function PainMenu:AddList(name, item)
   PMENU.AddList(name, item.useHeader)
   PMENU.SetItemFonts(name, item.fontBig, item.fontBigSize, item.fontSmall, item.fontSmallSize)
@@ -1273,7 +1257,6 @@ function PainMenu:AddList(name, item)
     i, o = next(item.elems, i)
   end
 end
-
 function PainMenu:AddProfileList(name, item)
   PMENU.AddList(name, item.useHeader)
   PMENU.SetItemFonts(name, item.fontBig, item.fontBigSize, item.fontSmall, item.fontSmallSize)
@@ -1295,7 +1278,6 @@ function PainMenu:AddProfileList(name, item)
   end
   self:UpdateStatsList()
 end
-
 function PainMenu:AddWeaponList(name, item)
   PMENU.AddWeaponList(name, item.useHeader)
   PMENU.SetItemFonts(name, item.fontBig, item.fontBigSize, item.fontSmall, item.fontSmallSize)
@@ -1346,10 +1328,8 @@ function PainMenu:AddWeaponList(name, item)
     end
   end
 end
-
 function PainMenu:AddKeyList(name, item)
 end
-
 function PainMenu:AddLoadSave(name, item)
   PMENU.AddLoadSave(name, true)
   PMENU.SetItemFonts(name, item.fontBig, item.fontBigSize, item.fontSmall, item.fontSmallSize)
@@ -1359,7 +1339,6 @@ function PainMenu:AddLoadSave(name, item)
   PMENU.SetListMaxHeight(name, item.listMaxHeight)
   PainMenu:ReloadSaveGameList(name)
 end
-
 function SortSaveGamesByLevel(a, b)
   local path = SaveGame:GetSaveDir()
   o = {}
@@ -1388,7 +1367,6 @@ function SortSaveGamesByLevel(a, b)
     return timeA < timeB
   end
 end
-
 function SortSaveGamesByTime(a, b)
   local path = SaveGame:GetSaveDir()
   o = {}
@@ -1409,7 +1387,6 @@ function SortSaveGamesByTime(a, b)
     return timeA < timeB
   end
 end
-
 function SortSaveGamesByDate(a, b)
   local path = SaveGame:GetSaveDir()
   o = {}
@@ -1430,7 +1407,6 @@ function SortSaveGamesByDate(a, b)
     return timeA < timeB
   end
 end
-
 function SortSaveGamesByDiff(a, b)
   local path = SaveGame:GetSaveDir()
   o = {}
@@ -1459,7 +1435,6 @@ function SortSaveGamesByDiff(a, b)
     return timeA < timeB
   end
 end
-
 function PainMenu:ReloadSaveGameList(name, sort)
   local save_dir = SaveGame:GetSaveDir()
   local search_path = save_dir .. "*"
@@ -1521,7 +1496,6 @@ function PainMenu:ReloadSaveGameList(name, sort)
     end
   end
 end
-
 function PainMenu:SaveGame()
   local slot = PMENU.GetSelectedSGSlot()
   local mode = "Normal"
@@ -1541,26 +1515,23 @@ function PainMenu:SaveGame()
     Game:Print("SaveList reloaded")
   end
 end
-
 function PainMenu:DeleteSaveGame()
   local slot = PMENU.GetSelectedSGSlot()
   local yes_action = string.format("SaveGame:Delete('%s'); PainMenu:ActivateScreen(LoadSaveMenu)", slot)
   PainMenu:AskYesNo(Languages.Texts[645], yes_action, "PainMenu:ActivateScreen(LoadSaveMenu)")
 end
-
 function PainMenu:DeleteAutoSaveGame()
   local slot = PMENU.GetSelectedSGSlot()
   local yes_action = string.format("SaveGame:Delete('%s'); PainMenu:ActivateScreen(AutoLoadSaveMenu)", slot)
   PainMenu:AskYesNo(Languages.Texts[645], yes_action, "PainMenu:ActivateScreen(AutoLoadSaveMenu)")
 end
-
 function PainMenu:LoadLastSave()
   local slot = SaveGame:FindLastSave()
   while slot do
-    if not SaveGame:IsSaveValid(slot) then
+    while not SaveGame:IsSaveValid(slot) do
       SaveGame:Delete(slot)
       slot = SaveGame:FindLastSave()
-    else
+      do break end
       break
     end
   end
@@ -1577,7 +1548,6 @@ function PainMenu:LoadLastSave()
     SaveGame:Load(slot)
   end
 end
-
 function PainMenu:AddMapTable(name, item)
   PMENU.AddMapTable(name)
   PMENU.SetListMaxHeight(name, item.listMaxHeight)
@@ -1626,7 +1596,6 @@ function PainMenu:AddMapTable(name, item)
   end
   PainMenu:UpdateMapTable(name, Cfg.GameMode)
 end
-
 function PainMenu:AddCommonButton(o, screen, name, action, desc)
   local itemName = name
   if not o.desc then
@@ -1691,7 +1660,6 @@ function PainMenu:AddCommonButton(o, screen, name, action, desc)
   end
   PMENU.SetItemSounds(itemName, o.sndAccept, o.sndLightOn)
 end
-
 function PainMenu:ShowWarning(question, yesAction, noAction, notAgainCfg, notAgainTxt)
   if Cfg[notAgainCfg] ~= nil and Cfg[notAgainCfg] == false then
     dostring(yesAction)
@@ -1711,7 +1679,6 @@ function PainMenu:ShowWarning(question, yesAction, noAction, notAgainCfg, notAga
   PMENU.SetItemAction("YesButton", "PainMenu:ApplySettings(true); " .. yesAction)
   PMENU.SetItemAction("NoButton", "PainMenu:ApplySettings(true); " .. noAction)
 end
-
 function PainMenu:AskYesNo(question, yesAction, noAction)
   PainMenu:ActivateScreen(YesNoAlert)
   PMENU.AddStaticText("question", HUD.PrepareString(question))
@@ -1725,7 +1692,6 @@ function PainMenu:AskYesNo(question, yesAction, noAction)
   PMENU.SetItemAction("YesButton", yesAction)
   PMENU.SetItemAction("NoButton", noAction)
 end
-
 function PainMenu:AskNoCDInDrive(question, yesAction, noAction)
   PainMenu:ActivateScreen(NoCDAlert)
   PMENU.AddStaticText("question", HUD.PrepareString(question))
@@ -1739,7 +1705,6 @@ function PainMenu:AskNoCDInDrive(question, yesAction, noAction)
   PMENU.SetItemAction("YesButton", yesAction)
   PMENU.SetItemAction("NoButton", noAction)
 end
-
 function PainMenu:ShowInfo(message, okAction, fontSize, notAgainCfg, notAgainTxt)
   fontSize = fontSize or 36
   if not notAgainCfg then
@@ -1763,7 +1728,6 @@ function PainMenu:ShowInfo(message, okAction, fontSize, notAgainCfg, notAgainTxt
   PMENU.SetStaticTextRect("message", 240, 240, 780, 380)
   PMENU.SetItemAction("OKButton", okAction)
 end
-
 function PainMenu:AskForPassword(message, okAction, backAction)
   PainMenu:ActivateScreen(AskForPassword)
   PMENU.AddStaticText("message", HUD.PrepareString(message))
@@ -1777,7 +1741,6 @@ function PainMenu:AskForPassword(message, okAction, backAction)
   PMENU.SetItemAction("OKButton", okAction)
   PMENU.SetItemAction("BackButton", backAction)
 end
-
 function PainMenu:EnableApplyButton()
   local screen = self.currScreen
   if screen.applyAction then
@@ -1785,7 +1748,6 @@ function PainMenu:EnableApplyButton()
     PMENU.SetItemVisibility("ApplyButton", true)
   end
 end
-
 function PainMenu:AfterControlChange(name)
   if self.currScreen == VideoOptions then
     local item = self.currScreen.items.GeneralTab.items.GraphicsQuality
@@ -1820,7 +1782,6 @@ function PainMenu:AfterControlChange(name)
     end
   end
 end
-
 function PainMenu:VideoChangeGamma()
   if self.currScreen == nil then
     return
@@ -1834,7 +1795,6 @@ function PainMenu:VideoChangeGamma()
   Cfg.Contrast = contr
   R3D.SetContrastGammaAndBrightness(contr, gamma, bright)
 end
-
 function PainMenu:SetShadowsQuality()
   Game:Print("Setting shadows")
   if self.currScreen == nil then
@@ -1843,7 +1803,7 @@ function PainMenu:SetShadowsQuality()
   local screen = self.currScreen
   local item = screen.items.Shadows
   R3D.EnableShadows(Cfg.Shadows)
-  for i, v in Actors, nil do
+  for i, v in Actors, nil, nil do
     if Cfg.Shadows then
       MDL.CreateShadowMap(v._Entity, v.shadow)
     else
@@ -1851,19 +1811,15 @@ function PainMenu:SetShadowsQuality()
     end
   end
 end
-
 function PainMenu:SetBloom()
   R3D.EnableBloom(Cfg.Bloom)
 end
-
 function PainMenu:SetWarpEffects()
   R3D.EnableWarpEffects(Cfg.WarpEffects)
 end
-
 function PainMenu:SetWaterQuality()
   R3D.SetWaterQuality(Cfg.WaterFX)
 end
-
 function PainMenu:SwapTextButtonEx(name, inc)
   if self.currScreen == nil then
     return
@@ -1902,7 +1858,6 @@ function PainMenu:SwapTextButtonEx(name, inc)
   end
   PMENU.ChangeTextButtonExValue(name, item.visible[item.currValue])
 end
-
 function PainMenu:UpdateConnSpeedControl(val)
   if not self.currScreen then
     return
@@ -1916,58 +1871,58 @@ function PainMenu:UpdateConnSpeedControl(val)
   self.currScreen.items.ConnectionSpeed.currValue = val
   PMENU.ChangeTextButtonExValue("ConnectionSpeed", self.currScreen.items.ConnectionSpeed.visible[val])
 end
-
 function PainMenu:UpdateVideoControls(q)
-  if q <= 1 or 7 < q then
+  if q <= 1 or q > 7 then
     return
   end
   local preset = PainMenu.GfxQualityPresets[q - 1]
   local i, o = next(preset, nil)
   while i do
-    local m, n = next(self.currScreen.items.GeneralTab.items, nil)
-    while m do
-      if n.option == i then
-        if n.type == MenuItemTypes.TextButtonEx then
-          for v = 1, table.getn(n.values) do
-            if n.values[v] == o then
-              n.currValue = v
-              PMENU.ChangeTextButtonExValue(m, n.visible[v])
+    do
+      local m, n = next(self.currScreen.items.GeneralTab.items, nil)
+      while m do
+        if n.option == i then
+          if n.type == MenuItemTypes.TextButtonEx then
+            for v = 1, table.getn(n.values) do
+              if n.values[v] == o then
+                n.currValue = v
+                PMENU.ChangeTextButtonExValue(m, n.visible[v])
+              end
+            end
+          elseif n.type == MenuItemTypes.Checkbox then
+            if o == n.valueOn then
+              PMENU.SetCheckboxValue(m, true)
+            else
+              PMENU.SetCheckboxValue(m, false)
             end
           end
-        elseif n.type == MenuItemTypes.Checkbox then
-          if o == n.valueOn then
-            PMENU.SetCheckboxValue(m, true)
-          else
-            PMENU.SetCheckboxValue(m, false)
-          end
         end
+        m, n = next(self.currScreen.items.GeneralTab.items, m)
       end
-      m, n = next(self.currScreen.items.GeneralTab.items, m)
-    end
-    local m, n = next(self.currScreen.items.AdvancedTab.items, nil)
-    while m do
-      if n.option == i then
-        if n.type == MenuItemTypes.TextButtonEx then
-          for v = 1, table.getn(n.values) do
-            if n.values[v] == o then
-              n.currValue = v
-              PMENU.ChangeTextButtonExValue(m, n.visible[v])
+      local m, n = next(self.currScreen.items.AdvancedTab.items, nil)
+      while m do
+        if n.option == i then
+          if n.type == MenuItemTypes.TextButtonEx then
+            for v = 1, table.getn(n.values) do
+              if n.values[v] == o then
+                n.currValue = v
+                PMENU.ChangeTextButtonExValue(m, n.visible[v])
+              end
+            end
+          elseif n.type == MenuItemTypes.Checkbox then
+            if o == n.valueOn then
+              PMENU.SetCheckboxValue(m, true)
+            else
+              PMENU.SetCheckboxValue(m, false)
             end
           end
-        elseif n.type == MenuItemTypes.Checkbox then
-          if o == n.valueOn then
-            PMENU.SetCheckboxValue(m, true)
-          else
-            PMENU.SetCheckboxValue(m, false)
-          end
         end
+        m, n = next(self.currScreen.items.AdvancedTab.items, m)
       end
-      m, n = next(self.currScreen.items.AdvancedTab.items, m)
+      i, o = next(preset, i)
     end
-    i, o = next(preset, i)
   end
 end
-
 function PainMenu:ChangeNumRangeValue(name, val)
   local item = self.currScreen.items[name]
   if item == nil then
@@ -1975,7 +1930,6 @@ function PainMenu:ChangeNumRangeValue(name, val)
   end
   item.currValue = val
 end
-
 function PainMenu:ShowTabGroup(group, name)
   local i, o = next(group.items, nil)
   while i do
@@ -2023,7 +1977,6 @@ function PainMenu:ShowTabGroup(group, name)
     end
   end
 end
-
 function PainMenu:HideTabGroup(group, name)
   local i, o = next(group.items, nil)
   while i do
@@ -2039,7 +1992,6 @@ function PainMenu:HideTabGroup(group, name)
   end
   PMENU.SetItemVisibility(name, false)
 end
-
 function PainMenu:ApplySettings(all)
   if self.currScreen == nil then
     return
@@ -2108,7 +2060,6 @@ function PainMenu:ApplySettings(all)
   end
   Cfg:Save()
 end
-
 function PainMenu:ApplyVideoSettings()
   WORLD.SetDrawDynLights(Cfg.DynamicLights)
   R3D.ApplyVideoSettings(Cfg.Resolution, Cfg.Fullscreen, Cfg.Gamma, Cfg.Brightness, Cfg.Contrast, Cfg.Shadows, Cfg.TextureQuality, Cfg.WeatherEffects, Cfg.ViewWeaponModel, Cfg.TextureFiltering, Cfg.DynamicLights, Cfg.Projectors, Cfg.Coronas, Cfg.Decals, Cfg.DecalsStay)
@@ -2122,7 +2073,6 @@ function PainMenu:ApplyVideoSettings()
   HUD.SetTransparency(Cfg.HUDTransparency)
   R3D.SetTexFiltering()
 end
-
 function PainMenu:ApplyAudioSettings(all)
   local master = PMENU.GetSliderValue("MasterVolume")
   local music = PMENU.GetSliderValue("MusicVolume")
@@ -2137,7 +2087,6 @@ function PainMenu:ApplyAudioSettings(all)
   end
   Cfg:Save()
 end
-
 function PainMenu:ApplyControlSettings()
   INP.LoadBindings()
   MOUSE.SetSensitivity(Cfg.MouseSensitivity)
@@ -2146,13 +2095,11 @@ function PainMenu:ApplyControlSettings()
   MOUSE.SetSmooth(Cfg.SmoothMouse)
   Cfg:Save()
 end
-
 function PainMenu:UpdateWheelSensitivity()
   local sens = PMENU.GetSliderValue("WheelSensitivity")
   Cfg.WheelSensitivity = sens
   MOUSE.SetWheelSensitivity(4 - Cfg.WheelSensitivity)
 end
-
 function PainMenu:ApplyCheckbox(item, name)
   if not string.find(name, "AutoGenerated_") then
     if PMENU.IsItemChecked(name) then
@@ -2166,17 +2113,14 @@ function PainMenu:ApplyCheckbox(item, name)
     Cfg[item.option][item.index] = item.valueOff
   end
 end
-
 function PainMenu:ApplySimpleKeyConf(item, name)
   if string.find(name, "AutoGenerated_") then
     Cfg[item.option][item.index] = PMENU.GetSimpleKey(name)
   end
 end
-
 function PainMenu:ApplyImageButtonEx(item, name)
   Cfg[item.option] = PMENU.GetImageButtonExValue(name) + 1
 end
-
 function PainMenu:ApplyTextButtonEx(item, name)
   Cfg[item.option] = item.values[item.currValue]
   if name ~= "ConnectionSpeed" then
@@ -2184,7 +2128,6 @@ function PainMenu:ApplyTextButtonEx(item, name)
   end
   PainMenu_ConnectionSpeedPreset(item.values[item.currValue])
 end
-
 function PainMenu_ConnectionSpeedPreset(num)
   if not num then
     return
@@ -2205,11 +2148,9 @@ function PainMenu_ConnectionSpeedPreset(num)
     i, o = next(data, i)
   end
 end
-
 function PainMenu:ApplyNumRange(item, name)
   Cfg[item.option] = PMENU.GetNumRangeValue(name)
 end
-
 function PainMenu:ApplyTextEdit(item, name)
   if name == "CDKey" then
     cdkey = PMENU.GetTextEditValue(name)
@@ -2227,11 +2168,9 @@ function PainMenu:ApplyTextEdit(item, name)
     Cfg[item.option] = PMENU.GetTextEditValue(name)
   end
 end
-
 function PainMenu:ApplyNumEdit(item, name)
   Cfg[item.option] = tonumber(PMENU.GetTextEditValue(name))
 end
-
 function PainMenu:ApplySlider(item, name)
   if PMENU.IsSliderFloat(name) then
     Cfg[item.option] = PMENU.GetSliderValue(name) / 100
@@ -2239,7 +2178,6 @@ function PainMenu:ApplySlider(item, name)
     Cfg[item.option] = PMENU.GetSliderValue(name)
   end
 end
-
 function PainMenu:ApplyControlConfig(item, name)
   local i, o = next(item.keys, nil)
   while i do
@@ -2248,7 +2186,6 @@ function PainMenu:ApplyControlConfig(item, name)
     i, o = next(item.keys, i)
   end
 end
-
 function PainMenu:SaveWeaponConfig()
   Cfg.BestWeapons1 = {}
   Cfg.BestWeapons2 = {}
@@ -2300,7 +2237,6 @@ function PainMenu:SaveWeaponConfig()
   end
   Cfg:Save()
 end
-
 function PainMenu:SwitchFire(i)
   if Cfg.SwitchFire[i] then
     Cfg.SwitchFire[i] = false
@@ -2309,7 +2245,6 @@ function PainMenu:SwitchFire(i)
   end
   PainMenu:FixFireSwitchTable()
 end
-
 function PainMenu:FixFireSwitchTable()
   if Cfg.SwitchFire[1] then
     PMENU.SetItemText("Primary1", TXT.Weapons.Killer)
@@ -2375,15 +2310,12 @@ function PainMenu:FixFireSwitchTable()
     PMENU.SetItemText("Secondary9", TXT.Weapons.Railgun)
   end
 end
-
 function PainMenu:RefreshServerList()
   PMENU.RefreshServerList("ServerList")
 end
-
 function PainMenu:StopServerList()
   PMENU.StopServerList("ServerList")
 end
-
 function PainMenu:StartMultiplayerServer()
   local playerName = Cfg.PlayerName
   local passwd = ""
@@ -2400,7 +2332,6 @@ function PainMenu:StartMultiplayerServer()
     NET.LoadMapOnServer(map)
   end
 end
-
 function PainMenu:JoinServer(public, spectator)
   self.playerName = Cfg.PlayerName
   self.passwd = ""
@@ -2419,7 +2350,6 @@ function PainMenu:JoinServer(public, spectator)
     PainMenu:ShowInfo("Cannot connect to server " .. self.host, "PainMenu:BackToLastScreen()")
   end
 end
-
 function PainMenu:ReJoinServer()
   if not self.playerName then
     return
@@ -2433,7 +2363,6 @@ function PainMenu:ReJoinServer()
     PainMenu:ShowInfo("Cannot connect to server " .. self.host, "PainMenu:BackToLastScreen()")
   end
 end
-
 function PainMenu:Disconnect()
   if Game.GMode == GModes.SingleGame or Game:IsServer() then
     return
@@ -2448,13 +2377,12 @@ function PainMenu:Disconnect()
   PMENU.SetItemVisibility("Disconnect")
   PMENU.SetItemVisibility("BackButton")
 end
-
 function PainMenu:AddServerToFavorites()
   local ip = PMENU.GetSelectedServerIP()
   local port = PMENU.GetSelectedServerPort()
   local exists = false
   local host = ip .. ":" .. port
-  for i, v in self.favServers, nil do
+  for i, v in self.favServers, nil, nil do
     if v == host then
       exists = true
       break
@@ -2465,12 +2393,11 @@ function PainMenu:AddServerToFavorites()
   end
   PainMenu:SaveFavoriteServers()
 end
-
 function PainMenu:RemoveServerFromFavorites()
   local ip = PMENU.GetSelectedServerIP()
   local port = PMENU.GetSelectedServerPort()
   local host = ip .. ":" .. port
-  for i, v in self.favServers, nil do
+  for i, v in self.favServers, nil, nil do
     if v == host then
       table.remove(self.favServers, i)
       break
@@ -2479,7 +2406,6 @@ function PainMenu:RemoveServerFromFavorites()
   PainMenu:SaveFavoriteServers()
   PainMenu:RefreshServerList()
 end
-
 function PainMenu:ReadFavoriteServers()
   self.favServers = {}
   local f = io.open("favorites.ini", "r")
@@ -2493,17 +2419,15 @@ function PainMenu:ReadFavoriteServers()
   end
   io.close(f)
 end
-
 function PainMenu:SaveFavoriteServers()
   local f = io.open("favorites.ini", "w")
-  for i, v in self.favServers, nil do
+  for i, v in self.favServers, nil, nil do
     f:write(v .. "\n")
   end
   io.close(f)
 end
-
 function PainMenu:AddFavorites()
-  for i, v in self.favServers, nil do
+  for i, v in self.favServers, nil, nil do
     local pos = string.find(v, ":")
     if pos then
       local ip = string.sub(v, 0, pos - 1)
@@ -2513,7 +2437,6 @@ function PainMenu:AddFavorites()
     end
   end
 end
-
 function PainMenu:SaveMapsOnServer()
   PainMenu:UpdateMapTable("MapSelect", Cfg.GameMode)
   self.mapsOnServer = {}
@@ -2525,7 +2448,6 @@ function PainMenu:SaveMapsOnServer()
   end
   Cfg:Save()
 end
-
 function PainMenu:UpdateMapTable(name, mode)
   Game:Print("UpdateMapTable to mode: " .. mode)
   Game:Print("Last mode: " .. self.lastMPMode)
@@ -2614,7 +2536,6 @@ function PainMenu:UpdateMapTable(name, mode)
   Cfg.GameMode = mode
   Cfg:Save()
 end
-
 function PainMenu:BackToLastScreen()
   if self.lastScreen == "server" then
     PainMenu:ActivateScreen(CreateServerMenu)
@@ -2622,7 +2543,6 @@ function PainMenu:BackToLastScreen()
     PainMenu:ActivateScreen(InternetGameMenu)
   end
 end
-
 function PainMenu_MultiplayerErrorCallback(mtype, desc)
   if IsDedicatedServer() then
     if mtype ~= MultiplayerErrorTypes.Information then
@@ -2651,19 +2571,16 @@ function PainMenu_MultiplayerErrorCallback(mtype, desc)
     PainMenu:AskForPassword(desc, "PainMenu:ReJoinServer()", "PainMenu:BackToLastScreen()")
   end
 end
-
 function PainMenu:PrintMapsOnServer()
   local tmp_tab = PMENU.GetMapsOnServer()
   for i = 1, table.getn(tmp_tab) do
     Game:Print(tmp_tab[i])
   end
 end
-
 function PainMenu:AddPlayerModelItem(name, item)
   PMENU.AddPlayerModel(name)
   PainMenu:ChangePlayerModel(MPModels[Cfg.PlayerModel])
 end
-
 function PainMenu:RenderPlayerModel(name)
   if not self.playerModel then
     return
@@ -2697,7 +2614,6 @@ function PainMenu:RenderPlayerModel(name)
   CAM.SetTransform(self.cameraPos[1], self.cameraPos[2], self.cameraPos[3], self.cameraRot[1], self.cameraRot[2], self.cameraRot[3])
   CAM.UpdateViewport()
 end
-
 function PainMenu:ReleasePlayerModel(name)
   Game:BrightSkin(self.playerModel, true, Cfg.Team)
   WORLD.AmbientColor(self.ambient[1], self.ambient[2], self.ambient[3], self.ambient[4])
@@ -2713,16 +2629,14 @@ function PainMenu:ReleasePlayerModel(name)
   self.playerLight = nil
   WORLD.DeleteDelayedEntities()
 end
-
 function PainMenu:ReloadBrightskins()
   if Game.GMode == GModes.SingleGame then
     return
   end
-  for i, o in Game.PlayerStats, nil do
+  for i, o in Game.PlayerStats, nil, nil do
     Game:BrightSkin(o._Entity, true, o.Team)
   end
 end
-
 function PainMenu:ChangePlayerModel(model)
   if self.playerModel or self.playerLight then
     PainMenu:ReleasePlayerModel("PlayerModel")
@@ -2767,7 +2681,6 @@ function PainMenu:ChangePlayerModel(model)
   WORLD.AmbientColor(200, 200, 200, 0)
   ENTITY.SetAmbient(e, true, 200, 200, 200)
 end
-
 function PainMenu:ReloadWeaponsTextures()
   if not Player then
     return
@@ -2778,9 +2691,8 @@ function PainMenu:ReloadWeaponsTextures()
     end
   end
 end
-
 function PainMenu:CheckWeaponSpecular()
-  _profiler.UpdateWeaponSpecular()
+  --_profiler.UpdateWeaponSpecular()
   if not self.currScreen then
     return
   end
@@ -2793,7 +2705,6 @@ function PainMenu:CheckWeaponSpecular()
     Cfg.WeaponSpecular = false
   end
 end
-
 function PainMenu_PrintGameVersion()
   local w, h = R3D.ScreenSize()
   HUD.SetFont("timesbd", 16)
@@ -2804,7 +2715,6 @@ function PainMenu_PrintGameVersion()
   HUD.PrintXY(w - tw - 150 * w / 1024, 40 * h / 768, pkr, "timesbd", 200, 200, 200, 16)
   HUD.PrintXY(w - tw - 40 * w / 1024, 730 * h / 768, PainMenu:GetOSTime(), "timesbd", 200, 200, 200, 17)
 end
-
 function PainMenu:SignAPact(mode, addon, altlevels)
   WORLD.SwitchToState(2)
   if not Game then
@@ -2827,7 +2737,7 @@ function PainMenu:SignAPact(mode, addon, altlevels)
     end
   else
     for i = 1, table.getn(Game.CardsAvailable) do
-      if Game.CardsAvailable[i] == true and 24 < i and (addon or Game.AddOn) then
+      if Game.CardsAvailable[i] == true and i > 24 and (addon or Game.AddOn) then
         ask = true
       end
     end
@@ -2848,7 +2758,6 @@ function PainMenu:SignAPact(mode, addon, altlevels)
     end
   end
 end
-
 function PainMenu:AskReturnToMap()
   if not Game.LevelStarted then
     PMENU.SwitchToMap()
@@ -2864,7 +2773,6 @@ function PainMenu:AskReturnToMap()
   end
   Game.BlockProfile = false
 end
-
 function PainMenu:ResetCheats()
   GOD = false
   if not Game then
@@ -2875,7 +2783,6 @@ function PainMenu:ResetCheats()
     Player._WeaponModifierCounter = 0
   end
 end
-
 function PainMenu:SelectDifficulty(mode)
   if Cfg.MenuMusic then
     SOUND.StreamPause(3)
@@ -2914,7 +2821,6 @@ function PainMenu:SelectDifficulty(mode)
   PMENU.MapReset()
   PMENU.SwitchToMap()
 end
-
 function PainMenu:CheckCDInDrive()
   local path
   local f = 3
@@ -2946,7 +2852,6 @@ function PainMenu:CheckCDInDrive()
     return false
   end
 end
-
 function PainMenu:ShowNoCDWarning()
   if not PainMenu:CheckCDInDrive() then
     PainMenu:AskNoCDInDrive(TXT.Menu.InsertCD, "PainMenu:ShowNoCDWarning()", "Exit()")
@@ -2954,9 +2859,8 @@ function PainMenu:ShowNoCDWarning()
     PainMenu:ActivateScreen(MainMenu)
   end
 end
-
 MenuMusicTable = {
-  ["menustream"] = {
+  menustream = {
     "painkiller-mp-sacred",
     "Reload_Music/Reload_MenuMusic_1",
     "Reload_Music/Reload_MenuMusic_2",
@@ -2964,7 +2868,6 @@ MenuMusicTable = {
     "Reload_Music/Reload_MenuMusic_4"
   }
 }
-
 function StartMenuMusic()
   if Game and Game._menumusic then
     local tab = MenuMusicTable.menustream
@@ -2987,7 +2890,6 @@ function StartMenuMusic()
     Game._menumusic = true
   end
 end
-
 function StopMenuMusic()
   if Game._menumusic == true then
     SOUND.StreamPause(3)
@@ -2995,7 +2897,6 @@ function StopMenuMusic()
     Game._menumusic = false
   end
 end
-
 function PainMenu:MenuMusicOff()
   if self.currScreen == nil then
     return
@@ -3015,7 +2916,6 @@ function PainMenu:MenuMusicOff()
     SOUND.StreamPause(3)
   end
 end
-
 function PainMenu:MenuMusicVolume()
   if self.currScreen == nil then
     return
@@ -3026,13 +2926,11 @@ function PainMenu:MenuMusicVolume()
   SOUND.StreamSetVolume(3, Cfg.MenuMusicVolume)
   Cfg:Save()
 end
-
 function PainMenu:ResetGameStats()
   local profile = Game:GetProfile()
   PlayerProfile:ResetStats(profile)
   PlayerProfile:Save(Cfg.CurrentProfile, profile)
 end
-
 function PainMenu:DeleteProfile()
   local profile = PMENU.GetSelectedSGSlot("ProfileList")
   if profile then
@@ -3040,12 +2938,10 @@ function PainMenu:DeleteProfile()
     PainMenu:AskYesNo(TXT.Menu.DeleteProfile .. ": " .. profile .. ". " .. TXT.Menu.DeleteProfileConfirm, yes_action, "PainMenu:ActivateScreen(ProfileMenu)")
   end
 end
-
 function PainMenu:ResetProfile()
   local yes_action = string.format("PainMenu:ResetGameStats(); PainMenu:ActivateScreen(ProfileMenu)")
   PainMenu:AskYesNo(Languages.Texts[1358], yes_action, "PainMenu:ActivateScreen(ProfileMenu)")
 end
-
 function PainMenu:FirstTimeCreateProfile()
   if Cfg.CurrentProfile == "" then
     return
@@ -3056,7 +2952,6 @@ function PainMenu:FirstTimeCreateProfile()
     PainMenu:ActivateScreen(MainMenu)
   end
 end
-
 function PainMenu:SelectProfile(profile)
   local profile = PMENU.GetSelectedSGSlot("ProfileList")
   if profile then
@@ -3064,12 +2959,10 @@ function PainMenu:SelectProfile(profile)
     PainMenu:AskYesNo(TXT.Menu.SelectProfile .. ": " .. profile, yes_action, "PainMenu:ActivateScreen(ProfileMenu)")
   end
 end
-
 function PainMenu:GetCurrentProfileTxt()
   local txt = TXT.Menu.PlayerCurrentProfile .. ": " .. Cfg.CurrentProfile
   return txt
 end
-
 function PainMenu:GetUnlockedAchievementsNumberTxt()
   Hud:CalculateAchievements()
   local txt = TXT.Menu.PlayerUnlockAchievements .. ": " .. tostring(Hud.CompleteAchievements) .. "/" .. tostring(Hud.AllAchievements)
@@ -3080,20 +2973,17 @@ function PainMenu:GetUnlockedAchievementsNumberTxt()
   end
   return txt
 end
-
 function PainMenu:GetOSTime()
   local ostime = Languages.Texts[1060] .. ": " .. string.format(tostring(os.date("%H:%M")))
   return ostime
 end
-
 function PainMenu:GetSelectedProfileTxt()
   return Cfg.CurrentProfile
 end
-
 function PainMenu:OnProfileListAction()
   local idx = PMENU.GetDoubleClickedIndex("ProfileList")
   local profile_name = PMENU.GetSelectedSGSlot("ProfileList")
-  if 0 < idx then
+  if idx > 0 then
     if profile_name ~= Cfg.CurrentProfile then
       self:SelectProfile()
     end
@@ -3111,7 +3001,6 @@ function PainMenu:OnProfileListAction()
     PMENU.PlaySound("menu/menu/back-light-on")
   end
 end
-
 function PainMenu:UpdateStatsList()
   local profile = PlayerProfile:LoadProfile(Cfg.CurrentProfile)
   if profile then
@@ -3222,7 +3111,6 @@ function PainMenu:UpdateStatsList()
     PMENU.SetItemText("SelectedProfileValue", val)
   end
 end
-
 function PainMenu:OnEnterProfileName()
   local new_profile_name = PMENU.GetTextEditValue("ProfileName")
   if not PlayerProfile:Create(new_profile_name) then
@@ -3238,7 +3126,6 @@ function PainMenu:OnEnterProfileName()
     PainMenu:ActivateScreen(ProfileMenu)
   end
 end
-
 function PainMenu:MenuMouseHover()
   if PMENU.Active() then
     if not PainMenu.ItemUnderMouse then
@@ -3249,7 +3136,7 @@ function PainMenu:MenuMouseHover()
     if PainMenu.currScreen then
       Menu = PainMenu.currScreen
     end
-    for k, v in Menu.items, nil do
+    for k, v in Menu.items, nil, nil do
       if PainMenu:CheckIfItemUnderMouse(k, v) then
         PainMenu.ItemUnderMouse = true
         break
@@ -3257,7 +3144,6 @@ function PainMenu:MenuMouseHover()
     end
   end
 end
-
 function PainMenu:CheckIfItemUnderMouse(i, o)
   HUD.SetFont(self.fontBig, o.fontBigSize)
   local ScreenWidth, ScreenHeight = R3D.ScreenSize()
@@ -3304,7 +3190,6 @@ function PainMenu:CheckIfItemUnderMouse(i, o)
     return false
   end
 end
-
 PainMenu.AchvmntsDescItems = {
   Achievement1 = function()
     PMENU.SetItemVisibility("Achievement1Text", true)
@@ -3703,7 +3588,6 @@ PainMenu.AchvmntsDescItems = {
     PainMenu.ActiveAchvmnt = "Achievement123Text"
   end
 }
-
 function PainMenu:PopUpAchievementDescription(Name)
   PMENU.SetItemVisibility(tostring(PainMenu.ActiveAchvmnt), false)
   local fn = self.AchvmntsDescItems[Name]

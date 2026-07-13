@@ -6,7 +6,6 @@ PKTexts = {
   PKheroGray = TXT.Cheats.PKheroGray,
   PKheroLoWang = TXT.Cheats.PKheroLoWang
 }
-
 function Console:Cmd_ACHIEVEMENTSTATUS()
   local profile = Game:GetProfile()
   CONSOLE.AddMessage("--======== ACHIEVEMENT COUNTERS STATISTIC ========--", R3D.RGB(10, 200, 10))
@@ -159,12 +158,10 @@ function Console:Cmd_ACHIEVEMENTSTATUS()
     CONSOLE.AddMessage("Congratulations! You have completed all cumulative achievements!", R3D.RGB(210, 110, 60))
   end
 end
-
 function Console:Cmd_CHECK_ACHIEVEMENTS()
   Hud:CalculateAchievements()
   CONSOLE.AddMessage("Complete Achievements is " .. tostring(Hud.CompleteAchievements) .. "/" .. tostring(Hud.AllAchievements))
 end
-
 function Console:Cmd_CHECK_TAROTCARDS()
   local selectedcards = 0
   local availablecards = 0
@@ -181,23 +178,19 @@ function Console:Cmd_CHECK_TAROTCARDS()
   local allcards = table.getn(Game.CardsAvailable) - 1
   CONSOLE.AddMessage("Unlocked tarot cards in this moment is -- " .. tostring(availablecards) .. "/" .. allcards .. " -- of which is used -- " .. tostring(selectedcards))
 end
-
 function Console:Cmd_CHECK_DEATHS()
   CONSOLE.AddMessage("HeroLoad is = " .. tostring(HeroLoad))
   CONSOLE.AddMessage("Profile Deaths = " .. Game:GetProfile().PlayerDeaths)
   CONSOLE.AddMessage("Global deaths " .. tostring(DeathPlayer) .. " time(s)")
 end
-
 function Console:Cmd_PLAYRESPECTANIM(anim)
   CAction:Action_PlayRespectAnim(anim)
   CONSOLE.Activate(false)
 end
-
 function Console:Cmd_DEBUGSAVEGAME()
   SaveGame:Save(0, "Normal")
   CONSOLE.AddMessage("Debug Save Successfully Created")
 end
-
 function Console:Cmd_REMOVEALLWEAPONS()
   if Player then
     local cw = Player:GetCurWeapon()
@@ -245,7 +238,6 @@ function Console:Cmd_REMOVEALLWEAPONS()
     CONSOLE.AddMessage(PKTexts.PKRemallwepons)
   end
 end
-
 function Console:Cmd_REMOVEALLARTIFACTS()
   Player.EnabledArtifacts = {
     nil,
@@ -258,12 +250,10 @@ function Console:Cmd_REMOVEALLARTIFACTS()
   }
   CONSOLE.AddMessage("All Artifacts Successfully removed")
 end
-
 function Console:Cmd_BUMPUP()
   ENTITY.SetPosition(Player._Entity, PX, PY + 1.3, PZ)
   CONSOLE.Activate(false)
 end
-
 function Console:Cmd_HEROLOAD()
   HeroLoad = HeroLoad + 1
   if HeroLoad > 5 then
@@ -285,4 +275,26 @@ function Console:Cmd_HEROLOAD()
     Game:LoadVoice(5)
     CONSOLE.AddMessage(PKTexts.PKheroLoWang)
   end
+end
+function Console:Cmd_GODMODE()
+	if Game.GMode ~= GModes.SingleGame then return end
+	  if GOD == true then
+		GOD = false
+		CONSOLE.AddMessage(TXT.Cheats.PKGodOff)
+	else
+		GOD = true
+		CONSOLE.AddMessage(TXT.Cheats.PKGodOn)
+	end
+end
+function Console:Cmd_ALLLEVELS()
+	if Game.GMode ~= GModes.SingleGame then return end
+	for i=1,table.getn(Levels) do
+		for j=1,table.getn(Levels[i]) do
+			Game:MakeEmptyLevelStats(Levels[i][j][1])
+			Game.LevelsStats[Levels[i][j][1]].Finished = true
+		end
+	end
+	CONSOLE.AddMessage(TXT.Cheats.PKAllLevels)
+    PMENU.SwitchToMenu()
+	PMENU.SwitchToMap()
 end

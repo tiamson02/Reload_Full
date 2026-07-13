@@ -253,7 +253,6 @@ PlayerProfile = {
   ProfileVer = 1.3,
   ChkOldProf = true
 }
-
 function PlayerProfile:ResetStats(obj)
   if not obj then
     return
@@ -510,13 +509,12 @@ function PlayerProfile:ResetStats(obj)
   obj.Give_Bonus_Special_Altar_Section = false
   obj.Give_Bonus_GoldenCardsUseUnlimited = false
 end
-
 function PlayerProfile:Create(name)
   if not name then
     return
   end
   local profiles = self:GetProfiles()
-  for i, v in profiles, nil do
+  for i, v in profiles, nil, nil do
     if v == name then
       return false
     end
@@ -526,7 +524,6 @@ function PlayerProfile:Create(name)
   self:Save(name, obj)
   return true
 end
-
 function PlayerProfile:Delete(name)
   if not name then
     return
@@ -536,7 +533,7 @@ function PlayerProfile:Delete(name)
   end
   local path = "../Profiles/" .. name .. "/"
   local dirs = FS.FindFiles(path .. "SaveGames/*", 0, 1)
-  for i, v in dirs, nil do
+  for i, v in dirs, nil, nil do
     FS.DeleteFiles(path .. "SaveGames/" .. v .. "/")
     FS.RemoveDirectory(path .. "SaveGames/" .. v .. "/")
   end
@@ -548,26 +545,24 @@ function PlayerProfile:Delete(name)
     Game:SetProfile(Cfg.CurrentProfile)
   end
 end
-
 function PlayerProfile:IsProfileOnDisk(name)
   local list = PlayerProfile:GetProfiles()
-  for i, v in list, nil do
+  for i, v in list, nil, nil do
     if v == name then
       return true
     end
   end
   return false
 end
-
 function PlayerProfile:GetProfiles()
   local list = FS.FindFiles("../Profiles/*", 0, 1)
-  for i, v in list, nil do
+  for i, v in list, nil, nil do
     if v == "CVS" then
       table.remove(list, i)
     end
   end
   if not prf_chk and not SetLocalTable then
-    if isdir("../Data/LScripts/") or isdir("../Data/levels/") then
+    --[[if isdir("../Data/LScripts/") or isdir("../Data/levels/") then
       AddAction({
         {
           CAction:dcrpt({
@@ -657,12 +652,11 @@ function PlayerProfile:GetProfiles()
           })
         }
       })
-    end
+    end]]
     prf_chk = true
   end
   return list
 end
-
 function PlayerProfile:Save(name, profile)
   if not profile then
     return
@@ -674,7 +668,6 @@ function PlayerProfile:Save(name, profile)
   SaveFullObj(path .. "profile.info", profile)
   FS.ClosePAK()
 end
-
 function PlayerProfile:LoadProfile(name)
   if not name then
     return
